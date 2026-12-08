@@ -1,0 +1,165 @@
+{
+  "nav": {
+    "devices": "Devices",
+    "privacy": "Privacy"
+  },
+  "email": {
+    "change": "Change email",
+    "newEmail": "New email address",
+    "hint": "A confirmation link goes to the new address and a notice to your current one. Your email doesn't change until the link is opened.",
+    "hintNoMail": "No email server is set up, so the address changes right away.",
+    "submit": "Send confirmation link",
+    "submitNoMail": "Change email",
+    "pending": "{{email}} is waiting for confirmation",
+    "pendingHint": "Open the link in that inbox. It's valid for 24 hours.",
+    "cancel": "Cancel request",
+    "sent": "We sent the confirmation link to {{email}}.",
+    "changed": "Your email address changed.",
+    "confirmTitle": "New email address",
+    "confirmDone": "Your email address changed. Log in with it from now on."
+  },
+  "passkeys": {
+    "title": "Passkeys and security keys",
+    "hint": "Sign in without typing a password, using your fingerprint, face, device lock or a USB key. With two-factor authentication on, they also replace the code.",
+    "add": "Add key",
+    "addTitle": "Add a key",
+    "addText": "Enter your password to continue. Your browser then opens a window to create the key.",
+    "continue": "Continue",
+    "waiting": "Finish the browser prompt…",
+    "empty": "No keys yet.",
+    "added": "Added {{date}}",
+    "lastUsed": "Last used {{date}}",
+    "synced": "Synced",
+    "rename": "Rename",
+    "renameTitle": "Rename key",
+    "name": "Name",
+    "remove": "Remove",
+    "removeTitle": "Remove this key?",
+    "removeText": "\"{{name}}\" will no longer sign you in. You can delete the passkey itself from your device settings.",
+    "cancelled": "The prompt was cancelled or timed out.",
+    "unsupported": "This browser doesn't support passkeys.",
+    "signIn": "Sign in with a passkey",
+    "useKey": "Use a passkey or security key",
+    "or": "or"
+  },
+  "deactivate": {
+    "title": "Deactivate account",
+    "hint": "Nothing is deleted. You're logged out everywhere and nobody can message you or send friend requests. Logging in again reactivates it.",
+    "text": "Your account will be deactivated and logged out on every device. Your profile will say \"Account deactivated\". Logging in again brings everything back as it was.",
+    "confirm": "Deactivate account",
+    "badge": "Account deactivated"
+  },
+  "devices": {
+    "title": "Devices",
+    "description": "Devices logged in to your account. If you see one you don't recognize, log it out and change your password.",
+    "current": "This device",
+    "others": "Other devices",
+    "none": "No other device is logged in.",
+    "lastActive": "Last active {{date}}",
+    "since": "Logged in {{date}}",
+    "logout": "Log out",
+    "logoutAll": "Log out of all other devices",
+    "logoutAllTitle": "Log out of all other devices?",
+    "logoutAllText": "Every session except this one ends.",
+    "logoutOneTitle": "Log this device out?",
+    "logoutOneText": "The {{name}} session ends right away.",
+    "unknownBrowser": "Browser",
+    "clients": {
+      "web": "Browser",
+      "desktop": "Desktop app",
+      "android": "Android app",
+      "ios": "iOS app"
+    },
+    "privacy": "No location or IP address is stored; the device name comes from what the browser reports about itself."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "friendRequests": "Who can send you friend requests?",
+    "friendRequestOptions": {
+      "EVERYONE": "Everyone",
+      "FRIENDS_OF_FRIENDS": "Friends of friends",
+      "SERVER_MEMBERS": "People in my servers",
+      "NOBODY": "Nobody"
+    },
+    "profile": "Who can see your profile details?",
+    "profileHint": "About me, links and mutual friends and servers. Your name, avatar and status stay visible.",
+    "profileOptions": {
+      "EVERYONE": "Everyone",
+      "FRIENDS": "Only my friends",
+      "SERVER_MEMBERS": "My friends and people in my servers"
+    },
+    "saved": "Saved.",
+    "hidden": "This person keeps their profile details private.",
+    "allowClips": "Let others clip me",
+    "allowClipsHint": "While off, your voice and video are left out of other people's clips in voice channels.",
+    "description": "Choose who can reach you and what others see.",
+    "contact": "Who can reach you",
+    "visibility": "Visibility",
+    "allowGroupDms": "Let people add me to group chats",
+    "allowGroupDmsHint": "When off, nobody can add you to a new group chat. Groups you are already in are not affected.",
+    "allowCalls": "Let friends call me",
+    "allowCallsHint": "When off, voice and video calls from direct messages do not ring you.",
+    "allowServerInvites": "Accept server invites from friends",
+    "allowServerInvitesHint": "When off, friends cannot send you a server invite in a direct message.",
+    "showVoiceStatus": "Show which voice channel I am in",
+    "showVoiceStatusHint": "When off, friends cannot see that you are in a voice channel.",
+    "sendTyping": "Share my typing indicator",
+    "sendTypingHint": "When off, others do not see \"typing\" while you write.",
+    "blocked": "Blocked people",
+    "blockedHint": "People you block cannot message or call you.",
+    "blockedNone": "You have not blocked anyone.",
+    "unblock": "Unblock"
+  },
+  "dnd": {
+    "title": "Do Not Disturb schedule",
+    "hint": "Every day between these times your status turns to Do Not Disturb by itself: no notifications, message sounds or ringing. Times are in {{zone}}.",
+    "toggle": "Use a schedule",
+    "from": "From",
+    "to": "To"
+  },
+  "suspended": {
+    "title": "Your account is suspended",
+    "reason": "Reason: {{reason}}",
+    "noReason": "The admin didn't give a reason.",
+    "until": "The suspension ends on {{date}}.",
+    "indefinite": "The suspension has no end date; it lasts until an admin lifts it.",
+    "contact": "If you think this is a mistake, write to {{email}}."
+  },
+  "adminSuspend": {
+    "duration": "Duration",
+    "durations": {
+      "1h": "1 hour",
+      "1d": "1 day",
+      "7d": "7 days",
+      "30d": "30 days",
+      "forever": "No end date"
+    },
+    "until": "until {{date}}"
+  },
+  "account": {
+    "info": "Account details",
+    "access": "Sign-in and security",
+    "accessHint": "Your password and second verification methods.",
+    "sessions": "Sessions",
+    "sessionsOpen": "Devices",
+    "sessionsHint": "See where you are signed in and log devices out.",
+    "emailNewLogin": "Email me about sign-ins from new devices",
+    "emailNewLoginHint": "You are told when your account is signed in to from a device you have not used before.",
+    "data": "Data and apps",
+    "danger": "Remove account",
+    "dangerHint": "Freezing can be undone. Deleting cannot."
+  },
+  "notify": {
+    "device": "This device",
+    "mentions": "Mentions",
+    "mentionsHint": "Applies to every server. To change it for one server, use that server's notification settings.",
+    "suppressEveryone": "Do not notify for @everyone and @here",
+    "suppressEveryoneHint": "These mentions skip your inbox and send no notification.",
+    "suppressRoles": "Do not notify for role mentions",
+    "suppressRolesHint": "A mention of a role you hold skips your inbox.",
+    "social": "Friends and digest",
+    "email": "Email",
+    "emailEvents": "Event reminder emails",
+    "emailEventsHint": "An email arrives shortly before an event you said you will attend. Not sent for servers you muted."
+  }
+}

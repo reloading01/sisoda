@@ -1,0 +1,89 @@
+{
+  "filters": {
+    "mine": "Bana atanan",
+    "more": "Süz",
+    "title": "Kartları süz",
+    "byLabel": "Etikete göre",
+    "anyLabel": "Tüm etiketler",
+    "byAssignee": "Atanan kişiye göre",
+    "anyAssignee": "Herkes",
+    "clear": "Filtreleri temizle"
+  },
+  "archived": {
+    "open": "Arşiv",
+    "title": "Arşivlenen kartlar",
+    "empty": "Arşivlenmiş kart yok."
+  },
+  "columns": {
+    "edit": "Sütunları düzenle",
+    "empty": "Bu sütunda kart yok.",
+    "hint": "En fazla {{count}} sütun olabilir. Son sütun, işi biten kartların sütunudur.",
+    "name": "{{position}}. sütunun adı",
+    "up": "{{name}} sütununu yukarı taşı",
+    "down": "{{name}} sütununu aşağı taşı",
+    "remove": "{{name}} sütununu kaldır",
+    "add": "Sütun ekle",
+    "removeNote": "Kaldırılan sütunların kartları ilk sütunun sonuna taşınır."
+  },
+  "card": {
+    "open": "Kartı aç",
+    "overdue": "Süresi geçti",
+    "comments_one": "{{count}} yorum",
+    "comments_other": "{{count}} yorum",
+    "assignees": "Atananlar: {{names}}",
+    "add": "Kart ekle",
+    "titleLabel": "Kart başlığı",
+    "titlePlaceholder": "Ne yapılacak?",
+    "create": "Ekle",
+    "notFound": "Kart bulunamadı. Silinmiş olabilir."
+  },
+  "move": {
+    "toColumn": "Sütuna taşı",
+    "up": "Yukarı taşı",
+    "down": "Aşağı taşı",
+    "failed": "Kart taşınamadı"
+  },
+  "panel": {
+    "title": "Kart",
+    "options": "Kart seçenekleri",
+    "archivedNote": "Arşivlendi",
+    "column": "Sütun",
+    "assignees": "Atananlar",
+    "assign": "Kişi ekle",
+    "assignMe": "Kendini ata",
+    "searchMembers": "Üye ara",
+    "noMembers": "Eklenebilecek üye yok.",
+    "unassign": "{{name}} kişisini karttan çıkar",
+    "nobody": "Kimse atanmadı",
+    "formerMember": "Ayrılmış üye",
+    "due": "Bitiş tarihi",
+    "noDue": "Tarih yok",
+    "clearDue": "Tarihi kaldır",
+    "labels": "Etiketler",
+    "addLabel": "Etiket ekle",
+    "removeLabel": "{{name}} etiketini kaldır",
+    "noLabels": "Etiket yok",
+    "labelName": "Etiket adı",
+    "labelTaken": "Bu kartta aynı adla bir etiket var.",
+    "description": "Açıklama",
+    "editDescription": "Düzenle",
+    "descriptionPlaceholder": "Ayrıntılar, bağlantılar, yapılacaklar listesi… Markdown kullanabilirsin.",
+    "noDescription": "Açıklama yok.",
+    "created": "{{name}} oluşturdu · {{date}}",
+    "updated": "son değişiklik {{date}}",
+    "comments": "Yorumlar",
+    "firstComment": "Yorum yaz",
+    "send": "Gönder",
+    "noComments": "Henüz yorum yok.",
+    "archive": "Arşivle",
+    "unarchive": "Arşivden çıkar",
+    "delete": "Kartı sil",
+    "deleteMessage": "\"{{title}}\" kartı ve yorumları silinecek. Bu geri alınamaz.",
+    "deleteConfirm": "Sil"
+  },
+  "system": {
+    "assigned": "{{author}} karta atadı: {{names}}",
+    "done": "{{author}} kartı tamamladı.",
+    "assignedNotice": "seni bir karta atadı"
+  }
+}

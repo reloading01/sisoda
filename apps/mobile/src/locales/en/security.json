@@ -1,0 +1,137 @@
+{
+  "nav": {
+    "devices": "Devices",
+    "privacy": "Privacy"
+  },
+  "email": {
+    "change": "Change email",
+    "newEmail": "New email address",
+    "hint": "A confirmation link goes to the new address and a notice to your current one. Your email doesn't change until the link is opened.",
+    "hintNoMail": "No email server is set up, so the address changes right away.",
+    "submit": "Send confirmation link",
+    "pending": "{{email}} is waiting for confirmation",
+    "pendingHint": "Open the link in that inbox. It's valid for 24 hours.",
+    "cancel": "Cancel request",
+    "sent": "We sent the confirmation link to {{email}}.",
+    "changed": "Your email address changed."
+  },
+  "passkeys": {
+    "title": "Passkeys and security keys",
+    "mobileHint": "Sign in with your fingerprint, face or screen lock instead of typing a password. With two-step verification on, it also stands in for the code. Tap a key to rename or remove it.",
+    "empty": "No keys yet.",
+    "add": "Add a passkey",
+    "addText": "Enter your password to continue. Your phone then opens a window to create the passkey.",
+    "continue": "Continue",
+    "signIn": "Sign in with a passkey",
+    "useKey": "Use a passkey",
+    "added": "Added {{date}}",
+    "lastUsed": "Last used {{date}}",
+    "rename": "Rename",
+    "name": "Name",
+    "remove": "Remove",
+    "removeTitle": "Remove this key?",
+    "removeText": "\"{{name}}\" will no longer sign you in.",
+    "save": "Save",
+    "errors": {
+      "NO_SCREEN_LOCK": "Passkeys need a screen lock (PIN, pattern, password or fingerprint) on this phone. Set one up in Settings → Security and try again.",
+      "NO_PLAY_SERVICES": "Google Play services is missing or out of date on this phone. Update it from the Play Store to use passkeys, or sign in with your password.",
+      "NO_PROVIDER": "No password manager is available to keep the passkey. Make sure a Google account is signed in on this phone (Settings → Passwords & accounts).",
+      "NO_CREDENTIAL": "This phone has no passkey for Sisoda. Sign in with your password and add one in Settings → Account.",
+      "CANCELLED": "Cancelled or timed out.",
+      "EXISTS": "This phone already has a passkey for this account.",
+      "FAILED": "The passkey request didn't go through: {{reason}}"
+    }
+  },
+  "deactivate": {
+    "title": "Deactivate account",
+    "hint": "Nothing is deleted. You're logged out everywhere and nobody can message you or send friend requests. Logging in again reactivates it.",
+    "confirm": "Deactivate account",
+    "badge": "Account deactivated"
+  },
+  "devices": {
+    "description": "Devices logged in to your account. If you see one you don't recognize, log it out and change your password. No location or IP address is stored.",
+    "current": "This device",
+    "others": "Other devices",
+    "none": "No other device is logged in.",
+    "lastActive": "Last active {{date}}",
+    "since": "Logged in {{date}}",
+    "logout": "Log out",
+    "logoutAll": "Log out of all other devices",
+    "logoutAllText": "Every session except this one ends.",
+    "logoutOneText": "The {{name}} session ends right away.",
+    "unknownBrowser": "Browser",
+    "clients": {
+      "web": "Browser",
+      "desktop": "Desktop app",
+      "android": "Android app",
+      "ios": "iOS app"
+    },
+    "failed": "Couldn't log it out: {{reason}}"
+  },
+  "privacy": {
+    "friendRequests": "Who can send friend requests",
+    "friendRequestOptions": {
+      "EVERYONE": "Everyone",
+      "FRIENDS_OF_FRIENDS": "Friends of friends",
+      "SERVER_MEMBERS": "People in my servers",
+      "NOBODY": "Nobody"
+    },
+    "profile": "Who can see profile details",
+    "profileHint": "About me, links and mutual friends and servers. Your name, avatar and status stay visible.",
+    "profileOptions": {
+      "EVERYONE": "Everyone",
+      "FRIENDS": "Only my friends",
+      "SERVER_MEMBERS": "My friends and people in my servers"
+    },
+    "failed": "Couldn't save: {{reason}}",
+    "hidden": "This person keeps their profile details private.",
+    "allowGroupDms": "Let people add me to group chats",
+    "allowGroupDmsHint": "When off, nobody can add you to a new group chat. Groups you are already in are not affected.",
+    "allowCalls": "Let friends call me",
+    "allowCallsHint": "When off, voice and video calls from direct messages do not ring you.",
+    "allowServerInvites": "Accept server invites from friends",
+    "allowServerInvitesHint": "When off, friends cannot send you a server invite in a direct message.",
+    "showVoiceStatus": "Show which voice channel I am in",
+    "showVoiceStatusHint": "When off, friends cannot see that you are in a voice channel.",
+    "sendTyping": "Share my typing indicator",
+    "sendTypingHint": "When off, others do not see \"typing\" while you write.",
+    "blocked": "Blocked people",
+    "blockedHint": "People you block cannot message or call you.",
+    "blockedNone": "You have not blocked anyone.",
+    "unblock": "Unblock"
+  },
+  "dnd": {
+    "title": "Do Not Disturb schedule",
+    "hint": "Every day between these times your status turns to Do Not Disturb by itself: no notifications, message sounds or ringing. Time zone: {{zone}}.",
+    "toggle": "Use a schedule",
+    "from": "From (HH:MM)",
+    "to": "To (HH:MM)",
+    "invalidTime": "Write the time like 23:30.",
+    "save": "Save",
+    "saved": "Saved."
+  },
+  "suspended": {
+    "title": "Your account is suspended",
+    "reason": "Reason: {{reason}}",
+    "noReason": "The admin didn't give a reason.",
+    "until": "The suspension ends on {{date}}.",
+    "indefinite": "The suspension has no end date; it lasts until an admin lifts it."
+  },
+  "adminSuspend": {
+    "duration": "Duration",
+    "durations": {
+      "1h": "1 hour",
+      "1d": "1 day",
+      "7d": "7 days",
+      "30d": "30 days",
+      "forever": "No end date"
+    },
+    "until": "until {{date}}"
+  },
+  "authorized": {
+    "title": "Authorized apps",
+    "hint": "Applications you allowed to read your account. Removing one ends its access at once.",
+    "revoke": "Remove access",
+    "revokeText": "{{name}} will no longer have access to your account."
+  }
+}

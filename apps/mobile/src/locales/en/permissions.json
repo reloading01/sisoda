@@ -1,0 +1,136 @@
+{
+  "groups": {
+    "general": "General",
+    "text": "Text",
+    "voice": "Voice",
+    "moderation": "Moderation"
+  },
+  "VIEW_CHANNEL": {
+    "label": "View channels",
+    "hint": "Sees channels in the list and reads their messages."
+  },
+  "MANAGE_CHANNELS": {
+    "label": "Manage channels",
+    "hint": "Creates, edits, deletes and reorders channels and categories."
+  },
+  "MANAGE_ROLES": {
+    "label": "Manage roles",
+    "hint": "Edits roles below their own highest role, assigns them to members and changes channel permissions."
+  },
+  "MANAGE_SERVER": {
+    "label": "Manage server",
+    "hint": "Manages the server's name, icon, rules and invites."
+  },
+  "CREATE_INVITE": {
+    "label": "Create invites",
+    "hint": "Creates invite links for the server."
+  },
+  "ADMINISTRATOR": {
+    "label": "Administrator",
+    "hint": "Has every permission and ignores channel restrictions. Only give this to people you trust."
+  },
+  "SEND_MESSAGES": {
+    "label": "Send messages",
+    "hint": "Posts in text channels."
+  },
+  "ADD_REACTIONS": {
+    "label": "Add reactions",
+    "hint": "Adds new emoji reactions to messages."
+  },
+  "ATTACH_FILES": {
+    "label": "Attach files",
+    "hint": "Uploads files and images to messages."
+  },
+  "MENTION_EVERYONE": {
+    "label": "Mention @everyone, @here and all roles",
+    "hint": "Notifies everyone in the channel, everyone online, or any role, including ones not open to mentions."
+  },
+  "MANAGE_MESSAGES": {
+    "label": "Manage messages",
+    "hint": "Deletes other people's messages and pins messages. Not affected by slow mode."
+  },
+  "CONNECT": {
+    "label": "Connect",
+    "hint": "Joins voice channels."
+  },
+  "SPEAK": {
+    "label": "Speak",
+    "hint": "Uses their microphone in voice channels."
+  },
+  "VIDEO": {
+    "label": "Camera and screen share",
+    "hint": "Turns on their camera and shares their screen in voice channels."
+  },
+  "MUTE_MEMBERS": {
+    "label": "Mute members",
+    "hint": "Turns off someone else's microphone in a voice channel."
+  },
+  "DEAFEN_MEMBERS": {
+    "label": "Deafen members",
+    "hint": "Stops someone else in a voice channel from hearing."
+  },
+  "MOVE_MEMBERS": {
+    "label": "Move members",
+    "hint": "Moves someone from one voice channel to another."
+  },
+  "SET_VOICE_CHANNEL_STATUS": {
+    "label": "Set voice channel status",
+    "hint": "Writes the short status shown under the name of the voice channel they are in."
+  },
+  "USE_ACTIVITIES": {
+    "label": "Use activities",
+    "hint": "Starts and controls watch together and games in a voice channel."
+  },
+  "KICK_MEMBERS": {
+    "label": "Kick members",
+    "hint": "Removes members from the server; they can come back with a new invite."
+  },
+  "BAN_MEMBERS": {
+    "label": "Ban members",
+    "hint": "Bans members from the server and lifts bans."
+  },
+  "MODERATE_MEMBERS": {
+    "label": "Time out members",
+    "hint": "Stops members from writing and speaking for a while."
+  },
+  "VIEW_AUDIT_LOG": {
+    "label": "View audit log",
+    "hint": "Sees the log of admin actions taken on the server."
+  },
+  "MANAGE_WEBHOOKS": {
+    "label": "Manage webhooks",
+    "hint": "Creates, renews and deletes webhook URLs that post into channels from outside."
+  },
+  "MANAGE_EMOJIS": {
+    "label": "Manage emojis, stickers and sounds",
+    "hint": "Uploads, edits and deletes the server's custom emojis, stickers and soundboard sounds."
+  },
+  "CHANGE_NICKNAME": {
+    "label": "Change nickname",
+    "hint": "Sets their own nickname on this server."
+  },
+  "MANAGE_NICKNAMES": {
+    "label": "Manage nicknames",
+    "hint": "Changes other members' nicknames."
+  },
+  "MANAGE_EVENTS": {
+    "label": "Manage events",
+    "hint": "Creates, edits and cancels server events."
+  },
+  "MANAGE_WIKI": {
+    "label": "Manage guide",
+    "hint": "Creates, edits, moves and deletes guide pages, and turns on community editing."
+  },
+  "CREATE_THREADS": {
+    "label": "Start threads",
+    "hint": "Starts threads from messages."
+  },
+  "VIEW_INSIGHTS": {
+    "label": "View server insights",
+    "hint": "Sees the charts of member count, joins, messages and voice use."
+  },
+  "SEND_TTS": {
+    "label": "Send text-to-speech messages",
+    "hint": "Sends messages with /tts that are read aloud to people who turned text-to-speech on."
+  }
+}

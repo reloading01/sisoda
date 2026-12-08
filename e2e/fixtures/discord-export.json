@@ -1,0 +1,178 @@
+{
+  "guild": {
+    "id": "100000000000000001",
+    "name": "Eski Sunucu",
+    "iconUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+  },
+  "channel": {
+    "id": "100000000000000010",
+    "type": "GuildTextChat",
+    "categoryId": "100000000000000002",
+    "category": "Genel Alan",
+    "name": "genel-sohbet",
+    "topic": "Her şey burada"
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2024-05-02T09:00:00.0000000+00:00",
+  "messages": [
+    {
+      "id": "1100000000000000001",
+      "type": "Default",
+      "timestamp": "2023-03-01T10:00:00.123+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Lavanta tarlası fotoğraflarını buraya koyalım mı? **kesinlikle**",
+      "author": {
+        "id": "200000000000000001",
+        "name": "ayse",
+        "discriminator": "0000",
+        "nickname": "Ayşe K.",
+        "color": "#3498DB",
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/200000000000000001/0123456789abcdef0123456789abcdef.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": { "id": "", "name": "👍", "code": "thumbsup", "isAnimated": false, "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg" },
+          "count": 3,
+          "users": []
+        },
+        {
+          "emoji": { "id": "300000000000000001", "name": "sisli", "code": "sisli", "isAnimated": false, "imageUrl": "https://cdn.discordapp.com/emojis/300000000000000001.png" },
+          "count": 1,
+          "users": []
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1100000000000000002",
+      "type": "Reply",
+      "timestamp": "2023-03-01T10:05:30.5+00:00",
+      "timestampEdited": "2023-03-01T10:06:00+00:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "<@200000000000000001> olur, plan <#100000000000000010> kanalında",
+      "author": {
+        "id": "200000000000000002",
+        "name": "mehmet",
+        "discriminator": "0000",
+        "nickname": null,
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [
+        {
+          "id": "400000000000000001",
+          "url": "https://cdn.discordapp.com/attachments/100000000000000010/400000000000000001/gezi-plani.pdf",
+          "fileName": "gezi-plani.pdf",
+          "fileSizeBytes": 20480
+        }
+      ],
+      "embeds": [
+        {
+          "title": "Lavanta rehberi",
+          "url": "https://ornek.test/lavanta-rehberi",
+          "timestamp": null,
+          "description": "",
+          "author": null,
+          "thumbnail": null,
+          "image": null,
+          "footer": null,
+          "fields": [],
+          "images": [],
+          "inlineEmojis": []
+        }
+      ],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "200000000000000001",
+          "name": "ayse",
+          "discriminator": "0000",
+          "nickname": "Ayşe K.",
+          "color": "#3498DB",
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/avatars/200000000000000001/0123456789abcdef0123456789abcdef.png?size=512"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1100000000000000001",
+        "channelId": "100000000000000010",
+        "guildId": "100000000000000001"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1100000000000000003",
+      "type": "Default",
+      "timestamp": "2023-03-02T18:30:00+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@everyone yarın sabah toplanıyoruz \"erken\" gelin",
+      "author": {
+        "id": "200000000000000003",
+        "name": "sisbot",
+        "discriminator": "0000",
+        "nickname": null,
+        "color": null,
+        "isBot": true,
+        "roles": [],
+        "avatarUrl": "media/avatars/sisbot.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1100000000000000004",
+      "type": "Default",
+      "timestamp": "2023-03-02T18:31:00+00:00",
+      "content": "yazarı olmayan kayıt"
+    },
+    {
+      "id": "1100000000000000005",
+      "type": "ChannelPinnedMessage",
+      "timestamp": "2023-03-02T18:32:00+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "",
+      "author": {
+        "id": "200000000000000002",
+        "name": "mehmet",
+        "discriminator": "0000",
+        "nickname": null,
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 5
+}

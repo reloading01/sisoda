@@ -1,0 +1,43 @@
+{
+  "dialogs": {
+    "announcementHint": "Members read, people allowed to write post. Published messages also go to the servers following this channel."
+  },
+  "publish": {
+    "action": "Publish",
+    "title": "Publish this message?",
+    "message": "The message also goes to the servers following this channel. A message is published once; if you edit or delete it later, the copies change too.",
+    "badge": "Published"
+  },
+  "crosspost": {
+    "label": "Published",
+    "source": "#{{channel}} · {{server}}"
+  },
+  "follow": {
+    "button": "Follow",
+    "title": "Follow #{{name}}",
+    "description": "Announcements published in this channel arrive in the text channel you pick.",
+    "server": "Server",
+    "channel": "Channel",
+    "noServers": "To follow announcements you need permission to manage webhooks in a server.",
+    "submit": "Follow",
+    "done": "Announcements will now arrive in #{{channel}}."
+  },
+  "settings": {
+    "nav": "Followed announcements",
+    "title": "Followed announcements",
+    "description": "Announcement channels that publish into this channel. After unfollowing, new announcements stop; the ones already here stay.",
+    "empty": "This channel doesn't follow any announcement channel yet. Add one with the \"Follow\" button in an announcement channel's header.",
+    "addedBy": "Added by {{name}}, {{date}}",
+    "remove": "Unfollow",
+    "removeTitle": "Unfollow?",
+    "removeMessage": "New announcements from {{name}} will no longer arrive in this channel.",
+    "limit": "{{count}}/{{max}} follows"
+  },
+  "followers": {
+    "title": "Following servers",
+    "count_one": "{{count}} server follows this channel.",
+    "count_other": "{{count}} servers follow this channel.",
+    "none": "No server follows this channel yet.",
+    "private": "Which servers follow it isn't shown."
+  }
+}

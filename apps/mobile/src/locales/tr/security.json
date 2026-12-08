@@ -1,0 +1,137 @@
+{
+  "nav": {
+    "devices": "Cihazlar",
+    "privacy": "Gizlilik"
+  },
+  "email": {
+    "change": "E-postayı değiştir",
+    "newEmail": "Yeni e-posta adresi",
+    "hint": "Yeni adrese bir onay bağlantısı, şu anki adresine de bir bilgi e-postası gider. Bağlantı açılana kadar e-postan değişmez.",
+    "hintNoMail": "E-posta sunucusu ayarlı olmadığı için adres hemen değişir.",
+    "submit": "Onay bağlantısı gönder",
+    "pending": "{{email}} onay bekliyor",
+    "pendingHint": "Gelen kutundaki bağlantıyı aç. Bağlantı 24 saat geçerli.",
+    "cancel": "İsteği iptal et",
+    "sent": "Onay bağlantısını {{email}} adresine gönderdik.",
+    "changed": "E-posta adresin değişti."
+  },
+  "passkeys": {
+    "title": "Passkey ve güvenlik anahtarları",
+    "mobileHint": "Şifre yazmadan parmak izi, yüz tanıma ya da ekran kilidinle giriş yap. İki adımlı doğrulama açıksa kod yerine de kullanılır. Anahtara dokunarak yeniden adlandırabilir ya da kaldırabilirsin.",
+    "empty": "Henüz anahtar yok.",
+    "add": "Passkey ekle",
+    "addText": "Devam etmek için şifreni gir. Ardından telefonun passkey oluşturman için bir pencere açar.",
+    "continue": "Devam et",
+    "signIn": "Passkey ile giriş yap",
+    "useKey": "Passkey kullan",
+    "added": "Eklendi: {{date}}",
+    "lastUsed": "Son kullanım: {{date}}",
+    "rename": "Yeniden adlandır",
+    "name": "Ad",
+    "remove": "Kaldır",
+    "removeTitle": "Anahtar kaldırılsın mı?",
+    "removeText": "\"{{name}}\" ile artık giriş yapılamaz.",
+    "save": "Kaydet",
+    "errors": {
+      "NO_SCREEN_LOCK": "Passkey için telefonda ekran kilidi (PIN, desen, şifre ya da parmak izi) olmalı. Ayarlar → Güvenlik'ten bir ekran kilidi kur ve tekrar dene.",
+      "NO_PLAY_SERVICES": "Bu telefonda Google Play Hizmetleri yok ya da güncel değil. Passkey için Google Play Hizmetleri'ni Play Store'dan güncelle ya da şifrenle giriş yap.",
+      "NO_PROVIDER": "Passkey saklayacak bir şifre yöneticisi bulunamadı. Telefonda bir Google hesabıyla oturum açık olmalı (Ayarlar → Şifreler ve hesaplar).",
+      "NO_CREDENTIAL": "Bu telefonda Sisoda için kayıtlı bir passkey yok. Şifrenle giriş yapıp Ayarlar → Hesap'tan passkey ekleyebilirsin.",
+      "CANCELLED": "İşlem iptal edildi ya da süresi doldu.",
+      "EXISTS": "Bu telefonda bu hesap için zaten bir passkey var.",
+      "FAILED": "Passkey işlemi tamamlanamadı: {{reason}}"
+    }
+  },
+  "deactivate": {
+    "title": "Hesabı dondur",
+    "hint": "Hesabın silinmez. Tüm cihazlardan çıkış yapılır, kimse sana mesaj ya da arkadaşlık isteği gönderemez. Tekrar giriş yapınca hesabın açılır.",
+    "confirm": "Hesabı dondur",
+    "badge": "Hesap dondurulmuş"
+  },
+  "devices": {
+    "description": "Hesabına giriş yapılmış cihazlar. Tanımadığın bir cihaz görürsen çıkış yaptır ve şifreni değiştir. Konum ya da IP adresi saklanmaz.",
+    "current": "Bu cihaz",
+    "others": "Diğer cihazlar",
+    "none": "Başka cihazda açık oturum yok.",
+    "lastActive": "Son etkinlik: {{date}}",
+    "since": "Giriş: {{date}}",
+    "logout": "Çıkış yaptır",
+    "logoutAll": "Diğer tüm cihazlardan çıkış yap",
+    "logoutAllText": "Bu cihaz dışındaki tüm oturumlar kapanır.",
+    "logoutOneText": "{{name}} oturumu hemen kapanır.",
+    "unknownBrowser": "Tarayıcı",
+    "clients": {
+      "web": "Tarayıcı",
+      "desktop": "Masaüstü uygulaması",
+      "android": "Android uygulaması",
+      "ios": "iOS uygulaması"
+    },
+    "failed": "Çıkış yaptırılamadı: {{reason}}"
+  },
+  "privacy": {
+    "friendRequests": "Arkadaşlık isteği gönderebilenler",
+    "friendRequestOptions": {
+      "EVERYONE": "Herkes",
+      "FRIENDS_OF_FRIENDS": "Arkadaşlarımın arkadaşları",
+      "SERVER_MEMBERS": "Aynı sunucudaki kişiler",
+      "NOBODY": "Hiç kimse"
+    },
+    "profile": "Profil ayrıntılarını görebilenler",
+    "profileHint": "Hakkımda, bağlantılar ve ortak arkadaş/sunucu listesi. Adın, avatarın ve durumun herkese görünür.",
+    "profileOptions": {
+      "EVERYONE": "Herkes",
+      "FRIENDS": "Yalnızca arkadaşlarım",
+      "SERVER_MEMBERS": "Arkadaşlarım ve aynı sunucudaki kişiler"
+    },
+    "failed": "Kaydedilemedi: {{reason}}",
+    "hidden": "Bu kişi profil ayrıntılarını gizliyor.",
+    "allowGroupDms": "Grup sohbetlerine eklenebileyim",
+    "allowGroupDmsHint": "Kapalıyken kimse seni yeni bir grup sohbetine ekleyemez. Zaten içinde olduğun gruplar etkilenmez.",
+    "allowCalls": "Arkadaşlarım beni arayabilsin",
+    "allowCallsHint": "Kapalıyken özel mesajlardan sesli ve görüntülü arama çalmaz.",
+    "allowServerInvites": "Arkadaşlarımdan sunucu daveti alayım",
+    "allowServerInvitesHint": "Kapalıyken arkadaşların sana özel mesajla sunucu daveti gönderemez.",
+    "showVoiceStatus": "Hangi ses kanalında olduğum görünsün",
+    "showVoiceStatusHint": "Kapalıyken arkadaşların ses kanalında olduğunu göremez.",
+    "sendTyping": "Yazıyor göstergesini paylaş",
+    "sendTypingHint": "Kapalıyken yazarken başkalarına “yazıyor” görünmez.",
+    "blocked": "Engellenen kişiler",
+    "blockedHint": "Engellediklerin sana mesaj yazamaz ve seni arayamaz.",
+    "blockedNone": "Kimseyi engellemedin.",
+    "unblock": "Engeli kaldır"
+  },
+  "dnd": {
+    "title": "Rahatsız etmeyin zamanlaması",
+    "hint": "Her gün bu saatler arasında durumun kendiliğinden \"Rahatsız etmeyin\" olur: bildirim, mesaj sesi ve zil gelmez. Saat dilimi: {{zone}}.",
+    "toggle": "Zamanlamayı kullan",
+    "from": "Başlangıç (SS:DD)",
+    "to": "Bitiş (SS:DD)",
+    "invalidTime": "Saati 23:30 biçiminde yaz.",
+    "save": "Kaydet",
+    "saved": "Kaydedildi."
+  },
+  "suspended": {
+    "title": "Hesabın askıya alındı",
+    "reason": "Sebep: {{reason}}",
+    "noReason": "Yönetici bir sebep yazmadı.",
+    "until": "Askı {{date}} tarihinde kalkacak.",
+    "indefinite": "Askı süresiz; yönetici kaldırana kadar sürer."
+  },
+  "adminSuspend": {
+    "duration": "Süre",
+    "durations": {
+      "1h": "1 saat",
+      "1d": "1 gün",
+      "7d": "7 gün",
+      "30d": "30 gün",
+      "forever": "Süresiz"
+    },
+    "until": "{{date}} tarihine kadar"
+  },
+  "authorized": {
+    "title": "Yetkili uygulamalar",
+    "hint": "Hesabını okumasına izin verdiğin uygulamalar. Kaldırınca erişimleri hemen biter.",
+    "revoke": "Erişimi kaldır",
+    "revokeText": "{{name}} hesabına artık erişemeyecek."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "focus": {
+    "label": "Focus timer",
+    "open": "Focus timer",
+    "work": "Focus",
+    "break": "Break",
+    "remaining": "Time left",
+    "phaseNow": "Now: {{phase}}",
+    "round": "Round {{count}}",
+    "plan": "{{work}} min focus, {{break}} min break",
+    "startTitle": "Start a focus timer",
+    "restartTitle": "Restart the timer",
+    "presets": "Durations",
+    "preset": "{{work}} / {{break}} min",
+    "custom": "Custom",
+    "workMinutes": "Focus (min)",
+    "breakMinutes": "Break (min)",
+    "start": "Start",
+    "cancel": "Cancel",
+    "skipToBreak": "Skip to break",
+    "skipToWork": "Back to focus",
+    "stop": "Stop",
+    "errors": {
+      "VALIDATION": "Focus must be 5-120 and break 1-60 minutes.",
+      "NOT_IN_CHANNEL": "Only people connected to this voice channel can control the timer.",
+      "TIMED_OUT": "You can't control the timer while timed out.",
+      "RATE_LIMITED": "Too many changes. Wait a moment and try again.",
+      "NOT_FOUND": "The timer is no longer running.",
+      "INTERNAL": "Something went wrong. Try again.",
+      "timeout": "The server did not answer. Check your connection and try again."
+    }
+  },
+  "appearance": {
+    "density": "Message density",
+    "densities": {
+      "comfortable": "Comfortable",
+      "compact": "Compact"
+    },
+    "fontSize": "Font size",
+    "preview": "Preview: messages and menus appear at this size.",
+    "reducedMotion": "Reduce motion",
+    "reducedMotionSystem": "Follows your device's motion setting by default.",
+    "deviceOnly": "These settings are stored on this device only.",
+    "tts": "Read /tts messages aloud",
+    "ttsHint": "Messages sent with /tts in the open channel are read aloud on this device."
+  }
+}

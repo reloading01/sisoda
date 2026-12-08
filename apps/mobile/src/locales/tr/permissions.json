@@ -1,0 +1,136 @@
+{
+  "groups": {
+    "general": "Genel",
+    "text": "Metin",
+    "voice": "Ses",
+    "moderation": "Moderasyon"
+  },
+  "VIEW_CHANNEL": {
+    "label": "Kanalı görüntüle",
+    "hint": "Kanalları listede görür ve mesajlarını okur."
+  },
+  "MANAGE_CHANNELS": {
+    "label": "Kanalları yönet",
+    "hint": "Kanal ve kategori oluşturur, düzenler, siler, sıralar."
+  },
+  "MANAGE_ROLES": {
+    "label": "Rolleri yönet",
+    "hint": "Kendi en yüksek rolünün altındaki rolleri düzenler, üyelere verir ve kanal izinlerini değiştirir."
+  },
+  "MANAGE_SERVER": {
+    "label": "Sunucuyu yönet",
+    "hint": "Sunucunun adını, ikonunu, kurallarını ve davetlerini yönetir."
+  },
+  "CREATE_INVITE": {
+    "label": "Davet oluştur",
+    "hint": "Sunucu için davet linki oluşturur."
+  },
+  "ADMINISTRATOR": {
+    "label": "Yönetici",
+    "hint": "Bütün izinlere sahip olur, kanal kısıtlamaları da onu etkilemez. Yalnızca güvendiğin kişilere ver."
+  },
+  "SEND_MESSAGES": {
+    "label": "Mesaj gönder",
+    "hint": "Metin kanallarına mesaj yazar."
+  },
+  "ADD_REACTIONS": {
+    "label": "Tepki ekle",
+    "hint": "Mesajlara yeni emoji tepkisi ekler."
+  },
+  "ATTACH_FILES": {
+    "label": "Dosya ekle",
+    "hint": "Mesajlara dosya ve resim yükler."
+  },
+  "MENTION_EVERYONE": {
+    "label": "@everyone, @here ve tüm rollerden bahset",
+    "hint": "Kanaldaki herkese, çevrimiçi olanlara ya da bahsedilmeye kapalı roller dahil her role bildirim gönderir."
+  },
+  "MANAGE_MESSAGES": {
+    "label": "Mesajları yönet",
+    "hint": "Başkalarının mesajlarını siler, mesaj sabitler. Yavaş moddan etkilenmez."
+  },
+  "CONNECT": {
+    "label": "Bağlan",
+    "hint": "Ses kanallarına katılır."
+  },
+  "SPEAK": {
+    "label": "Konuş",
+    "hint": "Ses kanallarında mikrofonunu kullanır."
+  },
+  "VIDEO": {
+    "label": "Kamera ve ekran paylaşımı",
+    "hint": "Ses kanallarında kamerasını açar ve ekranını paylaşır."
+  },
+  "MUTE_MEMBERS": {
+    "label": "Üyeleri sustur",
+    "hint": "Ses kanalındaki başka birinin mikrofonunu kapatır."
+  },
+  "DEAFEN_MEMBERS": {
+    "label": "Üyeleri sağırlaştır",
+    "hint": "Ses kanalındaki başka birinin sesi duymasını engeller."
+  },
+  "MOVE_MEMBERS": {
+    "label": "Üyeleri taşı",
+    "hint": "Ses kanalındaki birini başka bir ses kanalına taşır."
+  },
+  "SET_VOICE_CHANNEL_STATUS": {
+    "label": "Ses kanalı durumu ayarla",
+    "hint": "Bulunduğu ses kanalının adının altında görünen kısa durumu yazar."
+  },
+  "USE_ACTIVITIES": {
+    "label": "Etkinlikleri kullan",
+    "hint": "Ses kanalında birlikte izleme ve oyunları başlatır, yönetir."
+  },
+  "KICK_MEMBERS": {
+    "label": "Üyeleri at",
+    "hint": "Üyeleri sunucudan çıkarır; yeni bir davetle geri gelebilirler."
+  },
+  "BAN_MEMBERS": {
+    "label": "Üyeleri yasakla",
+    "hint": "Üyeleri sunucudan yasaklar ve yasakları kaldırır."
+  },
+  "MODERATE_MEMBERS": {
+    "label": "Zaman aşımı uygula",
+    "hint": "Üyelerin bir süre yazmasını ve konuşmasını engeller."
+  },
+  "VIEW_AUDIT_LOG": {
+    "label": "Denetim kaydını görüntüle",
+    "hint": "Sunucuda yapılan yönetim işlemlerinin kaydını görür."
+  },
+  "MANAGE_WEBHOOKS": {
+    "label": "Webhook'ları yönet",
+    "hint": "Kanala dışarıdan mesaj gönderen webhook adreslerini oluşturur, yeniler ve siler."
+  },
+  "MANAGE_EMOJIS": {
+    "label": "Emoji, çıkartma ve sesleri yönet",
+    "hint": "Sunucuya özel emoji, çıkartma ve ses paneli seslerini yükler, düzenler ve siler."
+  },
+  "CHANGE_NICKNAME": {
+    "label": "Takma adını değiştir",
+    "hint": "Bu sunucuda kendine takma ad koyar."
+  },
+  "MANAGE_NICKNAMES": {
+    "label": "Takma adları yönet",
+    "hint": "Başka üyelerin takma adını değiştirir."
+  },
+  "MANAGE_EVENTS": {
+    "label": "Etkinlikleri yönet",
+    "hint": "Sunucu etkinlikleri oluşturur, düzenler ve iptal eder."
+  },
+  "MANAGE_WIKI": {
+    "label": "Wiki'yi yönet",
+    "hint": "Wiki sayfaları oluşturur, düzenler, taşır ve siler; topluluk düzenlemesini açar."
+  },
+  "CREATE_THREADS": {
+    "label": "Konu başlat",
+    "hint": "Mesajlardan konu başlatır."
+  },
+  "VIEW_INSIGHTS": {
+    "label": "Sunucu istatistiklerini görüntüle",
+    "hint": "Üye sayısı, katılımlar, mesajlar ve ses kullanımı grafiklerini görür."
+  },
+  "SEND_TTS": {
+    "label": "Sesli okunan mesaj gönder",
+    "hint": "/tts ile, metin okumayı açmış kişilere sesli okunan mesaj gönderir."
+  }
+}

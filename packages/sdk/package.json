@@ -1,0 +1,29 @@
+{
+  "name": "@sisoda/sdk",
+  "version": "0.1.0",
+  "description": "Sisoda bot SDK: REST, realtime gateway, application commands and interactions",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && cp dist/index.js ../../apps/web/public/sdk/sisoda-bot.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "socket.io-client": "4.8.4"
+  },
+  "devDependencies": {
+    "@sisoda/shared": "0.0.0"
+  }
+}

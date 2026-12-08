@@ -1,0 +1,121 @@
+import { app } from 'electron';
+import { settings } from './settings';
+
+const tr = {
+  about: 'Sisoda hakkında',
+  hide: "Sisoda'yı gizle",
+  hideOthers: 'Diğerlerini gizle',
+  showAll: 'Tümünü göster',
+  quit: "Sisoda'dan çık",
+  show: "Sisoda'yı göster",
+  edit: 'Düzen',
+  undo: 'Geri al',
+  redo: 'Yinele',
+  cut: 'Kes',
+  copy: 'Kopyala',
+  paste: 'Yapıştır',
+  selectAll: 'Tümünü seç',
+  copyLink: 'Bağlantıyı kopyala',
+  view: 'Görünüm',
+  reload: 'Yeniden yükle',
+  devTools: 'Geliştirici araçları',
+  resetZoom: 'Gerçek boyut',
+  zoomIn: 'Yakınlaştır',
+  zoomOut: 'Uzaklaştır',
+  fullScreen: 'Tam ekran',
+  window: 'Pencere',
+  minimize: 'Küçült',
+  close: 'Kapat',
+  unread: 'Okunmamış mesajlar var',
+  settings: 'Ayarlar…',
+  checkUpdates: 'Güncellemeleri denetle…',
+  help: 'Yardım',
+  privacy: 'Gizlilik politikası',
+  terms: 'Kullanım şartları',
+  developerDocs: 'Geliştirici belgeleri',
+  zoom: 'Büyüt',
+  front: 'Tümünü öne getir',
+  connecting: 'Bağlanıyor…',
+  offlineTitle: "Sisoda'ya ulaşılamıyor",
+  offlineBody: 'İnternet bağlantını kontrol et. Bağlantı gelince Sisoda kendiliğinden açılır.',
+  retryIn: '{{n}} saniye içinde yeniden denenecek',
+  retry: 'Tekrar dene',
+  pickerTitle: 'Ekran paylaş',
+  pickerScreens: 'Ekranlar',
+  pickerWindows: 'Pencereler',
+  pickerEmpty: 'Paylaşılabilecek bir şey bulunamadı.',
+  pickerAudio: 'Bilgisayarın sesini de paylaş',
+  pickerCancel: 'Vazgeç',
+  pickerShare: 'Paylaş',
+  pickerScreen: 'Ekran {{n}}',
+  pickerDenied: "Ekranı paylaşmak için Sisoda'ya ekran kaydı izni vermelisin. İzni verdikten sonra Sisoda'yı yeniden başlat.",
+  pickerOpenSettings: "Sistem Ayarları'nı aç",
+  passkeyPick: 'Hangi hesapla giriş yapılsın?',
+};
+
+const en: typeof tr = {
+  about: 'About Sisoda',
+  hide: 'Hide Sisoda',
+  hideOthers: 'Hide others',
+  showAll: 'Show all',
+  quit: 'Quit Sisoda',
+  show: 'Show Sisoda',
+  edit: 'Edit',
+  undo: 'Undo',
+  redo: 'Redo',
+  cut: 'Cut',
+  copy: 'Copy',
+  paste: 'Paste',
+  selectAll: 'Select all',
+  copyLink: 'Copy link',
+  view: 'View',
+  reload: 'Reload',
+  devTools: 'Developer tools',
+  resetZoom: 'Actual size',
+  zoomIn: 'Zoom in',
+  zoomOut: 'Zoom out',
+  fullScreen: 'Full screen',
+  window: 'Window',
+  minimize: 'Minimize',
+  close: 'Close',
+  unread: 'Unread messages',
+  settings: 'Settings…',
+  checkUpdates: 'Check for updates…',
+  help: 'Help',
+  privacy: 'Privacy policy',
+  terms: 'Terms of use',
+  developerDocs: 'Developer docs',
+  zoom: 'Zoom',
+  front: 'Bring all to front',
+  connecting: 'Connecting…',
+  offlineTitle: "Can't reach Sisoda",
+  offlineBody: 'Check your internet connection. Sisoda opens by itself once it is back.',
+  retryIn: 'Trying again in {{n}} seconds',
+  retry: 'Try again',
+  pickerTitle: 'Share your screen',
+  pickerScreens: 'Screens',
+  pickerWindows: 'Windows',
+  pickerEmpty: 'Nothing to share was found.',
+  pickerAudio: "Also share your computer's sound",
+  pickerCancel: 'Cancel',
+  pickerShare: 'Share',
+  pickerScreen: 'Screen {{n}}',
+  pickerDenied: 'To share your screen, give Sisoda screen recording permission, then restart Sisoda.',
+  pickerOpenSettings: 'Open System Settings',
+  passkeyPick: 'Which account do you want to sign in with?',
+};
+
+export type Strings = typeof tr;
+
+// The web app's language once it has reported one, else the system's; needs the app to be ready.
+export function lang(): 'tr' | 'en' {
+  return settings.language ?? (app.getPreferredSystemLanguages()[0]?.toLowerCase().startsWith('tr') ? 'tr' : 'en');
+}
+
+export function strings(): Strings {
+  return lang() === 'tr' ? tr : en;
+}
+
+export function fill(text: string, values: Record<string, string>) {
+  return text.replace(/\{\{(\w+)\}\}/g, (_, key: string) => values[key] ?? '');
+}

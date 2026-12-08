@@ -1,0 +1,217 @@
+{
+  "stickers": {
+    "button": "Çıkartma gönder",
+    "search": "Çıkartma ara",
+    "empty": "Bu sunucuda henüz çıkartma yok.",
+    "noMatch": "Eşleşen çıkartma yok.",
+    "send": "{{name}} çıkartmasını gönder",
+    "deleted": "Çıkartma silindi"
+  },
+  "components": {
+    "choose": "Seç",
+    "pickBetween": "{{min}} ile {{max}} arasında seçenek seç.",
+    "confirm": "Seç",
+    "failed": "Uygulamaya ulaşılamadı"
+  },
+  "modal": {
+    "from": "{{name}} uygulamasından",
+    "submit": "Gönder",
+    "required": "Bu alan zorunlu.",
+    "minLength": "En az {{count}} karakter olmalı.",
+    "maxLength": "En fazla {{count}} karakter olabilir."
+  },
+  "interaction": {
+    "thinking": "{{name}} düşünüyor…",
+    "failed": "Uygulama yanıt vermedi."
+  },
+  "ephemeral": {
+    "onlyYou": "Yalnızca sen görebilirsin",
+    "dismiss": "Kapat"
+  },
+  "invite": {
+    "title": "Sunucu daveti",
+    "label": "Sunucu daveti: {{name}}",
+    "loading": "Davet yükleniyor…",
+    "invalid": "Davet geçersiz veya süresi dolmuş.",
+    "counts": "{{online}} çevrimiçi · {{count}} üye",
+    "join": "Katıl",
+    "goToServer": "Sunucuya git",
+    "channel": "Kanal: {{name}}"
+  },
+  "code": {
+    "copy": "Kopyala",
+    "copied": "Kopyalandı"
+  },
+  "publish": {
+    "action": "Yayınla",
+    "title": "Mesaj yayınlansın mı?",
+    "message": "Mesaj bu kanalı takip eden sunuculara da gönderilir. Bir mesaj yalnızca bir kez yayınlanır; sonradan düzenlersen ya da silersen kopyalar da değişir.",
+    "badge": "Yayınlandı"
+  },
+  "crosspost": {
+    "label": "Yayınlandı",
+    "source": "#{{channel}} · {{server}}"
+  },
+  "gallery": {
+    "save": "Galeriye kaydet",
+    "saved": "Resim galeriye kaydedildi",
+    "failed": "Resim kaydedilemedi",
+    "denied": "Galeriye kaydetmek için fotoğraf izni gerekiyor. İzni telefonun ayarlarından verebilirsin."
+  },
+  "markUnread": "Okunmadı olarak işaretle",
+  "jumpToReply": "{{name}} adlı kişinin mesajına git",
+  "replyNotLoaded": "Bu mesaj henüz yüklenmedi.",
+  "unknownChannel": "#erişilemeyen-kanal",
+  "messageLinkSuffix": "mesaj",
+  "mentionEveryone": "Kanaldaki herkese bildirim gider",
+  "mentionHere": "Kanalda çevrimiçi olanlara bildirim gider",
+  "mentionRole": "Bu roldeki herkese bildirim gider",
+  "deletedRole": "silinmiş-rol",
+  "roleMembers_one": "{{count}} üye",
+  "roleMembers_other": "{{count}} üye",
+  "roleNoMembers": "Bu rolde kimse yok.",
+  "timedOut": "Zaman aşımındasın, {{time}} sonra yazabilirsin.",
+  "slowMode": "Yavaş mod: iki mesaj arasında {{time}} beklenir.",
+  "slowModeWait": "Yavaş mod: {{time}} sonra yazabilirsin.",
+  "time": {
+    "seconds": "{{count}} saniye",
+    "minutes": "{{count}} dakika",
+    "hours": "{{count}} saat",
+    "days": "{{count}} gün"
+  },
+  "slash": {
+    "builtin": "Dahili",
+    "needsText": "Bu komut bir metin bekliyor.",
+    "noSuchMember": "Bu sunucuda {{name}} adında biri yok.",
+    "badNumber": "{{min}} ile {{max}} arasında bir sayı yaz.",
+    "ban": "Kişiyi sunucudan yasaklar",
+    "clear": "Bu kanaldaki son mesajları siler (en fazla 100)",
+    "gif": "GIF ara ve gönder",
+    "invite": "Sunucuya davet bağlantısı oluştur",
+    "kick": "Kişiyi sunucudan atar",
+    "me": "Mesajını vurgulu gönderir",
+    "nick": "Bu sunucudaki takma adını değiştirir; boş bırakırsan kaldırır",
+    "poll": "Anket oluştur",
+    "shrug": "Mesajına ¯\\_(ツ)_/¯ ekler",
+    "slowmode": "Kanalda yavaş modu ayarlar; 0 kapatır",
+    "spoiler": "Mesajını spoiler olarak gizler",
+    "tableflip": "Mesajına (╯°□°)╯︵ ┻━┻ ekler",
+    "thread": "Bu kanalda yeni bir konu başlat",
+    "timeout": "Kişiye dakika cinsinden zaman aşımı verir",
+    "tts": "Mesajını, metin okumayı açmış kişilere sesli okutur",
+    "unflip": "Mesajına ┬─┬ノ( º _ ºノ) ekler",
+    "confirm": {
+      "clear": { "title": "Mesajları sil", "message": "Bu kanaldaki son {{count}} mesaj kalıcı olarak silinecek.", "label": "Sil" },
+      "kick": { "title": "Sunucudan at", "message": "{{name}} sunucudan atılacak. Davetle yeniden katılabilir.", "label": "At" },
+      "ban": { "title": "Yasakla", "message": "{{name}} sunucudan yasaklanacak ve yeniden katılamayacak.", "label": "Yasakla" }
+    }
+  },
+  "command": {
+    "optional": "{{name}} (isteğe bağlı)",
+    "yes": "Evet",
+    "no": "Hayır",
+    "required": "Bu seçenek zorunlu.",
+    "integer": "Tam sayı gir.",
+    "number": "Sayı gir.",
+    "run": "Gönder",
+    "between": "{{min}} ile {{max}} arasında bir değer gir.",
+    "atLeast": "En az {{min}} olmalı.",
+    "atMost": "En fazla {{max}} olabilir.",
+    "minLength": "En az {{count}} karakter olmalı.",
+    "maxLength": "En fazla {{count}} karakter olabilir.",
+    "pickFile": "Dosya seç",
+    "removeFile": "{{name}} dosyasını kaldır",
+    "choose": "Seç",
+    "members": "Üyeler",
+    "roles": "Roller",
+    "channels": "Kanallar",
+    "noChoices": "Seçilecek bir şey yok.",
+    "tooLarge": "{{name}} çok büyük; en fazla {{size}} olabilir.",
+    "pickSubcommand": "/{{name}} için bir alt komut seç."
+  },
+  "relative": {
+    "past": {
+      "second_one": "{{count}} saniye önce",
+      "second_other": "{{count}} saniye önce",
+      "minute_one": "{{count}} dakika önce",
+      "minute_other": "{{count}} dakika önce",
+      "hour_one": "{{count}} saat önce",
+      "hour_other": "{{count}} saat önce",
+      "day_one": "{{count}} gün önce",
+      "day_other": "{{count}} gün önce",
+      "month_one": "{{count}} ay önce",
+      "month_other": "{{count}} ay önce",
+      "year_one": "{{count}} yıl önce",
+      "year_other": "{{count}} yıl önce"
+    },
+    "future": {
+      "second_one": "{{count}} saniye sonra",
+      "second_other": "{{count}} saniye sonra",
+      "minute_one": "{{count}} dakika sonra",
+      "minute_other": "{{count}} dakika sonra",
+      "hour_one": "{{count}} saat sonra",
+      "hour_other": "{{count}} saat sonra",
+      "day_one": "{{count}} gün sonra",
+      "day_other": "{{count}} gün sonra",
+      "month_one": "{{count}} ay sonra",
+      "month_other": "{{count}} ay sonra",
+      "year_one": "{{count}} yıl sonra",
+      "year_other": "{{count}} yıl sonra"
+    }
+  },
+  "leaving": {
+    "title": "Sisoda'dan ayrılıyorsun",
+    "text": "Bu link seni şu adrese götürüyor:\n\n{{url}}",
+    "back": "Geri dön",
+    "trust": "{{domain}} adına güven",
+    "visit": "Siteyi aç"
+  },
+  "filePreview": {
+    "download": "İndir",
+    "loading": "Yükleniyor…",
+    "expand_one": "Tümünü göster ({{count}} satır)",
+    "expand_other": "Tümünü göster ({{count}} satır)",
+    "collapse": "Daralt",
+    "truncated": "Önizleme kısaltıldı."
+  },
+  "alt": {
+    "show": "Alt metni göster",
+    "edit": "{{name}} için alt metin",
+    "menu": "Alt metni düzenle",
+    "title": "Alt metin",
+    "hint": "Ekran okuyucular resmi bu metinle anlatır.",
+    "label": "Açıklama",
+    "save": "Kaydet"
+  },
+  "embed": {
+    "play": "{{title}} oynat"
+  },
+  "timestamp": {
+    "menu": "Zaman damgası",
+    "title": "Zaman damgası",
+    "hint": "Herkes bu zamanı kendi saat diliminde görür.",
+    "day": "Gün (YYYY-AA-GG)",
+    "time": "Saat",
+    "invalid": "Günü 2026-12-31, saati 20:30 biçiminde yaz.",
+    "styles": {
+      "t": "kısa saat",
+      "T": "uzun saat",
+      "d": "kısa tarih",
+      "D": "uzun tarih",
+      "f": "tarih ve saat",
+      "F": "gün, tarih ve saat",
+      "R": "göreli"
+    }
+  },
+  "viewer": {
+    "position": "{{index}} / {{count}}"
+  },
+  "attach": {
+    "camera": "Kamera",
+    "cameraDenied": "Fotoğraf çekmek için kamera izni gerekiyor. İzni telefonun ayarlarından verebilirsin.",
+    "gallery": "Galeri",
+    "allowPhotos": "Son fotoğrafların burada görünsün mü? İzin vermek için dokun.",
+    "send_one": "Gönder ({{count}})",
+    "send_other": "Gönder ({{count}})"
+  }
+}

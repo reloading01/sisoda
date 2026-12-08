@@ -1,0 +1,132 @@
+/* Values mirror the web app's "sis" tokens (apps/web/src/index.css); data-theme="light" switches palettes. */
+@font-face {
+  font-family: "Figtree Variable";
+  font-style: normal;
+  font-display: block;
+  font-weight: 300 900;
+  src: url(fonts/figtree-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Figtree Variable";
+  font-style: normal;
+  font-display: block;
+  font-weight: 300 900;
+  src: url(fonts/figtree-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: dark;
+  --sis-sunken: #0e1116;
+  --sis-surface: #14181e;
+  --sis-base: #1a1f26;
+  --sis-raised: #232932;
+  --sis-hover: #272e38;
+  --sis-border: #272d37;
+  --sis-text: #e8ecf1;
+  --sis-muted: #a5afbb;
+  --sis-faint: #8a95a2;
+  --sis-accent: #d99a5b;
+  --sis-accent-hover: #e3a96e;
+  --sis-accent-fg: #1a1208;
+  --sis-danger: #e0796f;
+  --sis-success: #7fb89a;
+  --sis-focus: color-mix(in srgb, var(--sis-accent) 55%, transparent);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --sis-sunken: #dde2e8;
+  --sis-surface: #eef1f4;
+  --sis-base: #f9fafb;
+  --sis-raised: #ffffff;
+  --sis-hover: #e3e8ee;
+  --sis-border: #d7dde4;
+  --sis-text: #1c232b;
+  --sis-muted: #4e5a66;
+  --sis-faint: #59646f;
+  --sis-accent: #a8662b;
+  --sis-accent-hover: #955a24;
+  --sis-accent-fg: #ffffff;
+  --sis-danger: #ab4137;
+  --sis-success: #356d50;
+  --sis-focus: rgb(168 102 43 / 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--sis-text);
+  font: 14px/1.4 "Figtree Variable", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  cursor: default;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--sis-focus);
+  outline-offset: 2px;
+}
+
+/* Same shapes as primaryButton / secondaryButton in apps/web/src/ui.tsx. */
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.primary {
+  border: 0;
+  background: var(--sis-accent);
+  color: var(--sis-accent-fg);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--sis-accent-hover);
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.secondary {
+  border: 1px solid var(--sis-border);
+  background: var(--sis-raised);
+}
+
+.secondary:hover {
+  background: var(--sis-hover);
+}
+
+.mark {
+  display: block;
+  background-color: currentColor;
+  mask: url(logo-mark.png) center / contain no-repeat;
+}

@@ -1,0 +1,43 @@
+{
+  "dialogs": {
+    "announcementHint": "Üyeler okur, yazma izni olanlar yazar. Yayınlanan mesajlar bu kanalı takip eden sunuculara da gider."
+  },
+  "publish": {
+    "action": "Yayınla",
+    "title": "Mesaj yayınlansın mı?",
+    "message": "Mesaj bu kanalı takip eden sunuculara da gönderilir. Bir mesaj yalnızca bir kez yayınlanır; sonradan düzenlersen ya da silersen kopyalar da değişir.",
+    "badge": "Yayınlandı"
+  },
+  "crosspost": {
+    "label": "Yayınlandı",
+    "source": "#{{channel}} · {{server}}"
+  },
+  "follow": {
+    "button": "Takip et",
+    "title": "#{{name}} kanalını takip et",
+    "description": "Bu kanalda yayınlanan duyurular seçtiğin metin kanalına gelir.",
+    "server": "Sunucu",
+    "channel": "Kanal",
+    "noServers": "Duyuru takip etmek için bir sunucuda webhook yönetme iznin olmalı.",
+    "submit": "Takip et",
+    "done": "Duyurular artık #{{channel}} kanalına gelecek."
+  },
+  "settings": {
+    "nav": "Duyuru takibi",
+    "title": "Takip edilen duyurular",
+    "description": "Bu kanala yayın gönderen duyuru kanalları. Takibi bırakınca yeni duyurular gelmez, gelmiş olanlar kalır.",
+    "empty": "Bu kanal henüz bir duyuru kanalını takip etmiyor. Bir duyuru kanalının başlığındaki \"Takip et\" düğmesiyle ekleyebilirsin.",
+    "addedBy": "{{name}} ekledi, {{date}}",
+    "remove": "Takibi bırak",
+    "removeTitle": "Takip bırakılsın mı?",
+    "removeMessage": "{{name}} kanalından yeni duyurular bu kanala gelmeyecek.",
+    "limit": "{{count}}/{{max}} takip"
+  },
+  "followers": {
+    "title": "Takip eden sunucular",
+    "count_one": "{{count}} sunucu bu kanalı takip ediyor.",
+    "count_other": "{{count}} sunucu bu kanalı takip ediyor.",
+    "none": "Henüz bu kanalı takip eden sunucu yok.",
+    "private": "Hangi sunucuların takip ettiği gösterilmez."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "recap": {
+    "title": "Voice chat ended",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "peak": "up to {{count}} at once",
+    "screenShares_one": "{{count}} screen share",
+    "screenShares_other": "{{count}} screen shares",
+    "more": "{{names}} and {{count}} more",
+    "participants": "Joined",
+    "formerMember": "Former member"
+  },
+  "question": {
+    "title": "Question of the day",
+    "suggestedBy": "Suggested by {{name}}",
+    "answer": "Reply",
+    "suggest": "Suggest a question"
+  },
+  "suggest": {
+    "title": "Suggest a question",
+    "hint": "If the managers approve it, it will be asked as a question of the day.",
+    "label": "Question",
+    "send": "Send",
+    "sent": "Your suggestion went to the managers.",
+    "added": "Question added to the queue."
+  },
+  "birthday": {
+    "one": "<name>{{names}}</name> is celebrating a birthday today. Happy birthday!",
+    "many": "<name>{{names}}</name> are celebrating their birthdays today. Happy birthday!",
+    "notice": "It's your birthday today. Happy birthday!",
+    "someone": "Someone has a birthday today",
+    "today": "Birthday today",
+    "label": "Birthday",
+    "day": "Day",
+    "month": "Month",
+    "none": "Not set",
+    "visible": "Show my birthday",
+    "visibleHint": "It shows on your profile card and servers with a birthday channel celebrate you on the day. Nobody sees the year.",
+    "on": "Birthday: {{date}}"
+  },
+  "settings": {
+    "off": "Off",
+    "timeZone": "Times are in the {{zone}} time zone.",
+    "questionTitle": "Question of the day",
+    "questionHint": "Every day at the time you pick, a question is posted in the channel. Questions members suggested and you approved come first, then the built-in list.",
+    "channel": "Channel",
+    "time": "Time",
+    "language": "Language of built-in questions",
+    "birthdayTitle": "Birthdays",
+    "birthdayHint": "Members who show their birthday on their profile are celebrated in this channel at 09:00 on the day.",
+    "suggestionsTitle": "Queued questions",
+    "suggestionsHint": "Members can send suggestions with the \"Suggest a question\" button on question messages.",
+    "suggestionsEmpty": "No questions queued; the built-in list will be used.",
+    "pending": "Awaiting approval",
+    "approved": "Queued",
+    "approve": "Approve",
+    "remove": "Delete",
+    "suggestedBy": "Suggested by {{name}}",
+    "add": "Add question",
+    "addPlaceholder": "What did you watch this week?"
+  },
+  "newcomers": {
+    "title": "Newcomers",
+    "hint": "Members who joined in the last 7 days and haven't written anything yet.",
+    "empty": "Nobody is waiting for a hello right now.",
+    "greet": "Say hi",
+    "greetFriend": "Message",
+    "greeted": "{{name}} said hi",
+    "joined": "Joined {{time}}",
+    "noChannel": "The server has no system channel or you can't write there, so you can only greet friends.",
+    "sent": "Your hello was sent."
+  },
+  "roles": {
+    "greeter": "Greeters",
+    "greeterHint": "Members with this role see people who joined in the last 7 days and haven't written yet, and can greet them in one tap."
+  }
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish is the app's default language; values-en holds English. The app picks one per push (its own language setting). -->
+<resources>
+  <string name="push_channel_dms">Direkt mesajlar</string>
+  <string name="push_channel_mentions">Bahsetmeler ve yanıtlar</string>
+  <string name="push_channel_server">Sunucu mesajları</string>
+  <string name="push_channel_calls">Gelen aramalar</string>
+  <string name="push_channel_missed">Cevapsız aramalar</string>
+  <string name="push_channel_other">Hatırlatıcılar ve diğerleri</string>
+  <string name="push_you">Sen</string>
+  <string name="push_reply">Yanıtla</string>
+  <string name="push_reply_hint">Mesaj yaz</string>
+  <string name="push_mark_read">Okundu işaretle</string>
+  <string name="push_send_failed">Gönderilemedi: %1$s</string>
+  <string name="push_read_failed">Okundu işaretlenemedi.</string>
+  <string name="push_summary">Yeni mesajlar</string>
+  <string name="call_incoming_voice">Gelen sesli arama</string>
+  <string name="call_incoming_video">Gelen görüntülü arama</string>
+  <string name="call_accept">Aç</string>
+  <string name="call_decline">Reddet</string>
+  <string name="call_missed">Cevapsız arama</string>
+  <string name="call_missed_video">Cevapsız görüntülü arama</string>
+</resources>

@@ -1,0 +1,165 @@
+{
+  "nav": {
+    "activity": "Etkinlik gizliliği",
+    "connections": "Bağlantılar"
+  },
+  "synced": "Bu ayarlar hesabında saklanır ve her cihazda geçerlidir. Yazı boyutu yalnızca bu cihazda.",
+  "themes": {
+    "groupBase": "Temel",
+    "groupColor": "Renkli",
+    "groupGradient": "Gradyan",
+    "dark": "Koyu",
+    "darker": "Daha koyu",
+    "black": "Siyah",
+    "light": "Açık",
+    "forest": "Orman",
+    "dusk": "Alacakaranlık",
+    "sea": "Deniz",
+    "sand": "Kum",
+    "aurora": "Kuzey ışığı",
+    "ember": "Kor",
+    "dawn": "Şafak"
+  },
+  "clock": {
+    "label": "Saat biçimi",
+    "auto": "Dile göre",
+    "h24": "24 saat",
+    "h12": "12 saat"
+  },
+  "accessibility": {
+    "roleColors": "Rol renklerini göster",
+    "roleColorsHint": "Kapalıyken isimler her yerde varsayılan yazı renginde görünür.",
+    "saturation": "Doygunluk",
+    "saturationHint": "Renklerin canlılığını azaltır; resimler de etkilenir.",
+    "contrast": "Kontrast",
+    "contrastHint": "Soluk yazıları ve çizgileri belirginleştirir.",
+    "highContrast": "Yüksek kontrast",
+    "highContrastHint": "Varsayılan olarak telefonunun yüksek kontrastlı metin ayarını izler.",
+    "altText": "Resim açıklamalarını göster",
+    "altTextHint": "Açıklaması olan resimlerin altında açıklama yazısı görünür."
+  },
+  "media": {
+    "title": "Metin ve görseller",
+    "autoplayGifs": "GIF'leri otomatik oynat",
+    "autoplayGifsHint": "Kapalıyken GIF'ler durur; dokununca büyük hâli oynar.",
+    "autoplayEmoji": "Hareketli emojileri oynat",
+    "autoplayEmojiHint": "Kapalıyken hareketli emojiler dokununca oynar.",
+    "autoplayStickers": "Çıkartmaları oynat",
+    "autoplayStickersHint": "Kapalıyken hareketli çıkartmalar dokununca oynar.",
+    "tapToPlay": "Oynatmak için dokun",
+    "tapToStop": "Durdurmak için dokun",
+    "linkPreviews": "Link önizlemelerini göster",
+    "linkPreviewsHint": "Mesajlardaki linklerin başlık, açıklama ve resim kartları.",
+    "spoilers": "Spoiler'lar",
+    "spoilersAlways": "Her zaman göster",
+    "emoticons": "Yazı ifadelerini emojiye çevir",
+    "emoticonsHint": ":) ve :D gibi ifadeler emoji olarak görünür. Mesajın kendisi değişmez.",
+    "reactions": "Tepkileri göster",
+    "reactionsHint": "Kapalıyken mesajların altında emoji tepkileri görünmez.",
+    "typing": "Yazıyor göstergesini göster",
+    "typingHint": "Mesaj kutusunun üstündeki \"yazıyor\" satırı.",
+    "spoilersClick": "Dokununca göster",
+    "spoilersHint": "Gizli metin ve resimlerin ne zaman açılacağı."
+  },
+  "lowData": {
+    "auto": "Bağlantın yavaşsa ya da veri tasarrufu açıksa Sisoda resimleri dokununca yükler, hareketli görselleri durdurur ve ses kanallarında düşük kalite kullanır.",
+    "active": "Bağlantın yavaş göründüğü için resimler dokununca yükleniyor, hareketli görseller duruyor ve ses kanallarında düşük kalite kullanılıyor.",
+    "tapToLoad": "Resmi yükle",
+    "loadImage": "Resmi yükle: {{name}}, {{size}}",
+    "showImage": "Resmi göster"
+  },
+  "activity": {
+    "share": "Etkinliğimi göster",
+    "shareHint": "Oynadığın oyun ve dinlediğin şarkı profilinde, üye listesinde ve DM listesinde görünür.",
+    "playing": "Oynuyor",
+    "listening": "Dinliyor",
+    "playingName": "{{name}} oynuyor",
+    "listeningTrack": "{{track}} dinliyor",
+    "onAlbum": "{{album}} albümünden",
+    "since": "{{time}} süredir",
+    "openTrack": "Spotify'da aç",
+    "openTrackOn": {
+      "SPOTIFY": "Spotify'da aç",
+      "LASTFM": "Last.fm'de aç"
+    }
+  },
+  "connections": {
+    "description": "Hesaplarını bağla, profilinde göster.",
+    "connected": "Bağlı hesaplar",
+    "remove": "Bağlantıyı kaldır",
+    "removeTitle": "{{provider}} bağlantısı kaldırılsın mı?",
+    "removeMessage": "{{name}} hesabı profilinden kalkar. İstediğin zaman yeniden bağlayabilirsin.",
+    "visible": "Profilimde göster",
+    "showActivity": "Dinlediğimi durum olarak göster",
+    "none": "Henüz bağlı hesap yok.",
+    "providers": {
+      "SPOTIFY": "Spotify",
+      "STEAM": "Steam",
+      "GITHUB": "GitHub",
+      "LASTFM": "Last.fm"
+    },
+    "section": "Bağlantılar",
+    "linkOnWeb": "Yeni hesap bağlamak için web sitesini aç",
+    "linkOnWebHint": "Spotify, Steam ve GitHub bağlantısı tarayıcıda, Sisoda hesabınla açtığın sayfada kurulur. Last.fm buradan bağlanır.",
+    "lastfm": {
+      "title": "Last.fm bağla",
+      "username": "Last.fm kullanıcı adın",
+      "hint": "Last.fm herkese açık olduğu için giriş istemez; profilinde bu adın Last.fm sayfası görünür. Çaldığın şarkı yaklaşık 30 saniyede bir güncellenir.",
+      "howTitle": "Spotify'da dinlediklerin Last.fm'e nasıl düşer?",
+      "howSteps": "last.fm sitesinde giriş yap, sağ üstteki profil resminden Settings (Ayarlar) → Applications (Uygulamalar) sayfasını aç, \"Spotify Scrobbling\" satırındaki Connect (Bağlan) düğmesine bas ve Spotify hesabına izin ver.",
+      "howNote": "Spotify'ın kendi ayarlarında artık Last.fm seçeneği yok; bağlantı Last.fm tarafından kurulur. Last.fm'de \"Gizli dinleme geçmişi\" açıksa şarkın görünmez.",
+      "add": "Last.fm bağla",
+      "save": "Bağla"
+    }
+  },
+  "badges": {
+    "title": "Rozetler",
+    "STAFF": "Sisoda ekibi",
+    "EARLY_MEMBER": "İlk üyelerden",
+    "BOT_DEVELOPER": "Bot geliştiricisi",
+    "SERVER_OWNER": "Sunucu sahibi",
+    "MODERATOR": "Bu sunucunun moderatörü"
+  },
+  "friendNickname": {
+    "set": "Arkadaş takma adı",
+    "title": "{{name}} için takma ad",
+    "hint": "Yalnızca sen görürsün; arkadaş listende, DM'lerde ve profil kartında adının yerine geçer.",
+    "label": "Takma ad",
+    "save": "Kaydet",
+    "clear": "Kaldır"
+  },
+  "requestNote": {
+    "label": "Not (isteğe bağlı)",
+    "placeholder": "Kim olduğunu ya da nereden tanıştığınızı yaz",
+    "shown": "Not: {{note}}"
+  },
+  "groupIcon": {
+    "change": "Grup simgesini değiştir",
+    "remove": "Grup simgesini kaldır",
+    "tooLarge": "Resim en fazla 4 MB olabilir.",
+    "uploading": "Yükleniyor…"
+  },
+  "serverProfile": {
+    "title": "Sunucu profili",
+    "description": "Bu sunucuda adının yanında görünen avatarı ve hakkımda yazısını ayrı seçebilirsin.",
+    "changeAvatar": "Avatarı değiştir",
+    "removeAvatar": "Kendi avatarına dön",
+    "about": "Sunucuya özel hakkımda",
+    "aboutPlaceholder": "Boş bırakırsan genel hakkımda yazın görünür.",
+    "save": "Kaydet",
+    "saved": "Kaydedildi.",
+    "tooLarge": "Resim en fazla 4 MB olabilir."
+  },
+  "spacing": {
+    "label": "Mesaj aralığı",
+    "tight": "Sıkı",
+    "normal": "Normal",
+    "wide": "Geniş"
+  },
+  "chat": {
+    "highlightMentions": "Bahsedildiğin mesajları vurgula",
+    "highlightMentionsHint": "Seni etiketleyen veya yanıtlayan mesajlar vurgu çizgisiyle öne çıkar.",
+    "bigEmoji": "Yalnızca emojiden oluşan mesajları büyüt",
+    "bigEmojiHint": "Kapalıyken bu mesajlar normal yazı boyutunda görünür."
+  }
+}

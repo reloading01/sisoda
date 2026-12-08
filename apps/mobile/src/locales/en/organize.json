@@ -1,0 +1,85 @@
+{
+  "favorites": {
+    "title": "Favorites",
+    "add": "Add to favorites",
+    "remove": "Remove from favorites",
+    "pinDm": "Pin to top",
+    "unpinDm": "Unpin",
+    "pinned": "Pinned"
+  },
+  "reminders": {
+    "action": "Remind me",
+    "title": "When should I remind you?",
+    "presets": {
+      "30m": "In 30 minutes",
+      "1h": "In 1 hour",
+      "3h": "In 3 hours",
+      "tomorrow": "Tomorrow at 9:00"
+    },
+    "custom": "Pick a time",
+    "pastTime": "Pick a time in the future.",
+    "setAt": "Reminder set for {{time}}",
+    "due": "Reminder: {{text}}",
+    "emptyTitle": "No reminders",
+    "empty": "Long-press a message and pick Remind me; it shows up here and as a notification when it's time.",
+    "overdue": "Due",
+    "done": "Done",
+    "markDone": "Mark done",
+    "markUndone": "Undo",
+    "delete": "Delete"
+  },
+  "scheduled": {
+    "action": "Schedule message",
+    "title": "When should it be sent?",
+    "needText": "Write a message first to schedule it.",
+    "scheduledFor": "Message scheduled for {{time}}.",
+    "bar_one": "{{count}} scheduled message",
+    "bar_other": "{{count}} scheduled messages",
+    "sendAt": "Sends {{time}}",
+    "failed": "Not sent: {{reason}}",
+    "failedTitle": "Scheduled message wasn't sent",
+    "emptyTitle": "No scheduled messages",
+    "empty": "Use the + menu in the message box to send a message later.",
+    "edit": "Change time",
+    "editText": "Edit text",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "highlights": {
+    "emptyTitle": "No highlights",
+    "empty": "In servers set to only mentions, messages with lots of reactions or replies in channels you read show up here."
+  },
+  "reactions": {
+    "view": "View reactions",
+    "addSuper": "Add super reaction",
+    "super": "Super reaction: {{emoji}}, {{count}}",
+    "more": "Show more"
+  },
+  "threads": {
+    "join": "Follow",
+    "leave": "Unfollow",
+    "notifications": "Thread notifications"
+  },
+  "friendOnline": "{{name}} is online",
+  "notify": {
+    "suppressEveryone": "Suppress @everyone and @here",
+    "suppressEveryoneHint": "Messages pinging everyone don't count as mentions in this server.",
+    "suppressRoles": "Suppress all role @mentions",
+    "suppressRolesHint": "Mentions of your roles don't count as mentions in this server.",
+    "friendOnline": "Notify me when a friend comes online",
+    "friendOnlineHint": "At most once an hour for each friend.",
+    "highlightDigest": "Daily highlights digest",
+    "highlightDigestHint": "At most one notification a day about highlights from servers set to only mentions."
+  },
+  "skinTone": {
+    "label": "Skin tone",
+    "tones": {
+      "none": "Default",
+      "light": "Light",
+      "medium-light": "Medium light",
+      "medium": "Medium",
+      "medium-dark": "Medium dark",
+      "dark": "Dark"
+    }
+  }
+}

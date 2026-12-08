@@ -1,0 +1,31 @@
+{
+  "name": "sisoda",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/sdk",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm run build -w @sisoda/shared && npm run build -w @sisoda/api && npm run build -w @sisoda/web",
+    "typecheck": "npm run build -w @sisoda/shared && npm run typecheck -w @sisoda/sdk && npm run typecheck -w @sisoda/api && npm run typecheck -w @sisoda/web",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@types/node": "26.6.6",
+    "livekit-server-sdk": "2.19.2",
+    "socket.io-client": "4.8.4",
+    "typescript": "7.0.2"
+  },
+  "allowScripts": {
+    "argon2@0.45.2": true,
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true,
+    "esbuild@0.28.2": true,
+    "fsevents": false
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "nav": {
+    "devices": "Cihazlar",
+    "privacy": "Gizlilik"
+  },
+  "email": {
+    "change": "E-postayı değiştir",
+    "newEmail": "Yeni e-posta adresi",
+    "hint": "Yeni adrese bir onay bağlantısı, şu anki adresine de bir bilgi e-postası gider. Bağlantı açılana kadar e-postan değişmez.",
+    "hintNoMail": "E-posta sunucusu ayarlı olmadığı için adres hemen değişir.",
+    "submit": "Onay bağlantısı gönder",
+    "submitNoMail": "E-postayı değiştir",
+    "pending": "{{email}} onay bekliyor",
+    "pendingHint": "Gelen kutundaki bağlantıyı aç. Bağlantı 24 saat geçerli.",
+    "cancel": "İsteği iptal et",
+    "sent": "Onay bağlantısını {{email}} adresine gönderdik.",
+    "changed": "E-posta adresin değişti.",
+    "confirmTitle": "Yeni e-posta adresi",
+    "confirmDone": "E-posta adresin değişti. Bundan sonra bu adresle giriş yap."
+  },
+  "passkeys": {
+    "title": "Passkey ve güvenlik anahtarları",
+    "hint": "Şifre yazmadan parmak izi, yüz tanıma, cihaz kilidi ya da USB anahtarla giriş yap. İki adımlı doğrulama açıksa kod yerine de kullanılır.",
+    "add": "Anahtar ekle",
+    "addTitle": "Anahtar ekle",
+    "addText": "Devam etmek için şifreni gir. Ardından tarayıcın anahtarı oluşturman için bir pencere açar.",
+    "continue": "Devam et",
+    "waiting": "Tarayıcıdaki pencereyi tamamla…",
+    "empty": "Henüz anahtar yok.",
+    "added": "Eklendi: {{date}}",
+    "lastUsed": "Son kullanım: {{date}}",
+    "synced": "Eşitleniyor",
+    "rename": "Yeniden adlandır",
+    "renameTitle": "Anahtarı yeniden adlandır",
+    "name": "Ad",
+    "remove": "Kaldır",
+    "removeTitle": "Anahtar kaldırılsın mı?",
+    "removeText": "\"{{name}}\" ile artık giriş yapılamaz. Cihazdaki passkey'i ayrıca cihazın ayarlarından silebilirsin.",
+    "cancelled": "İşlem iptal edildi ya da süresi doldu.",
+    "unsupported": "Bu tarayıcı passkey desteklemiyor.",
+    "signIn": "Passkey ile giriş yap",
+    "useKey": "Passkey veya güvenlik anahtarı kullan",
+    "or": "ya da"
+  },
+  "deactivate": {
+    "title": "Hesabı dondur",
+    "hint": "Hesabın silinmez. Tüm cihazlardan çıkış yapılır, kimse sana mesaj ya da arkadaşlık isteği gönderemez. Tekrar giriş yapınca hesabın açılır.",
+    "text": "Hesabın dondurulacak ve tüm cihazlardan çıkış yapılacak. Profilinde \"Hesap dondurulmuş\" yazacak. Tekrar giriş yaptığında her şey kaldığı gibi açılır.",
+    "confirm": "Hesabı dondur",
+    "badge": "Hesap dondurulmuş"
+  },
+  "devices": {
+    "title": "Cihazlar",
+    "description": "Hesabına giriş yapılmış cihazlar. Tanımadığın bir cihaz görürsen çıkış yaptır ve şifreni değiştir.",
+    "current": "Bu cihaz",
+    "others": "Diğer cihazlar",
+    "none": "Başka cihazda açık oturum yok.",
+    "lastActive": "Son etkinlik: {{date}}",
+    "since": "Giriş: {{date}}",
+    "logout": "Çıkış yaptır",
+    "logoutAll": "Diğer tüm cihazlardan çıkış yap",
+    "logoutAllTitle": "Diğer tüm cihazlardan çıkılsın mı?",
+    "logoutAllText": "Bu cihaz dışındaki tüm oturumlar kapanır.",
+    "logoutOneTitle": "Bu cihazdan çıkış yaptırılsın mı?",
+    "logoutOneText": "{{name}} oturumu hemen kapanır.",
+    "unknownBrowser": "Tarayıcı",
+    "clients": {
+      "web": "Tarayıcı",
+      "desktop": "Masaüstü uygulaması",
+      "android": "Android uygulaması",
+      "ios": "iOS uygulaması"
+    },
+    "privacy": "Konum ya da IP adresi saklanmaz; cihaz adı tarayıcının kendini tanıttığı bilgiden gelir."
+  },
+  "privacy": {
+    "title": "Gizlilik",
+    "friendRequests": "Sana kimler arkadaşlık isteği gönderebilir?",
+    "friendRequestOptions": {
+      "EVERYONE": "Herkes",
+      "FRIENDS_OF_FRIENDS": "Arkadaşlarımın arkadaşları",
+      "SERVER_MEMBERS": "Aynı sunucudaki kişiler",
+      "NOBODY": "Hiç kimse"
+    },
+    "profile": "Profil ayrıntılarını kimler görebilir?",
+    "profileHint": "Hakkımda, bağlantılar ve ortak arkadaş/sunucu listesi. Adın, avatarın ve durumun herkese görünür.",
+    "profileOptions": {
+      "EVERYONE": "Herkes",
+      "FRIENDS": "Yalnızca arkadaşlarım",
+      "SERVER_MEMBERS": "Arkadaşlarım ve aynı sunucudaki kişiler"
+    },
+    "saved": "Kaydedildi.",
+    "hidden": "Bu kişi profil ayrıntılarını gizliyor.",
+    "allowClips": "Başkaları beni kliplere alabilsin",
+    "allowClipsHint": "Kapalıyken ses kanalındaki başkalarının kliplerinde sesin ve görüntün yer almaz.",
+    "description": "Kimlerin sana ulaşabileceğini ve nelerin görüneceğini seç.",
+    "contact": "Sana ulaşabilenler",
+    "visibility": "Görünürlük",
+    "allowGroupDms": "Grup sohbetlerine eklenebileyim",
+    "allowGroupDmsHint": "Kapalıyken kimse seni yeni bir grup sohbetine ekleyemez. Zaten içinde olduğun gruplar etkilenmez.",
+    "allowCalls": "Arkadaşlarım beni arayabilsin",
+    "allowCallsHint": "Kapalıyken özel mesajlardan sesli ve görüntülü arama çalmaz.",
+    "allowServerInvites": "Arkadaşlarımdan sunucu daveti alayım",
+    "allowServerInvitesHint": "Kapalıyken arkadaşların sana özel mesajla sunucu daveti gönderemez.",
+    "showVoiceStatus": "Hangi ses kanalında olduğum görünsün",
+    "showVoiceStatusHint": "Kapalıyken arkadaşların ses kanalında olduğunu göremez.",
+    "sendTyping": "Yazıyor göstergesini paylaş",
+    "sendTypingHint": "Kapalıyken yazarken başkalarına “yazıyor” görünmez.",
+    "blocked": "Engellenen kişiler",
+    "blockedHint": "Engellediklerin sana mesaj yazamaz ve seni arayamaz.",
+    "blockedNone": "Kimseyi engellemedin.",
+    "unblock": "Engeli kaldır"
+  },
+  "dnd": {
+    "title": "Rahatsız etmeyin zamanlaması",
+    "hint": "Her gün bu saatler arasında durumun kendiliğinden \"Rahatsız etmeyin\" olur: bildirim, mesaj sesi ve zil gelmez. Saatler {{zone}} saat dilimine göre.",
+    "toggle": "Zamanlamayı kullan",
+    "from": "Başlangıç",
+    "to": "Bitiş"
+  },
+  "suspended": {
+    "title": "Hesabın askıya alındı",
+    "reason": "Sebep: {{reason}}",
+    "noReason": "Yönetici bir sebep yazmadı.",
+    "until": "Askı {{date}} tarihinde kalkacak.",
+    "indefinite": "Askı süresiz; yönetici kaldırana kadar sürer.",
+    "contact": "Bir yanlışlık olduğunu düşünüyorsan {{email}} adresine yaz."
+  },
+  "adminSuspend": {
+    "duration": "Süre",
+    "durations": {
+      "1h": "1 saat",
+      "1d": "1 gün",
+      "7d": "7 gün",
+      "30d": "30 gün",
+      "forever": "Süresiz"
+    },
+    "until": "{{date}} tarihine kadar"
+  },
+  "account": {
+    "info": "Hesap bilgileri",
+    "access": "Giriş ve güvenlik",
+    "accessHint": "Şifren ve ikinci doğrulama yöntemlerin.",
+    "sessions": "Oturumlar",
+    "sessionsOpen": "Cihazlar",
+    "sessionsHint": "Giriş yaptığın cihazları gör ve çıkış yaptır.",
+    "emailNewLogin": "Yeni cihazdan girişte e-posta gönder",
+    "emailNewLoginHint": "Hesabına daha önce kullanmadığın bir cihazdan girilince haber verilir.",
+    "data": "Veriler ve uygulamalar",
+    "danger": "Hesabı kaldır",
+    "dangerHint": "Dondurma geri alınabilir. Silme alınamaz."
+  },
+  "notify": {
+    "device": "Bu cihaz",
+    "mentions": "Bahsetmeler",
+    "mentionsHint": "Tüm sunucularda geçerli. Bir sunucu için ayrıca değiştirmek istersen sunucunun bildirim ayarlarına bak.",
+    "suppressEveryone": "@everyone ve @here bildirmesin",
+    "suppressEveryoneHint": "Bu bahsetmeler gelen kutuna düşmez ve bildirim göndermez.",
+    "suppressRoles": "Rol bahsetmeleri bildirmesin",
+    "suppressRolesHint": "Bir rolün bahsedilmesi seni etkilese bile gelen kutuna düşmez.",
+    "social": "Arkadaşlar ve özet",
+    "email": "E-posta",
+    "emailEvents": "Etkinlik hatırlatma e-postası",
+    "emailEventsHint": "Katılacağını işaretlediğin etkinlikten kısa süre önce e-posta gelir. Sunucuyu susturduysan gelmez."
+  }
+}

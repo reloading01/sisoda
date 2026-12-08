@@ -1,0 +1,91 @@
+body {
+  background: var(--sis-base);
+  transition: opacity 160ms ease-out;
+}
+
+body.leaving {
+  opacity: 0;
+}
+
+/* The window has no native title bar; this strip moves it. */
+.drag {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 32px;
+  -webkit-app-region: drag;
+}
+
+main {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px 32px;
+  text-align: center;
+}
+
+.mark {
+  width: 48px;
+  height: 43px;
+  color: var(--sis-accent);
+}
+
+[data-state="offline"] .mark {
+  color: var(--sis-faint);
+}
+
+/* Only shown when loading takes long enough to wonder about. */
+.connecting {
+  margin: 16px 0 0;
+  color: var(--sis-faint);
+  font-size: 13px;
+  opacity: 0;
+  animation: appear 200ms ease-out 1.2s forwards;
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}
+
+.offline {
+  display: flex;
+  max-width: 340px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.offline h1 {
+  margin: 20px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.offline p {
+  margin: 6px 0 0;
+  color: var(--sis-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.offline .primary {
+  margin-top: 20px;
+}
+
+.offline .countdown {
+  margin-top: 10px;
+  color: var(--sis-faint);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .connecting {
+    transition: none;
+    animation-duration: 0s;
+  }
+}

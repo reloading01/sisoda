@@ -1,0 +1,212 @@
+{
+  "inbox": {
+    "title": "Inbox",
+    "open": "Inbox",
+    "openUnread": "Inbox, {{count}} unread",
+    "tabs": {
+      "unread": "Unread",
+      "all": "All",
+      "saved": "Saved",
+      "reminders": "Reminders",
+      "scheduled": "Scheduled",
+      "highlights": "Highlights",
+      "following": "Following"
+    },
+    "markAllRead": "Mark all as read",
+    "emptyUnread": "No unread mentions.",
+    "emptyAll": "No messages mention or reply to you.",
+    "reasons": {
+      "MENTION": "mentioned you",
+      "REPLY": "replied",
+      "ROLE": "mentioned your role",
+      "EVERYONE": "pinged everyone",
+      "HIGHLIGHT": "highlight"
+    },
+    "unreadDot": "Unread",
+    "more": "Show more"
+  },
+  "saved": {
+    "open": "Saved messages",
+    "empty": "You haven't saved any messages.",
+    "remove": "Remove from saved"
+  },
+  "unreads": {
+    "title": "Unreads",
+    "openCount_one": "Unreads, {{count}} channel",
+    "openCount_other": "Unreads, {{count}} channels",
+    "markAll": "Mark all as read",
+    "markAllTitle": "Mark everything as read?",
+    "markAllMessage_one": "Unread messages in {{count}} channel will be marked as read.",
+    "markAllMessage_other": "Unread messages in {{count}} channels will be marked as read.",
+    "markRead": "Mark as read",
+    "goToChannel": "Go to channel",
+    "count": "{{count}} unread",
+    "mentions_one": "{{count}} mention",
+    "mentions_other": "{{count}} mentions",
+    "more_one": "{{count}} more unread message. Mark these as read to see the next ones.",
+    "more_other": "{{count}} more unread messages. Mark these as read to see the next ones.",
+    "region": "{{name}}, {{count}} unread",
+    "directMessages": "Direct messages",
+    "empty": "No unread messages.",
+    "newMessages": "New messages arrived.",
+    "refresh": "Refresh",
+    "loadMore": "Show more",
+    "keys": "Use J and K to move between channels and E to mark the focused one as read."
+  },
+  "search": {
+    "filters": "Search filters",
+    "suggestions": "Suggestions",
+    "keys": {
+      "from": "From",
+      "mentions": "Mentions",
+      "pinned": "Pinned",
+      "in": "In",
+      "has": "Has",
+      "before": "Before",
+      "after": "After"
+    },
+    "keyHints": {
+      "from": "messages from a person",
+      "mentions": "messages that mention a person",
+      "pinned": "pinned messages",
+      "in": "messages in a channel",
+      "has": "messages with a link, image, video, audio, file, embed or poll",
+      "before": "messages before this day",
+      "after": "messages after this day"
+    },
+    "has": { "link": "link", "image": "image", "video": "video", "audio": "audio", "file": "file", "embed": "embed", "poll": "poll" },
+    "phraseHint": "the words in quotes appear together, exactly as typed",
+    "pinnedValue": "true",
+    "pinnedChip": "Pinned",
+    "jump": {
+      "label": "Jump to date",
+      "detail": "open the channel at a day you pick",
+      "hint": "The channel opens at the first message of the day you pick.",
+      "day": "Day",
+      "go": "Go",
+      "empty": "There are no messages in this channel yet."
+    },
+    "dates": { "today": "Today", "yesterday": "Yesterday", "week": "A week ago", "month": "A month ago" },
+    "removeFilter": "Remove the {{filter}} filter",
+    "noMatch": "No matches",
+    "jumpShort": "Jump"
+  },
+  "invite": {
+    "friendsLinkNote": "Friends get your own invite link with no expiry or use limit; the settings below apply only to the link you create.",
+    "friends": "Invite your friends",
+    "searchFriends": "Search friends",
+    "send": "Invite",
+    "sent": "Sent",
+    "member": "In server",
+    "noFriends": "You don't have any friends yet.",
+    "noMatch": "No friend by that name."
+  },
+  "reminders": {
+    "action": "Remind me",
+    "presets": {
+      "30m": "In 30 minutes",
+      "1h": "In 1 hour",
+      "3h": "In 3 hours",
+      "tomorrow": "Tomorrow at 9:00"
+    },
+    "custom": "Pick a time",
+    "customTitle": "When should I remind you?",
+    "set": "Remind me",
+    "when": "Time",
+    "quick": "Quick picks",
+    "invalidTime": "Pick a valid time.",
+    "pastTime": "Pick a time in the future.",
+    "due": "Reminder",
+    "open": "Go to message",
+    "setAt": "Reminder set for {{time}}",
+    "empty": "No reminders yet. Pick Remind me in a message's menu.",
+    "dueAt": "{{time}}",
+    "overdue": "Due",
+    "markDone": "Done",
+    "markUndone": "Undo",
+    "doneSection": "Done",
+    "delete": "Delete"
+  },
+  "scheduled": {
+    "action": "Schedule message",
+    "title": "Schedule message",
+    "submit": "Schedule",
+    "text": "Message",
+    "emptyText": "The message can't be empty.",
+    "needText": "Write a message first to schedule it.",
+    "failedTitle": "Scheduled message wasn't sent",
+    "bar_one": "{{count}} scheduled message",
+    "bar_other": "{{count}} scheduled messages",
+    "listTitle": "Scheduled messages",
+    "edit": "Edit",
+    "editTitle": "Edit scheduled message",
+    "save": "Save",
+    "cancel": "Cancel",
+    "sendAt": "Sends {{time}}",
+    "failed": "Not sent: {{reason}}",
+    "empty": "No scheduled messages. Use Schedule message in the + menu of the message box to send one later.",
+    "scheduledFor": "Message scheduled for {{time}}."
+  },
+  "highlights": {
+    "empty": "No highlights yet. In servers set to only mentions, messages with lots of reactions or replies in channels you read show up here."
+  },
+  "reactions": {
+    "title": "Reactions",
+    "view": "View reactions",
+    "addSuper": "Add super reaction",
+    "chip_one": "{{emoji}} reaction, {{count}} person: {{names}}",
+    "chip_other": "{{emoji}} reaction, {{count}} people: {{names}}",
+    "chipSuper_one": "{{emoji}} super reaction, {{count}} person: {{names}}",
+    "chipSuper_other": "{{emoji}} super reaction, {{count}} people: {{names}}",
+    "importedChip_one": "{{emoji}} reaction, {{count}} person on Discord",
+    "importedChip_other": "{{emoji}} reaction, {{count}} people on Discord",
+    "importedTitle": "Reaction on Discord",
+    "tab_one": "{{emoji}}, {{count}} person",
+    "tab_other": "{{emoji}}, {{count}} people",
+    "tabSuper_one": "{{emoji}} super, {{count}} person",
+    "tabSuper_other": "{{emoji}} super, {{count}} people",
+    "none": "No reactions on this message."
+  },
+  "friendOnline": {
+    "body": "{{name}} is online"
+  },
+  "favorites": {
+    "title": "Favorites",
+    "add": "Add to favorites",
+    "remove": "Remove from favorites",
+    "pinDm": "Pin to top",
+    "unpinDm": "Unpin",
+    "pinned": "Pinned"
+  },
+  "threadMembership": {
+    "join": "Follow",
+    "leave": "Unfollow",
+    "joined": "Following",
+    "notifications": "Thread notifications",
+    "joinedThreads": "Threads you follow in {{name}}",
+    "empty": "You don't follow any open threads. Threads show up here once you post in one or press \"Follow\" in it; their new messages count as unread.",
+    "place": "{{server}} · #{{channel}}"
+  },
+  "notify": {
+    "suppressEveryone": "Suppress @everyone and @here",
+    "suppressEveryoneHint": "Messages pinging everyone in this server don't count as mentions: no badge, inbox item or push.",
+    "suppressRoles": "Suppress all role @mentions",
+    "suppressRolesHint": "Mentions of your roles in this server don't count as mentions: no badge, inbox item or push.",
+    "friendOnline": "Notify me when a friend comes online",
+    "friendOnlineHint": "At most once an hour for each friend.",
+    "highlightDigest": "Daily highlights digest",
+    "highlightDigestHint": "At most one push a day about highlights from servers set to only mentions.",
+    "title": "Smart notifications"
+  },
+  "skinTone": {
+    "label": "Skin tone",
+    "tones": {
+      "none": "Default",
+      "light": "Light",
+      "medium-light": "Medium light",
+      "medium": "Medium",
+      "medium-dark": "Medium dark",
+      "dark": "Dark"
+    }
+  }
+}

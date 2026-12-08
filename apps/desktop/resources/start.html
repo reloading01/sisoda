@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'" />
+    <title>Sisoda</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="start.css" />
+    <script src="../dist/start.js" defer></script>
+  </head>
+  <body data-state="loading">
+    <div class="drag" aria-hidden="true"></div>
+    <main>
+      <span class="mark" aria-hidden="true"></span>
+      <p id="connecting" class="connecting" role="status"></p>
+      <section id="offline" class="offline" role="alert" hidden>
+        <h1 id="offline-title"></h1>
+        <p id="offline-body"></p>
+        <button type="button" id="retry" class="primary"></button>
+        <p id="countdown" class="countdown"></p>
+      </section>
+    </main>
+  </body>
+</html>

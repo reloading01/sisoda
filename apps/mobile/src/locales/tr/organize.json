@@ -1,0 +1,84 @@
+{
+  "favorites": {
+    "title": "Favoriler",
+    "add": "Favorilere ekle",
+    "remove": "Favorilerden çıkar",
+    "pinDm": "Üste sabitle",
+    "unpinDm": "Sabitlemeyi kaldır",
+    "pinned": "Sabitlendi"
+  },
+  "reminders": {
+    "action": "Hatırlat",
+    "title": "Ne zaman hatırlatayım?",
+    "presets": {
+      "30m": "30 dakika sonra",
+      "1h": "1 saat sonra",
+      "3h": "3 saat sonra",
+      "tomorrow": "Yarın 09:00"
+    },
+    "custom": "Başka bir zaman",
+    "pastTime": "Gelecekte bir zaman seç.",
+    "setAt": "Hatırlatıcı kuruldu: {{time}}",
+    "due": "Hatırlatıcı: {{text}}",
+    "emptyTitle": "Hatırlatıcı yok",
+    "empty": "Bir mesaja basılı tutup Hatırlat'ı seçersen zamanı gelince burada ve bildirimde görünür.",
+    "overdue": "Zamanı geldi",
+    "done": "Tamamlandı",
+    "markDone": "Tamamlandı say",
+    "markUndone": "Geri al",
+    "delete": "Sil"
+  },
+  "scheduled": {
+    "action": "Mesajı zamanla",
+    "title": "Ne zaman gönderilsin?",
+    "needText": "Zamanlamak için önce bir mesaj yaz.",
+    "scheduledFor": "Mesaj {{time}} için zamanlandı.",
+    "bar": "{{count}} zamanlanmış mesaj",
+    "sendAt": "{{time}} gönderilecek",
+    "failed": "Gönderilemedi: {{reason}}",
+    "failedTitle": "Zamanlanmış mesaj gönderilemedi",
+    "emptyTitle": "Zamanlanmış mesaj yok",
+    "empty": "Mesaj kutusundaki + menüsünden bir mesajı ileri bir zamana kurabilirsin.",
+    "edit": "Zamanı değiştir",
+    "editText": "Metni düzenle",
+    "cancel": "İptal et",
+    "save": "Kaydet"
+  },
+  "highlights": {
+    "emptyTitle": "Öne çıkan yok",
+    "empty": "Yalnızca bahsetmeleri bildiren sunucularda, okuduğun kanallarda çok tepki ya da yanıt alan mesajlar burada toplanır."
+  },
+  "reactions": {
+    "view": "Tepkileri görüntüle",
+    "addSuper": "Süper tepki ekle",
+    "super": "Süper tepki: {{emoji}}, {{count}} kişi",
+    "more": "Daha fazla göster"
+  },
+  "threads": {
+    "join": "Takip et",
+    "leave": "Takibi bırak",
+    "notifications": "Konu bildirimleri"
+  },
+  "friendOnline": "{{name}} çevrimiçi oldu",
+  "notify": {
+    "suppressEveryone": "@everyone ve @here'ı sustur",
+    "suppressEveryoneHint": "Herkese seslenen mesajlar bu sunucuda bahsetme sayılmaz.",
+    "suppressRoles": "Tüm rol bahsetmelerini sustur",
+    "suppressRolesHint": "Rollerine yapılan @bahsetmeler bu sunucuda bahsetme sayılmaz.",
+    "friendOnline": "Arkadaşım çevrimiçi olunca bildir",
+    "friendOnlineHint": "Her arkadaş için en fazla saatte bir.",
+    "highlightDigest": "Öne çıkanların günlük özeti",
+    "highlightDigestHint": "Yalnızca bahsetmeleri bildiren sunuculardaki öne çıkan mesajlar için günde en fazla bir bildirim."
+  },
+  "skinTone": {
+    "label": "Ten rengi",
+    "tones": {
+      "none": "Varsayılan",
+      "light": "Açık",
+      "medium-light": "Orta açık",
+      "medium": "Orta",
+      "medium-dark": "Orta koyu",
+      "dark": "Koyu"
+    }
+  }
+}
