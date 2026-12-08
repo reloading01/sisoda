@@ -1,0 +1,126 @@
+{
+  "nav": {
+    "overview": "Genel bakış",
+    "users": "Kullanıcılar",
+    "servers": "Sunucular",
+    "feedback": "Gelen geri bildirimler"
+  },
+  "overview": {
+    "description": "Sisoda'nın anlık durumu.",
+    "users": "Kullanıcılar",
+    "content": "İçerik",
+    "totalUsers": "Kullanıcı",
+    "active7d": "Son 7 günde aktif",
+    "connectedNow": "Şu an bağlı",
+    "bots": "Bot",
+    "suspended": "Askıdaki hesap",
+    "servers": "Sunucu",
+    "messages": "Mesaj",
+    "messages24h": "Son 24 saatte mesaj",
+    "attachments": "Ek dosyaları",
+    "attachmentsValue": "{{size}} · {{count}} dosya",
+    "activityNote": "Etkinlik açık oturumlara göre hesaplanır; çıkış yapınca oturum silinir. Kullanıcı sayılarına botlar dahil değil. Ek boyutuna avatarlar, ikonlar ve emojiler dahil değil.",
+    "queues": "Yönetim",
+    "openReports": "Açık rapor",
+    "activeCodes": "Etkin kayıt kodu",
+    "feedback": "Geri bildirim"
+  },
+  "list": {
+    "search": "Ara",
+    "range": "{{from}}-{{to}} / {{total}}",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "actions": "İşlemler",
+    "filter": "Göster",
+    "sort": "Sırala",
+    "results": "{{count}} sonuç"
+  },
+  "users": {
+    "description": "Sisoda'daki tüm hesaplar. Yapılan işlemler kayda geçer.",
+    "searchPlaceholder": "Kullanıcı adı veya e-posta",
+    "empty": "Eşleşen kullanıcı yok.",
+    "you": "sen",
+    "suspendedBadge": "Askıda",
+    "joined": "Katıldı: {{date}}",
+    "lastSeen": "Son etkinlik: {{date}}",
+    "noSession": "Açık oturum yok",
+    "botOwner": "Sahibi: {{name}}",
+    "suspendedSince": "{{date}} tarihinden beri askıda",
+    "reason": "Sebep: {{reason}}",
+    "ownsServers": "{{count}} sunucunun sahibi",
+    "makeAdmin": "Yönetici yap",
+    "removeAdmin": "Yöneticilikten çıkar",
+    "suspend": "Askıya al",
+    "unsuspend": "Askıyı kaldır",
+    "endSessions": "Tüm oturumları kapat",
+    "delete": "Hesabı sil",
+    "makeAdminMessage": "{{name}} Sisoda yöneticisi olacak: kayıt kodları, raporlar, kullanıcılar ve sunucular üzerinde tam yetkisi olur.",
+    "removeAdminMessage": "{{name}} yönetim sayfalarına erişemeyecek.",
+    "removeSelfMessage": "Kendi yönetici yetkini kaldırıyorsun. Geri almak için başka bir yönetici gerekir.",
+    "suspendTitle": "{{name}} askıya alınsın mı?",
+    "suspendMessage": "Tüm oturumları hemen kapanır ve tekrar giriş yapamaz. Botları da çalışmayı durdurur. Askıyı istediğin zaman kaldırabilirsin.",
+    "suspendReason": "Sebep",
+    "suspendReasonHint": "İsteğe bağlı, yalnızca yöneticiler görür",
+    "unsuspendTitle": "Askı kaldırılsın mı?",
+    "unsuspendMessage": "{{name}} tekrar giriş yapabilecek, botları yeniden bağlanabilecek.",
+    "endSessionsTitle": "Tüm oturumlar kapatılsın mı?",
+    "endSessionsMessage": "{{name}} tüm cihazlarda çıkış yapmış olur. İsterse tekrar giriş yapabilir.",
+    "deleteTitle": "{{name}} silinsin mi?",
+    "deleteMessage": "Hesap, yüklediği dosyalar ve botları kalıcı olarak silinir; mesajları silinmiş kullanıcı adıyla kalır. Bu geri alınamaz.",
+    "twoFactorBadge": "2FA",
+    "resetTwoFactor": "2FA'yı sıfırla",
+    "resetTwoFactorTitle": "İki adımlı doğrulama sıfırlansın mı?",
+    "resetTwoFactorMessage": "{{name}} tekrar yalnızca şifresiyle giriş yapar; isterse doğrulamayı yeniden açar. Doğrulama uygulamasını ve yedek kodlarını kaybedenler için. İşlem kayda geçer.",
+    "filters": {
+      "all": "Tümü",
+      "admins": "Yöneticiler",
+      "bots": "Botlar",
+      "suspended": "Askıdakiler",
+      "twoFactor": "2FA açık"
+    },
+    "sorts": {
+      "newest": "En yeni",
+      "oldest": "En eski",
+      "name": "Ada göre"
+    }
+  },
+  "servers": {
+    "description": "Sisoda'daki tüm sunucular.",
+    "searchPlaceholder": "Sunucu adı",
+    "empty": "Eşleşen sunucu yok.",
+    "owner": "Sahibi: {{name}}",
+    "members": "{{count}} üye",
+    "created": "Oluşturuldu: {{date}}",
+    "delete": "Sil",
+    "deleteTitle": "{{name}} silinsin mi?",
+    "deleteMessage": "Sunucu; kanalları, mesajları ve dosyalarıyla birlikte kalıcı olarak silinir. Üyeler hemen çıkarılır. Bu geri alınamaz.",
+    "listed": "Keşifte",
+    "delisted": "Keşiften kaldırıldı",
+    "filters": {
+      "all": "Tümü",
+      "listed": "Keşifte",
+      "delisted": "Keşiften kaldırılanlar"
+    },
+    "sorts": {
+      "newest": "En yeni",
+      "oldest": "En eski",
+      "name": "Ada göre",
+      "members": "Üye sayısı"
+    }
+  },
+  "feedback": {
+    "description": "Kullanıcıların uygulama içinden gönderdiği geri bildirimler, en yenisi üstte.",
+    "empty": "Henüz geri bildirim yok.",
+    "delete": "Sil",
+    "searchPlaceholder": "Mesaj veya kullanıcı adı"
+  },
+  "codes": {
+    "filter": {
+      "all": "Tümü",
+      "active": "Etkin",
+      "ended": "Bitmiş"
+    },
+    "results": "{{count}} kod",
+    "none": "Eşleşen kod yok."
+  }
+}

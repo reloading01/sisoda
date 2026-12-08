@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="push_channel_dms">Direct messages</string>
+  <string name="push_channel_mentions">Mentions and replies</string>
+  <string name="push_channel_server">Server messages</string>
+  <string name="push_channel_calls">Incoming calls</string>
+  <string name="push_channel_missed">Missed calls</string>
+  <string name="push_channel_other">Reminders and other</string>
+  <string name="push_you">You</string>
+  <string name="push_reply">Reply</string>
+  <string name="push_reply_hint">Message</string>
+  <string name="push_mark_read">Mark as read</string>
+  <string name="push_send_failed">Couldn\'t send: %1$s</string>
+  <string name="push_read_failed">Couldn\'t mark as read.</string>
+  <string name="push_summary">New messages</string>
+  <string name="call_incoming_voice">Incoming voice call</string>
+  <string name="call_incoming_video">Incoming video call</string>
+  <string name="call_accept">Accept</string>
+  <string name="call_decline">Decline</string>
+  <string name="call_missed">Missed call</string>
+  <string name="call_missed_video">Missed video call</string>
+</resources>

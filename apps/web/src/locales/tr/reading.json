@@ -1,0 +1,202 @@
+{
+  "inbox": {
+    "title": "Gelen kutusu",
+    "open": "Gelen kutusu",
+    "openUnread": "Gelen kutusu, {{count}} okunmamış",
+    "tabs": {
+      "unread": "Okunmamış",
+      "all": "Tümü",
+      "saved": "Kaydedilenler",
+      "reminders": "Hatırlatıcılar",
+      "scheduled": "Zamanlanmış",
+      "highlights": "Öne çıkanlar",
+      "following": "Takip edilenler"
+    },
+    "markAllRead": "Tümünü okundu say",
+    "emptyUnread": "Okunmamış bahsetme yok.",
+    "emptyAll": "Seni bahseden ya da yanıtlayan mesaj yok.",
+    "reasons": {
+      "MENTION": "bahsetti",
+      "REPLY": "yanıtladı",
+      "ROLE": "rolünden bahsetti",
+      "EVERYONE": "herkese seslendi",
+      "HIGHLIGHT": "öne çıktı"
+    },
+    "unreadDot": "Okunmamış",
+    "more": "Daha fazla göster"
+  },
+  "saved": {
+    "open": "Kaydedilenler",
+    "empty": "Kaydettiğin mesaj yok.",
+    "remove": "Kaydedilenlerden çıkar"
+  },
+  "unreads": {
+    "title": "Okunmamışlar",
+    "openCount": "Okunmamışlar, {{count}} kanal",
+    "markAll": "Tümünü okundu say",
+    "markAllTitle": "Hepsi okundu sayılsın mı?",
+    "markAllMessage": "{{count}} kanaldaki okunmamış mesajlar okundu sayılacak.",
+    "markRead": "Okundu olarak işaretle",
+    "goToChannel": "Kanala git",
+    "count": "{{count}} okunmamış",
+    "mentions": "{{count}} bahsetme",
+    "more": "{{count}} okunmamış mesaj daha var. Bunları okundu işaretleyince sıradakiler gelir.",
+    "region": "{{name}}, {{count}} okunmamış",
+    "directMessages": "Direkt mesajlar",
+    "empty": "Okunmamış mesaj yok.",
+    "newMessages": "Yeni mesajlar var.",
+    "refresh": "Yenile",
+    "loadMore": "Daha fazla göster",
+    "keys": "J ve K ile kanallar arasında geç, E ile odaktaki kanalı okundu say."
+  },
+  "search": {
+    "filters": "Arama filtreleri",
+    "suggestions": "Öneriler",
+    "keys": {
+      "from": "Kimden",
+      "mentions": "Bahsedilen",
+      "pinned": "Sabitli",
+      "in": "Kanal",
+      "has": "İçerik",
+      "before": "Önce",
+      "after": "Sonra"
+    },
+    "keyHints": {
+      "from": "belirli bir kişinin mesajları",
+      "mentions": "bir kişiden bahseden mesajlar",
+      "pinned": "sabitlenmiş mesajlar",
+      "in": "belirli bir kanaldaki mesajlar",
+      "has": "link, resim, video, ses, dosya, önizleme ya da anket içeren mesajlar",
+      "before": "bu günden önceki mesajlar",
+      "after": "bu günden sonraki mesajlar"
+    },
+    "has": { "link": "link", "image": "resim", "video": "video", "audio": "ses", "file": "dosya", "embed": "önizleme", "poll": "anket" },
+    "phraseHint": "tırnak içindeki kelimeler yan yana ve aynen geçsin",
+    "pinnedValue": "evet",
+    "pinnedChip": "Sabitlenmiş",
+    "jump": {
+      "label": "Tarihe git",
+      "detail": "kanalı seçtiğin günden aç",
+      "hint": "Kanal, seçtiğin günün ilk mesajından açılır.",
+      "day": "Gün",
+      "go": "Git",
+      "empty": "Bu kanalda henüz mesaj yok."
+    },
+    "dates": { "today": "Bugün", "yesterday": "Dün", "week": "Bir hafta önce", "month": "Bir ay önce" },
+    "removeFilter": "{{filter}} filtresini kaldır",
+    "noMatch": "Eşleşen yok",
+    "jumpShort": "Atla"
+  },
+  "invite": {
+    "friendsLinkNote": "Arkadaşlarına süresi dolmayan, kullanım sınırı olmayan kendi davet linkin gider; aşağıdaki ayarlar yalnızca yeni oluşturduğun linke uygulanır.",
+    "friends": "Arkadaşlarını davet et",
+    "searchFriends": "Arkadaş ara",
+    "send": "Davet et",
+    "sent": "Gönderildi",
+    "member": "Sunucuda",
+    "noFriends": "Henüz arkadaşın yok.",
+    "noMatch": "Bu adla bir arkadaşın yok."
+  },
+  "reminders": {
+    "action": "Hatırlat",
+    "presets": {
+      "30m": "30 dakika sonra",
+      "1h": "1 saat sonra",
+      "3h": "3 saat sonra",
+      "tomorrow": "Yarın 09:00"
+    },
+    "custom": "Başka bir zaman",
+    "customTitle": "Ne zaman hatırlatayım?",
+    "set": "Hatırlat",
+    "when": "Zaman",
+    "quick": "Hızlı seçim",
+    "invalidTime": "Geçerli bir zaman seç.",
+    "pastTime": "Gelecekte bir zaman seç.",
+    "due": "Hatırlatıcı",
+    "open": "Mesaja git",
+    "setAt": "Hatırlatıcı kuruldu: {{time}}",
+    "empty": "Kurulu hatırlatıcı yok. Bir mesajın menüsünden Hatırlat'ı seç.",
+    "dueAt": "{{time}}",
+    "overdue": "Zamanı geldi",
+    "markDone": "Tamamlandı",
+    "markUndone": "Geri al",
+    "doneSection": "Tamamlananlar",
+    "delete": "Sil"
+  },
+  "scheduled": {
+    "action": "Mesajı zamanla",
+    "title": "Mesajı zamanla",
+    "submit": "Zamanla",
+    "text": "Mesaj",
+    "emptyText": "Mesaj boş olamaz.",
+    "needText": "Zamanlamak için önce bir mesaj yaz.",
+    "failedTitle": "Zamanlanmış mesaj gönderilemedi",
+    "bar": "{{count}} zamanlanmış mesaj",
+    "listTitle": "Zamanlanmış mesajlar",
+    "edit": "Düzenle",
+    "editTitle": "Zamanlanmış mesajı düzenle",
+    "save": "Kaydet",
+    "cancel": "İptal et",
+    "sendAt": "{{time}} gönderilecek",
+    "failed": "Gönderilemedi: {{reason}}",
+    "empty": "Zamanlanmış mesajın yok. Mesaj kutusundaki + menüsündeki Mesajı zamanla ile bir mesajı ileri bir zamana kurabilirsin.",
+    "scheduledFor": "Mesaj {{time}} için zamanlandı."
+  },
+  "highlights": {
+    "empty": "Öne çıkan mesaj yok. Yalnızca bahsetmeleri bildiren sunucularda, okuduğun kanallarda çok tepki ya da yanıt alan mesajlar burada toplanır."
+  },
+  "reactions": {
+    "title": "Tepkiler",
+    "view": "Tepkileri görüntüle",
+    "addSuper": "Süper tepki ekle",
+    "chip": "{{emoji}} tepkisi, {{count}} kişi: {{names}}",
+    "chipSuper": "{{emoji}} süper tepkisi, {{count}} kişi: {{names}}",
+    "importedChip": "{{emoji}} tepkisi, Discord'da {{count}} kişi",
+    "importedTitle": "Discord'daki tepki",
+    "tab": "{{emoji}}, {{count}} kişi",
+    "tabSuper": "{{emoji}} süper tepki, {{count}} kişi",
+    "none": "Bu mesajda tepki yok."
+  },
+  "friendOnline": {
+    "body": "{{name}} çevrimiçi oldu"
+  },
+  "favorites": {
+    "title": "Favoriler",
+    "add": "Favorilere ekle",
+    "remove": "Favorilerden çıkar",
+    "pinDm": "Üste sabitle",
+    "unpinDm": "Sabitlemeyi kaldır",
+    "pinned": "Sabitlendi"
+  },
+  "threadMembership": {
+    "join": "Takip et",
+    "leave": "Takibi bırak",
+    "joined": "Takip ediyorsun",
+    "notifications": "Konu bildirimleri",
+    "joinedThreads": "{{name}} kanalında takip ettiğin konular",
+    "empty": "Takip ettiğin açık konu yok. Bir konuya yazınca ya da konuyu açıp \"Takip et\"e basınca burada görünür; yeni mesajları okunmamış sayılır.",
+    "place": "{{server}} · #{{channel}}"
+  },
+  "notify": {
+    "suppressEveryone": "@everyone ve @here'ı sustur",
+    "suppressEveryoneHint": "Bu sunucuda herkese seslenen mesajlar bahsetme sayılmaz: rozet, gelen kutusu ve anlık bildirim gelmez.",
+    "suppressRoles": "Tüm rol bahsetmelerini sustur",
+    "suppressRolesHint": "Bu sunucuda rollerine yapılan @bahsetmeler bahsetme sayılmaz: rozet, gelen kutusu ve anlık bildirim gelmez.",
+    "friendOnline": "Arkadaşım çevrimiçi olunca bildir",
+    "friendOnlineHint": "Her arkadaş için en fazla saatte bir.",
+    "highlightDigest": "Öne çıkanların günlük özeti",
+    "highlightDigestHint": "Yalnızca bahsetmeleri bildiren sunucularda öne çıkan mesajlar için günde en fazla bir anlık bildirim.",
+    "title": "Akıllı bildirimler"
+  },
+  "skinTone": {
+    "label": "Ten rengi",
+    "tones": {
+      "none": "Varsayılan",
+      "light": "Açık",
+      "medium-light": "Orta açık",
+      "medium": "Orta",
+      "medium-dark": "Orta koyu",
+      "dark": "Koyu"
+    }
+  }
+}

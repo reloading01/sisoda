@@ -1,0 +1,253 @@
+name: sisoda
+
+# Request logs contain IP addresses; rotating them caps how long they are kept (see the privacy policy).
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+services:
+  postgres:
+    logging: *logging
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sisoda
+      POSTGRES_DB: sisoda
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env içinde tanımlı olmalı}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sisoda -d sisoda"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    logging: *logging
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  seaweedfs:
+    logging: *logging
+    image: chrislusf/seaweedfs:4.52
+    restart: unless-stopped
+    environment:
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?S3_ACCESS_KEY .env içinde tanımlı olmalı}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?S3_SECRET_KEY .env içinde tanımlı olmalı}
+    # The S3 identities file is written from env at start so the keys live only in .env.
+    # Anonymous callers may only read objects of the `sisoda` bucket (Caddy serves them at /files/).
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        printf '{"identities":[{"name":"anonymous","actions":["Read:sisoda"]},{"name":"api","credentials":[{"accessKey":"%s","secretKey":"%s"}],"actions":["Admin:sisoda","Read:sisoda","Write:sisoda","List:sisoda"]}]}' "$$S3_ACCESS_KEY" "$$S3_SECRET_KEY" > /tmp/s3.json
+        exec weed server -dir=/data -ip.bind=0.0.0.0 -s3 -s3.config=/tmp/s3.json
+    volumes:
+      - seaweedfs_data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8333/healthz"]
+      interval: 5s
+      timeout: 3s
+      start_period: 20s
+      retries: 20
+
+  livekit:
+    logging: *logging
+    image: livekit/livekit-server:v1.13.11
+    restart: unless-stopped
+    # TURN/TLS reuses the certificate Caddy obtains for SISODA_DOMAIN, which may not exist yet on first boot.
+    # LiveKit reads it only at start, so restart this service after Caddy renews it (see KURULUM.md).
+    entrypoint: ["/bin/sh", "-c", "until [ -f \"$$TURN_CERT\" ]; do echo 'TURN sertifikası bekleniyor'; sleep 2; done; exec /livekit-server"]
+    volumes:
+      - caddy_data:/caddy:ro
+    environment:
+      TURN_CERT: /caddy/caddy/certificates/${LIVEKIT_TURN_CERT_DIR:-local/localhost}/${SISODA_DOMAIN:-localhost}.crt
+      # LiveKit announces node_ip and these ports to browsers, so host and container ports must match.
+      LIVEKIT_CONFIG: |
+        port: 7880
+        log_level: info
+        rtc:
+          tcp_port: ${LIVEKIT_RTC_TCP_PORT:-7881}
+          udp_port: ${LIVEKIT_RTC_UDP_PORT:-7882}
+          use_external_ip: ${LIVEKIT_USE_EXTERNAL_IP:-false}
+          node_ip: ${LIVEKIT_NODE_IP:-127.0.0.1}
+        keys:
+          ${LIVEKIT_API_KEY:?LIVEKIT_API_KEY .env içinde tanımlı olmalı}: ${LIVEKIT_API_SECRET:?LIVEKIT_API_SECRET .env içinde tanımlı olmalı}
+        turn:
+          enabled: true
+          domain: ${LIVEKIT_TURN_DOMAIN:-turn.localhost}
+          udp_port: ${LIVEKIT_TURN_UDP_PORT:-3478}
+          tls_port: ${LIVEKIT_TURN_TLS_PORT:-5349}
+          relay_range_start: ${LIVEKIT_TURN_RELAY_START:-30000}
+          relay_range_end: ${LIVEKIT_TURN_RELAY_END:-30099}
+          cert_file: /caddy/caddy/certificates/${LIVEKIT_TURN_CERT_DIR:-local/localhost}/${SISODA_DOMAIN:-localhost}.crt
+          key_file: /caddy/caddy/certificates/${LIVEKIT_TURN_CERT_DIR:-local/localhost}/${SISODA_DOMAIN:-localhost}.key
+        # The speaking outline follows these; LiveKit's defaults (500 ms, 4 samples) lag a second or more.
+        audio:
+          update_interval: 150
+          smooth_intervals: 2
+        webhook:
+          api_key: ${LIVEKIT_API_KEY}
+          urls:
+            - http://api:3000/api/livekit/webhook
+    ports:
+      - "${LIVEKIT_RTC_TCP_PORT:-7881}:${LIVEKIT_RTC_TCP_PORT:-7881}/tcp"
+      - "${LIVEKIT_RTC_UDP_PORT:-7882}:${LIVEKIT_RTC_UDP_PORT:-7882}/udp"
+      - "${LIVEKIT_TURN_UDP_PORT:-3478}:${LIVEKIT_TURN_UDP_PORT:-3478}/udp"
+      - "${LIVEKIT_TURN_TLS_PORT:-5349}:${LIVEKIT_TURN_TLS_PORT:-5349}/tcp"
+      - "${LIVEKIT_TURN_RELAY_START:-30000}-${LIVEKIT_TURN_RELAY_END:-30099}:${LIVEKIT_TURN_RELAY_START:-30000}-${LIVEKIT_TURN_RELAY_END:-30099}/udp"
+
+  # Nightly database + file backups into ./backups (see KURULUM.md for restoring); only runs with
+  # COMPOSE_PROFILES containing backup. Deploys also back up first only while it runs.
+  backup:
+    logging: *logging
+    image: postgres:18-alpine
+    profiles: [backup]
+    restart: unless-stopped
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      BACKUP_HOUR: ${BACKUP_HOUR:-3}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-7}
+    entrypoint: ["/bin/sh", "/backup.sh"]
+    volumes:
+      - ./backups:/backups
+      - ./deploy/backup.sh:/backup.sh:ro
+      - seaweedfs_data:/files:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Catches outgoing mail for local testing; its inbox is at http://localhost:8025.
+  # On a real server use the mail service below or point SMTP_* in .env to a mail provider.
+  mailpit:
+    logging: *logging
+    image: axllent/mailpit:v1.33.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025"
+
+  # Sends mail straight to recipients' mail servers, DKIM-signed; only runs with COMPOSE_PROFILES=mail.
+  # No port is published: only containers on this network can submit (Postfix mynetworks).
+  # Needs PTR, SPF, DKIM and DMARC records; see KURULUM.md, "E-posta".
+  mail:
+    logging: *logging
+    image: boky/postfix:v5.2.1
+    profiles: [mail]
+    restart: unless-stopped
+    environment:
+      ALLOWED_SENDER_DOMAINS: ${MAIL_DOMAIN:-localhost}
+      POSTFIX_myhostname: ${MAIL_HOSTNAME:-localhost}
+      DKIM_AUTOGENERATE: "true"
+      # The server has no IPv6 route; recipients would be tried over IPv6 first and time out.
+      POSTFIX_inet_protocols: ipv4
+      # Submission stays on the private Docker network, so no TLS there; outgoing mail uses TLS when offered.
+      POSTFIX_smtpd_tls_security_level: none
+      POSTFIX_smtp_tls_security_level: may
+    volumes:
+      - mail_dkim:/var/lib/rspamd/dkim
+
+  api:
+    logging: *logging
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      API_WORKERS: ${API_WORKERS:-3}
+      DATABASE_URL: postgresql://sisoda:${POSTGRES_PASSWORD}@postgres:5432/sisoda
+      REDIS_URL: redis://redis:6379
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?JWT_ACCESS_SECRET .env içinde tanımlı olmalı}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET .env içinde tanımlı olmalı}
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_BUCKET: sisoda
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY}
+      LIVEKIT_URL: http://livekit:7880
+      PUBLIC_URL: https://${SISODA_DOMAIN:-localhost}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+      KLIPY_APP_KEY: ${KLIPY_APP_KEY:-}
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:-}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      LASTFM_API_KEY: ${LASTFM_API_KEY:-}
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID:-}
+      DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET:-}
+      DISCORD_BOT_TOKEN: ${DISCORD_BOT_TOKEN:-}
+      STAGE_AUDIENCE_MAX: ${STAGE_AUDIENCE_MAX:-200}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+      FCM_SERVICE_ACCOUNT_FILE: ${FCM_SERVICE_ACCOUNT_FILE:-}
+      APNS_KEY_FILE: ${APNS_KEY_FILE:-}
+      APNS_KEY_ID: ${APNS_KEY_ID:-}
+      APNS_TEAM_ID: ${APNS_TEAM_ID:-}
+      TOTP_ENCRYPTION_KEY: ${TOTP_ENCRYPTION_KEY:-}
+      ANDROID_CERT_SHA256: ${ANDROID_CERT_SHA256:-E3:7F:48:0F:1F:9A:8F:2B:D5:F7:A6:56:1A:D3:73:18:B2:FC:E5:51:BD:B0:FC:3B:DF:68:C7:21:60:ED:21:B7,73:A2:21:14:C6:CF:7E:6E:81:74:FD:AA:15:E1:C0:68:D2:5E:C6:20:E5:03:E4:9C:82:CE:96:EC:DC:A9:C5:6D}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-Sisoda <sisoda@localhost>}
+      EMAIL_DOMAIN_CHECK: ${EMAIL_DOMAIN_CHECK:-true}
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET}
+      VOICE_E2EE: ${VOICE_E2EE:-false}
+    volumes:
+      # Credentials kept out of .env (the Firebase service account key); only the API reads them.
+      - ./secrets:/run/sisoda-secrets:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      start_period: 30s
+      retries: 10
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+
+  web:
+    logging: *logging
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    environment:
+      SISODA_DOMAIN: ${SISODA_DOMAIN:-localhost}
+      GOOGLE_ADS_ID: ${GOOGLE_ADS_ID:-}
+      GOOGLE_ADS_SIGNUP_LABEL: ${GOOGLE_ADS_SIGNUP_LABEL:-}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+      - ./desktop-releases:/srv-desktop:ro
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  mail_dkim:
+  postgres_data:
+  redis_data:
+  seaweedfs_data:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "integrations": "Integrations",
+    "webhooks": "Webhooks",
+    "developer": "Developer"
+  },
+  "page": {
+    "description": "Webhooks and bots that post to this server."
+  },
+  "secret": {
+    "copy": "Copy",
+    "done": "I copied it"
+  },
+  "webhooks": {
+    "title": "Webhooks",
+    "description": "Outside services can post messages to a channel by sending requests to these URLs.",
+    "channelDescription": "Webhooks that post to this channel.",
+    "create": "Create webhook",
+    "name": "Name",
+    "channel": "Channel",
+    "empty": "No webhooks yet.",
+    "createdBy": "Created by {{name}}, {{date}}",
+    "edit": "Edit webhook",
+    "renew": "Renew URL",
+    "renewTitle": "Renew the URL?",
+    "renewMessage": "A new URL is created for {{name}}. The old URL stops working right away.",
+    "deleteTitle": "Delete the webhook?",
+    "deleteMessage": "{{name}} will be deleted and its URL will stop working. Messages it posted stay in the channel.",
+    "urlTitle": "Webhook URL",
+    "urlLabel": "URL",
+    "urlWarning": "Copy this URL now, it won't be shown again. Anyone who has it can post to this channel.",
+    "docsAnchor": "webhooks",
+    "howTo": "How to use it"
+  },
+  "bots": {
+    "title": "Bots",
+    "description": "Bot accounts in this server. To add one, enter its ID; the bot must be public or yours.",
+    "empty": "No bots in this server.",
+    "yours": "Your applications",
+    "botIdHint": "The bot owner copies this ID from the application’s General Information tab in the Developer Portal. For bots that ask for permissions, use their install link.",
+    "botId": "Bot ID",
+    "add": "Add bot",
+    "added": "Bot added.",
+    "remove": "Remove from server",
+    "removeTitle": "Remove the bot?",
+    "removeMessage": "{{name}} will be removed from the server."
+  }
+}

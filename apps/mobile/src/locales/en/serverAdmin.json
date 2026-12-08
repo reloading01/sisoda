@@ -1,0 +1,387 @@
+{
+  "onboarding": {
+    "dialogTitle": "Welcome to {{name}}",
+    "progress": "{{step}} / {{total}}",
+    "pickOne": "Pick one",
+    "pickMany": "Pick as many as you like",
+    "required": "Required",
+    "back": "Back",
+    "next": "Next",
+    "skip": "Skip",
+    "finish": "Finish",
+    "composer": "Answer a few welcome questions before you write.",
+    "answer": "Answer the questions",
+    "settings": {
+      "title": "Onboarding questions",
+      "intro": "New members answer these after the rules. Each answer can give a role or show channels. Members can change their answers later on the Channels & Roles page.",
+      "enabled": "Turn on onboarding questions",
+      "enabledHint": "Only people who join from now on are asked.",
+      "question": "Question {{n}}",
+      "removeQuestion": "Delete question",
+      "single": "Single choice",
+      "required": "Required",
+      "emoji": "Emoji",
+      "answer": "Answer",
+      "removeAnswer": "Delete",
+      "description": "Description (optional)",
+      "grants": "Picking this answer",
+      "addRole": "Give a role…",
+      "addChannel": "Show a channel…",
+      "removeItem": "Remove {{name}}",
+      "addAnswer": "Add answer",
+      "addQuestion": "Add question",
+      "guideIntro": "The server guide sits at the top of the channel list: a welcome note, a to-do list and key channels.",
+      "welcome": "Welcome note",
+      "stepsHint": "A to-do list for newcomers. Clicking a step opens its channel and checks it off. Up to 5.",
+      "resourcesHint": "Channels with rules, announcements or FAQs. Up to 7.",
+      "itemTitle": "Title",
+      "itemChannel": "Channel",
+      "removeItemShort": "Delete",
+      "addItem": "Add"
+    }
+  },
+  "channelsRoles": {
+    "title": "Channels & Roles",
+    "intro": "Pick what you're into; your roles and channel list follow.",
+    "off": "Onboarding questions are turned off in this server."
+  },
+  "guide": {
+    "title": "Server guide",
+    "welcome": "Welcome to {{name}}",
+    "steps": "To do",
+    "stepsDone": "{{done}} / {{total}} done",
+    "resources": "Key channels",
+    "empty": "This server has no guide yet."
+  },
+  "verification": {
+    "title": "Verification level",
+    "intro": "Members without a role must meet these before they can write or send friend requests to people in the server.",
+    "levels": {
+      "0": {
+        "title": "None",
+        "hint": "Anyone can write right away."
+      },
+      "1": {
+        "title": "Low",
+        "hint": "Must have a verified email address."
+      },
+      "2": {
+        "title": "Medium",
+        "hint": "Verified email and an account at least {{account}} minutes old."
+      },
+      "3": {
+        "title": "High",
+        "hint": "Medium, plus a member for at least {{member}} minutes."
+      }
+    },
+    "phone": "Discord's phone verification level doesn't exist here: Sisoda accounts hold no phone numbers and send no texts.",
+    "gate": {
+      "EMAIL": "Verify your email address to write in this server (Settings → Account).",
+      "ACCOUNT_AGE": "Your account is new. You can write in this server in {{time}}.",
+      "MEMBER_AGE": "You joined this server recently. You can write in {{time}}."
+    }
+  },
+  "safety": {
+    "title": "Security actions",
+    "intro": "During a raid, stop new joins and friend requests between members for a while.",
+    "pauseInvites": "Pause invites",
+    "pauseInvitesHint": "Invite links and the Join button in Discover stop working.",
+    "pauseDms": "Pause DMs",
+    "pauseDmsHint": "People in the server can't send each other new friend requests (DMs open with a friendship).",
+    "pausedUntil": "Paused until {{date}}",
+    "duration": "Duration",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "pause": "Pause",
+    "resume": "Resume",
+    "invitesPausedNotice": "This server isn't taking new members right now."
+  },
+  "raid": {
+    "title": "Unusual join activity.",
+    "body": "A lot of people joined in a short time ({{date}}).",
+    "pause": "Pause invites and DMs for 6 hours",
+    "dismiss": "It's fine"
+  },
+  "media": {
+    "title": "Sensitive media filter",
+    "intro": "Matching images show blurred; a click reveals them.",
+    "filters": {
+      "OFF": {
+        "title": "Off",
+        "hint": "Images show as they are."
+      },
+      "NO_ROLES": {
+        "title": "From members without roles",
+        "hint": "Images from members without a role, and images in age-restricted channels, show blurred."
+      },
+      "ALL": {
+        "title": "From everyone",
+        "hint": "Every image in the server shows blurred."
+      }
+    },
+    "limits": "Sisoda doesn't send images to a scanning service, so it can't recognize explicit content by itself: the filter goes by who posted and where. Images marked as spoilers always arrive hidden.",
+    "spoiler": "Spoiler",
+    "sensitive": "Sensitive",
+    "revealSpoiler": "Show spoiler image",
+    "revealSensitive": "Show sensitive image",
+    "markSpoiler": "Mark as spoiler"
+  },
+  "ageGate": {
+    "title": "Age-restricted channel",
+    "body": "This channel may hold content for adults. Confirm that you are over 18 to continue. The answer is saved to your account.",
+    "back": "Go back",
+    "confirm": "I'm over 18",
+    "webOnly": "This channel may hold content for adults. Age-restricted channels can only be opened on sisoda.app; once you confirm you are over 18 there, the channel opens here too.",
+    "openWeb": "Open on sisoda.app",
+    "channelSetting": "Age-restricted channel",
+    "channelSettingHint": "Members confirm they are over 18 before opening the channel.",
+    "minor": "Closed to people under 18"
+  },
+  "appeals": {
+    "title": "Ban appeals",
+    "settingsIntro": "Banned people can appeal once from Settings → Bans.",
+    "enable": "Accept ban appeals",
+    "enableHint": "Appeals collect under Moderation → Ban appeals.",
+    "reviewIntro": "Accepting an appeal lifts the ban; the person can rejoin with an invite.",
+    "offIntro": "Ban appeals are off. Turn them on in Safety; earlier appeals stay here.",
+    "status": {
+      "OPEN": "Waiting",
+      "ACCEPTED": "Accepted",
+      "REJECTED": "Rejected"
+    },
+    "empty": "No appeals here.",
+    "banReason": "Ban reason: {{reason}}",
+    "accept": "Accept",
+    "reject": "Reject",
+    "acceptTitle": "Lift the ban on {{name}}",
+    "rejectTitle": "Reject {{name}}'s appeal",
+    "acceptHint": "The ban is lifted and the person is told.",
+    "rejectHint": "The ban stays. This ban can't be appealed again.",
+    "response": "Note to the person (optional)",
+    "resolvedBy": "Answered by {{name}} · {{date}}"
+  },
+  "myBans": {
+    "nav": "Bans",
+    "title": "Bans and appeals",
+    "intro": "Servers you are banned from. Where a server allows it, you can appeal once.",
+    "empty": "You aren't banned from any server.",
+    "bannedAt": "Banned on {{date}}",
+    "reason": "Reason: {{reason}}",
+    "appeal": {
+      "OPEN": "Your appeal is being reviewed.",
+      "ACCEPTED": "Your appeal was accepted.",
+      "REJECTED": "Your appeal was rejected."
+    },
+    "appealAction": "Appeal",
+    "noAppeals": "This server doesn't take appeals.",
+    "accepted": "Your appeal was accepted and the ban lifted. You can rejoin with an invite link.",
+    "appealTitle": "Appeal for {{name}}",
+    "appealHint": "Briefly say what happened and why the ban should be lifted. Moderators read it; you get one appeal.",
+    "appealText": "Your appeal",
+    "send": "Send",
+    "appealLink": "If you are banned, you can appeal here"
+  },
+  "prune": {
+    "open": "Prune members",
+    "title": "Prune inactive members",
+    "intro": "Members without a role who haven't written anything in the server for the chosen time are kicked. They can rejoin with an invite.",
+    "inactive": "Inactive for",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "preview_one": "{{count}} member will be removed.",
+    "preview_other": "{{count}} members will be removed.",
+    "counting": "Counting…",
+    "next": "Continue",
+    "cancel": "Cancel",
+    "confirmTitle": "Are you sure?",
+    "confirm": "{{count}} members inactive for {{days}} days will be kicked. This goes into the audit log.",
+    "action_one": "Remove {{count}} member",
+    "action_other": "Remove {{count}} members",
+    "done_one": "Removed {{count}} member.",
+    "done_other": "Removed {{count}} members.",
+    "close": "Done",
+    "hint": "Members without a role who haven't written for the chosen time are kicked."
+  },
+  "insights": {
+    "title": "Server insights",
+    "intro": "Member count, joins, messages and voice use.",
+    "range": "Time range",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "loading": "Loading…",
+    "members": "Members",
+    "messages": "Messages",
+    "joins": "Joins",
+    "leaves": "Leaves",
+    "voice": "Time in voice channels",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "topChannels": "Busiest channels",
+    "noMessages": "No messages in this range.",
+    "limits": "Leaves and voice time are counted since this feature was added; earlier days only have joins (the join dates of current members) and messages. Bots aren't counted. Days follow UTC."
+  },
+  "system": {
+    "title": "System messages",
+    "intro": "A welcome message for each new member goes to the channel you pick. With rules, it comes once the rules are accepted.",
+    "channel": "System messages channel",
+    "noChannel": "No system messages",
+    "joinMessages": "Join messages",
+    "joinMessagesHint": "A different welcome line for every new member, with a Wave button.",
+    "pick": "Choose a channel"
+  },
+  "join": {
+    "variants": {
+      "0": "{{name}} joined us.",
+      "1": "Welcome {{name}}, make yourself at home.",
+      "2": "{{name}} stepped out of the fog.",
+      "3": "{{name}} is here. Put the kettle on.",
+      "4": "Everyone, make room for {{name}}.",
+      "5": "{{name}} just walked in, say hi.",
+      "6": "Someone new is here: {{name}}.",
+      "7": "{{name}} arrived and the room got a little warmer."
+    },
+    "wave": "Wave"
+  },
+  "defaultNotifications": {
+    "title": "Default notifications",
+    "intro": "Applies to every member who hasn't set their own, and new members start with it.",
+    "levels": {
+      "ALL": "All messages",
+      "MENTIONS": "Only mentions"
+    }
+  },
+  "tag": {
+    "title": "Server tag",
+    "intro": "Members can show this tag next to their name everywhere. Leave it empty to turn tags off.",
+    "label": "Tag",
+    "hint": "Up to 4 letters or digits.",
+    "badgeTitle": "Server tag: {{tag}}",
+    "pick": "Server tag next to your name",
+    "none": "Don't show a tag",
+    "pickHint": "You can pick any server that has its tag turned on.",
+    "noneAvailable": "None of your servers has a tag turned on.",
+    "save": "Save"
+  },
+  "roleLooks": {
+    "gradient": "Gradient color",
+    "gradientHint": "The name fades between two colors.",
+    "secondColor": "Second color",
+    "icon": "Role icon",
+    "emoji": "Role emoji",
+    "uploadImage": "Upload image",
+    "uploading": "Uploading…",
+    "removeImage": "Remove image",
+    "iconHint": "Shown next to the names of this role's members. An uploaded image replaces the emoji.",
+    "tooLarge": "The image can be at most 1 MB."
+  },
+  "events": {
+    "recurrence": "Repeats",
+    "recurrences": {
+      "NONE": "Doesn't repeat",
+      "DAILY": "Every day",
+      "WEEKLY": "Every week",
+      "MONTHLY": "Every month"
+    },
+    "cover": "Cover image",
+    "coverPick": "Choose image",
+    "coverRemove": "Remove"
+  },
+  "nav": {
+    "onboarding": "Onboarding",
+    "safety": "Safety",
+    "bans": "Bans and appeals"
+  },
+  "archive": {
+    "section": "Archive",
+    "bar": "This channel is archived. Messages can be read; new messages, reactions and edits are off.",
+    "channelToggle": "Archive channel",
+    "channelToggleHint": "The channel becomes read-only for everyone and moves to the Archive section at the bottom of the list. Moderators can still delete messages.",
+    "nav": "Archive and export",
+    "exportTitle": "Export the server",
+    "exportDescription": "The server's settings, the channels you can see, their messages and attachments in one zip file. It is prepared in the background and can be downloaded for 7 days.",
+    "exportNote": "Attachments are included up to 2 GB in total; the rest are listed. DMs are not included. A server can be exported once every 24 hours.",
+    "request": "Export",
+    "status": {
+      "label": "Status",
+      "PENDING": "Queued",
+      "RUNNING": "Preparing",
+      "READY": "Ready",
+      "FAILED": "Failed"
+    },
+    "requested": "Requested",
+    "size": "Size",
+    "included": "Files included",
+    "skipped": "Files skipped",
+    "skippedHint": "Skipped files were left out because of the size limit; the zip lists them.",
+    "expires": "Download until",
+    "download": "Download",
+    "saved": "{{name}} was saved to the folder you picked.",
+    "downloadFailed": "Couldn't download: {{reason}}",
+    "notMine": "Someone else requested this export; only they can download it.",
+    "failed": "The export couldn't be prepared. You can try again.",
+    "next": "A new export can be requested after {{date}}.",
+    "publicTitle": "Public archive",
+    "publicSwitch": "Make archived channels public",
+    "publicHint": "Archived channels everyone can see can be read without an account. The pages are hidden from search engines and show only display names and avatars.",
+    "publicLink": "Archive address",
+    "publicNone": "No channel is archived yet. You can archive a channel from its settings."
+  },
+  "discordImport": {
+    "nav": "Discord history",
+    "history": {
+      "title": "Discord message history",
+      "description": "Move the messages of a Discord channel into a text channel here.",
+      "howTo": "Export the channel as JSON with DiscordChatExporter and upload the file. Each file is one channel.",
+      "note": "Messages show with the author's Discord name and avatar, their original dates and an \"imported\" tag. Nobody is notified and the channel isn't marked unread. Attachments come as their Discord links; files aren't copied. Importing the same channel again skips the messages already imported.",
+      "channel": "Target channel",
+      "pick": "Choose file",
+      "noFile": "JSON file, up to {{mb}} MB",
+      "start": "Upload and import",
+      "busy": "An import is running; start the next one when it's done.",
+      "tooBig": "The file can be at most {{mb}} MB.",
+      "noChannels": "Create a text channel first.",
+      "fileTitle": "Upload a file (advanced)",
+      "listLabel": "Recent imports",
+      "channelGone": "deleted channel",
+      "progressLabel": "Importing {{file}}",
+      "running": "{{percent}}% read · {{count}} messages imported",
+      "done_one": "{{count}} message imported",
+      "done_other": "{{count}} messages imported",
+      "source": "#{{name}} on Discord",
+      "duplicates_one": "{{count}} message was already here",
+      "duplicates_other": "{{count}} messages were already here",
+      "skipped_one": "{{count}} entry was empty or unreadable",
+      "skipped_other": "{{count}} entries were empty or unreadable",
+      "limit": "Only the first 100,000 messages of the file were imported",
+      "status": {
+        "PENDING": "Queued"
+      },
+      "error": {
+        "NOT_EXPORT": "The file couldn't be read. Make sure it is a DiscordChatExporter JSON export.",
+        "CHANNEL_GONE": "The import stopped because the target channel was deleted.",
+        "NO_ACCESS": "The Sisoda bot can't read this Discord channel. Check the bot's permissions and that it is still in the server.",
+        "UNLINKED": "The import stopped because the Discord server was unlinked.",
+        "INTERNAL": "The import stopped because of an error. Upload the file again to continue where it left off."
+      }
+    },
+    "bot": {
+      "title": "Link your Discord server",
+      "description": "Add the Sisoda bot to your Discord server; it reads the channels and copies their messages here. You need Manage Server on Discord.",
+      "permissions": "The bot only asks to view channels and read message history; it never posts.",
+      "linkedTitle": "Linked Discord server",
+      "linkedAt": "Linked on {{date}}",
+      "unlink": "Unlink",
+      "unlinkTitle": "Unlink this server?",
+      "unlinkMessage": "The Sisoda bot leaves {{name}} and queued imports are cancelled. Messages already imported stay.",
+      "noChannels": "The bot can't read any text channel. On Discord, let the bot view channels and read message history.",
+      "channelsHint": "Choose where each Discord channel goes. Channels the bot can't read aren't listed.",
+      "channelsLabel": "Discord channels",
+      "targetLabel": "Where #{{name}} goes",
+      "newChannel": "New channel: #{{name}}",
+      "skip": "Skip",
+      "importAll": "Import all",
+      "connectOnWeb": "Link in the browser",
+      "waitingWeb": "The link page opened in your browser. Once you add the bot, this screen updates by itself."
+    }
+  }
+}

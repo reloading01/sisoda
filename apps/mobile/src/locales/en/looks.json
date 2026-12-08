@@ -1,0 +1,165 @@
+{
+  "nav": {
+    "activity": "Activity privacy",
+    "connections": "Connections"
+  },
+  "synced": "These settings are saved to your account and apply on every device. Text size stays on this device.",
+  "themes": {
+    "groupBase": "Base",
+    "groupColor": "Color",
+    "groupGradient": "Gradient",
+    "dark": "Dark",
+    "darker": "Darker",
+    "black": "Black",
+    "light": "Light",
+    "forest": "Forest",
+    "dusk": "Dusk",
+    "sea": "Sea",
+    "sand": "Sand",
+    "aurora": "Aurora",
+    "ember": "Ember",
+    "dawn": "Dawn"
+  },
+  "clock": {
+    "label": "Clock",
+    "auto": "Follow language",
+    "h24": "24-hour",
+    "h12": "12-hour"
+  },
+  "accessibility": {
+    "roleColors": "Show role colors",
+    "roleColorsHint": "When off, names use the default text color everywhere.",
+    "saturation": "Saturation",
+    "saturationHint": "Tones colors down; images are affected too.",
+    "contrast": "Contrast",
+    "contrastHint": "Makes faint text and lines stand out more.",
+    "highContrast": "High contrast",
+    "highContrastHint": "Follows your phone's high contrast text setting by default.",
+    "altText": "Show image descriptions",
+    "altTextHint": "Images with a description get it as a caption underneath."
+  },
+  "media": {
+    "title": "Text and images",
+    "autoplayGifs": "Play GIFs automatically",
+    "autoplayGifsHint": "When off, GIFs stay still; tapping one plays it full size.",
+    "autoplayEmoji": "Play animated emoji",
+    "autoplayEmojiHint": "When off, animated emoji play when you tap them.",
+    "autoplayStickers": "Play stickers",
+    "autoplayStickersHint": "When off, animated stickers play when you tap them.",
+    "tapToPlay": "Tap to play",
+    "tapToStop": "Tap to stop",
+    "linkPreviews": "Show link previews",
+    "linkPreviewsHint": "Title, description and image cards for links in messages.",
+    "spoilers": "Spoilers",
+    "spoilersAlways": "Always show",
+    "emoticons": "Turn text emoticons into emoji",
+    "emoticonsHint": "Emoticons like :) and :D are shown as emoji. The message itself is not changed.",
+    "reactions": "Show reactions",
+    "reactionsHint": "When off, emoji reactions are hidden below messages.",
+    "typing": "Show typing indicator",
+    "typingHint": "The \"is typing\" line above the message box.",
+    "spoilersClick": "On tap",
+    "spoilersHint": "When hidden text and images are revealed."
+  },
+  "lowData": {
+    "auto": "On a slow connection or with data saver on, Sisoda loads images on tap, holds animations still and uses lower quality in voice channels.",
+    "active": "Your connection looks slow, so images load on tap, animations stay still and voice channels use lower quality.",
+    "tapToLoad": "Load image",
+    "loadImage": "Load image: {{name}}, {{size}}",
+    "showImage": "Show image"
+  },
+  "activity": {
+    "share": "Share my activity",
+    "shareHint": "The game you're playing and the song you're listening to show on your profile, in member lists and in the DM list.",
+    "playing": "Playing",
+    "listening": "Listening",
+    "playingName": "Playing {{name}}",
+    "listeningTrack": "Listening to {{track}}",
+    "onAlbum": "on {{album}}",
+    "since": "for {{time}}",
+    "openTrack": "Open in Spotify",
+    "openTrackOn": {
+      "SPOTIFY": "Open in Spotify",
+      "LASTFM": "Open on Last.fm"
+    }
+  },
+  "connections": {
+    "description": "Link your accounts and show them on your profile.",
+    "connected": "Linked accounts",
+    "remove": "Remove connection",
+    "removeTitle": "Remove the {{provider}} connection?",
+    "removeMessage": "{{name}} will leave your profile. You can link it again any time.",
+    "visible": "Show on my profile",
+    "showActivity": "Show what I'm listening to as my status",
+    "none": "No linked accounts yet.",
+    "providers": {
+      "SPOTIFY": "Spotify",
+      "STEAM": "Steam",
+      "GITHUB": "GitHub",
+      "LASTFM": "Last.fm"
+    },
+    "section": "Connections",
+    "linkOnWeb": "Open the website to link a new account",
+    "linkOnWebHint": "Spotify, Steam and GitHub are linked in a browser signed in to Sisoda. Last.fm links right here.",
+    "lastfm": {
+      "title": "Connect Last.fm",
+      "username": "Your Last.fm username",
+      "hint": "Last.fm is public, so no sign-in is needed; your profile links to this name on Last.fm. The playing song updates about every 30 seconds.",
+      "howTitle": "How does Spotify reach Last.fm?",
+      "howSteps": "Sign in on last.fm, open Settings → Applications from your profile picture at the top right, press Connect next to \"Spotify Scrobbling\" and allow access to your Spotify account.",
+      "howNote": "Spotify's own settings no longer have a Last.fm option; the link is made on Last.fm. If your recent listening is hidden on Last.fm, your song won't show.",
+      "add": "Connect Last.fm",
+      "save": "Connect"
+    }
+  },
+  "badges": {
+    "title": "Badges",
+    "STAFF": "Sisoda team",
+    "EARLY_MEMBER": "Early member",
+    "BOT_DEVELOPER": "Bot developer",
+    "SERVER_OWNER": "Server owner",
+    "MODERATOR": "Moderator of this server"
+  },
+  "friendNickname": {
+    "set": "Friend nickname",
+    "title": "Nickname for {{name}}",
+    "hint": "Only you see it; it stands in for their name in your friends list, DMs and their profile card.",
+    "label": "Nickname",
+    "save": "Save",
+    "clear": "Remove"
+  },
+  "requestNote": {
+    "label": "Note (optional)",
+    "placeholder": "Say who you are or where you met",
+    "shown": "Note: {{note}}"
+  },
+  "groupIcon": {
+    "change": "Change group icon",
+    "remove": "Remove group icon",
+    "tooLarge": "The image can be at most 4 MB.",
+    "uploading": "Uploading…"
+  },
+  "serverProfile": {
+    "title": "Server profile",
+    "description": "Pick a separate avatar and about text for this server.",
+    "changeAvatar": "Change avatar",
+    "removeAvatar": "Use my own avatar",
+    "about": "About me in this server",
+    "aboutPlaceholder": "Leave empty to show your general about text.",
+    "save": "Save",
+    "saved": "Saved.",
+    "tooLarge": "The image can be at most 4 MB."
+  },
+  "spacing": {
+    "label": "Message spacing",
+    "tight": "Tight",
+    "normal": "Normal",
+    "wide": "Wide"
+  },
+  "chat": {
+    "highlightMentions": "Highlight messages that mention you",
+    "highlightMentionsHint": "Messages that tag or reply to you stand out with an accent bar.",
+    "bigEmoji": "Enlarge emoji-only messages",
+    "bigEmojiHint": "When off, these messages use the normal text size."
+  }
+}

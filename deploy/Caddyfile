@@ -1,0 +1,147 @@
+{
+	servers {
+		# An outer proxy on the Docker network (deploy/compose.proxied.yml) passes on the visitor's address;
+		# without this every request would look like it came from that proxy and share one rate limit.
+		# Only that setup trusts it: with published ports, IPv6 visitors arrive from Docker's private
+		# gateway address and could otherwise pick their own X-Forwarded-For.
+		trusted_proxies static {$SISODA_TRUSTED_PROXIES:127.0.0.1/32}
+	}
+}
+
+{$SISODA_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		# Responses don't name the server software.
+		-Server
+		-Via
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "same-origin"
+		X-Frame-Options "DENY"
+		# "?" keeps a stricter policy set by a route (/files); this block is applied last.
+		# The Google hosts serve the ad conversion tag, which only loads after cookie consent (consent.tsx).
+		# The player hosts in frame-src load only when someone clicks play on a video or music embed.
+		# blob: workers: the camera background processor starts its frame ticker from one.
+		?Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com; img-src 'self' data: blob: https://static.klipy.com https://static1.klipy.com https://static2.klipy.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.com.tr; style-src 'self'; font-src 'self'; connect-src 'self' https://api.klipy.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.com.tr https://ad.doubleclick.net; frame-src https://www.googletagmanager.com https://www.youtube-nocookie.com https://player.vimeo.com https://player.twitch.tv https://clips.twitch.tv https://open.spotify.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self' blob:"
+		-Server
+	}
+
+	# Signed-in pages, one-time links and the API stay out of search results; they stay crawlable
+	# so the landing page still renders for crawlers.
+	@private path /api/* /socket.io/* /archive /archive/* /app /app/* /invite/* /template/* /oauth2/* /reset-password /verify-email /forgot-password
+	header @private X-Robots-Tag "noindex"
+
+	handle /robots.txt {
+		header Content-Type "text/plain; charset=utf-8"
+		respond <<TXT
+			User-agent: *
+			Allow: /
+
+			Sitemap: https://{host}/sitemap.xml
+			TXT 200
+	}
+
+	# Lets the Android app open sisoda.app links and use passkeys for this domain.
+	# Fingerprints: the sideloaded APK's certificate (~/.sisoda-mobile/sisoda-release.keystore), then Google Play's app signing key.
+	handle /.well-known/assetlinks.json {
+		header Content-Type "application/json"
+		respond `[{"relation":["delegate_permission/common.handle_all_urls","delegate_permission/common.get_login_creds"],"target":{"namespace":"android_app","package_name":"app.sisoda","sha256_cert_fingerprints":["E3:7F:48:0F:1F:9A:8F:2B:D5:F7:A6:56:1A:D3:73:18:B2:FC:E5:51:BD:B0:FC:3B:DF:68:C7:21:60:ED:21:B7","73:A2:21:14:C6:CF:7E:6E:81:74:FD:AA:15:E1:C0:68:D2:5E:C6:20:E5:03:E4:9C:82:CE:96:EC:DC:A9:C5:6D"]}}]` 200
+	}
+
+	# The iOS app's universal links: the same paths as the Android intent filter in apps/mobile/app.config.ts.
+	# 3WJRUDUGY7 is the Apple Developer team that signs the app.
+	handle /.well-known/apple-app-site-association {
+		header Content-Type "application/json"
+		respond `{"applinks":{"details":[{"appIDs":["3WJRUDUGY7.app.sisoda"],"components":[{"/":"/invite/*"},{"/":"/template/*"},{"/":"/oauth2/authorize"},{"/":"/oauth2/authorize/*"}]}]}}` 200
+	}
+
+	handle /sitemap.xml {
+		header Content-Type "application/xml; charset=utf-8"
+		respond <<XML
+			<?xml version="1.0" encoding="UTF-8"?>
+			<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+			<url><loc>https://{host}/</loc></url>
+			<url><loc>https://{host}/register</loc></url>
+			<url><loc>https://{host}/login</loc></url>
+			<url><loc>https://{host}/developers/docs</loc></url>
+			<url><loc>https://{host}/privacy</loc></url>
+			<url><loc>https://{host}/terms</loc></url>
+			<url><loc>https://{host}/cookies</loc></url>
+			<url><loc>https://{host}/promises</loc></url>
+			<url><loc>https://{host}/download</loc></url>
+			</urlset>
+			XML 200
+	}
+
+	# While the API restarts for an update, requests wait for the new process instead of failing.
+	handle /api/* {
+		reverse_proxy api:3000 {
+			lb_try_duration 30s
+			lb_try_interval 250ms
+		}
+	}
+
+	# Public read-only pages of archived channels, rendered by the API (servers opt in).
+	handle /archive/* {
+		reverse_proxy api:3000 {
+			lb_try_duration 30s
+			lb_try_interval 250ms
+		}
+	}
+
+	handle /socket.io/* {
+		reverse_proxy api:3000 {
+			lb_try_duration 30s
+			lb_try_interval 250ms
+		}
+	}
+
+	# LiveKit signalling (websocket); media flows directly over the RTC ports.
+	handle_path /livekit/* {
+		reverse_proxy livekit:7880
+	}
+
+	# Uploaded files, read-only: object keys are random UUIDs and the bucket allows anonymous GET only.
+	handle_path /files/* {
+		@write not method GET HEAD
+		respond @write 405
+		# S3 sub-resources (?uploads, ?acl, ...) count as reads; plain object GETs never need a query.
+		@query expression {http.request.uri.query} != ''
+		respond @query 404
+		rewrite * /sisoda{path}
+		reverse_proxy seaweedfs:8333 {
+			header_up -Authorization
+			header_up -Cookie
+		}
+		header Cache-Control "public, max-age=31536000, immutable"
+		header Content-Security-Policy "default-src 'none'; sandbox"
+	}
+
+	# Desktop installers and the auto-update feed (latest*.yml), copied into ./desktop-releases on the host.
+	handle_path /desktop/* {
+		root * /srv-desktop
+		header Cache-Control "no-cache"
+		file_server
+	}
+
+	# A missing hashed file must be a 404, not the SPA page cached as immutable JavaScript.
+	handle /assets/* {
+		root * /srv
+		header Cache-Control "public, max-age=31536000, immutable"
+		# Scripts, styles and WebAssembly come with a .br made at build time (vite.config.ts); others are compressed live.
+		file_server {
+			precompressed br
+		}
+	}
+
+	handle {
+		root * /srv
+		# HTML for every route, the service worker and the manifest must be revalidated so new
+		# versions reach users.
+		header Cache-Control "no-cache"
+		try_files {path} /index.html
+		# index.html names its own host in the link preview tags and reads the Google Ads ids from the environment.
+		templates
+		file_server
+	}
+}

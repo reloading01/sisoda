@@ -1,0 +1,97 @@
+{
+  "code": {
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "invite": {
+    "title": "Server invite",
+    "label": "Server invite: {{name}}",
+    "loading": "Loading invite…",
+    "invalidTitle": "Invite not valid",
+    "invalid": "This invite is invalid or has expired.",
+    "waiting": "You've been invited to",
+    "counts_one": "{{online}} online · {{count}} member",
+    "counts_other": "{{online}} online · {{count}} members",
+    "join": "Join",
+    "joined": "Joined",
+    "goToServer": "Go to server",
+    "goToChannel": "Go to channel",
+    "textChannelTitle": "Invite to #{{name}}",
+    "voiceChannelTitle": "Invite to the {{name}} voice channel"
+  },
+  "forward": {
+    "action": "Forward",
+    "title": "Forward message",
+    "search": "Search channels or people",
+    "picked": "Where to: {{count}}/{{max}} picked",
+    "empty": "No matching places.",
+    "comment": "Note (optional)",
+    "send": "Forward",
+    "label": "Forwarded",
+    "directMessage": "Direct message"
+  },
+  "save": "Save",
+  "unsave": "Remove from saved",
+  "leaving": {
+    "title": "Leaving Sisoda",
+    "text": "This link takes you to:",
+    "trust": "Trust {{domain}} and don't ask again",
+    "back": "Go back",
+    "visit": "Visit site"
+  },
+  "alt": {
+    "show": "Show alt text",
+    "edit": "Alt text for {{name}}",
+    "menu": "Edit alt text",
+    "title": "Alt text",
+    "hint": "Screen readers describe the image with this text. Say briefly what it shows.",
+    "label": "Description",
+    "labelOf": "Description of {{name}}",
+    "save": "Save"
+  },
+  "filePreview": {
+    "download": "Download",
+    "loading": "Loading…",
+    "expand_one": "Show all ({{count}} line)",
+    "expand_other": "Show all ({{count}} lines)",
+    "collapse": "Collapse",
+    "truncated": "Preview shortened. Download the file to see all of it."
+  },
+  "embed": {
+    "play": "Play {{title}}"
+  },
+  "timestamp": {
+    "menu": "Add a timestamp",
+    "title": "Timestamp",
+    "when": "Date and time",
+    "style": "Format",
+    "hint": "Everyone sees this time in their own time zone.",
+    "insert": "Insert",
+    "styles": {
+      "t": "short time",
+      "T": "long time",
+      "d": "short date",
+      "D": "long date",
+      "f": "date and time",
+      "F": "day, date and time",
+      "R": "relative"
+    }
+  },
+  "video": {
+    "play": "Play",
+    "pause": "Pause",
+    "seek": "Seek",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "volume": "Volume",
+    "speed": "Playback speed",
+    "speedValue": "{{speed}}x",
+    "normal": "Normal",
+    "pip": "Picture in picture",
+    "download": "Download",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "playFailed": "The video could not be played.",
+    "pipFailed": "Picture in picture could not be opened."
+  }
+}

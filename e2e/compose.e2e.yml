@@ -1,0 +1,60 @@
+# Isolated stack for end-to-end tests: separate project name, volumes and port,
+# so test runs never touch the data of the normal local stack.
+services:
+  web:
+    environment:
+      SISODA_DOMAIN: localhost:8443
+    ports: !override
+      - "8443:8443"
+  api:
+    environment:
+      PUBLIC_URL: https://localhost:8443
+      # Several workers whatever the local .env holds, so realtime tests cross processes.
+      API_WORKERS: "3"
+      # Fixed so the two-factor tests run whatever the local .env holds.
+      TOTP_ENCRYPTION_KEY: e2e-only-totp-key-0123456789abcdef
+      # Connections run keyless here (Steam only) plus Last.fm against e2e/lastfm-mock.mjs.
+      SPOTIFY_CLIENT_ID: ""
+      SPOTIFY_CLIENT_SECRET: ""
+      GITHUB_CLIENT_ID: ""
+      GITHUB_CLIENT_SECRET: ""
+      LASTFM_API_KEY: e2e-lastfm-key
+      LASTFM_API_URL: http://lastfm-mock:8080/2.0/
+      DISCORD_API_URL: http://discord-mock:8080/api/v10
+      DISCORD_CDN_URL: http://discord-mock:8080/cdn
+      # The Sisoda bot against e2e/discord-mock.mjs, which checks these exact values.
+      DISCORD_CLIENT_ID: e2e-discord-client
+      DISCORD_CLIENT_SECRET: e2e-discord-secret
+      DISCORD_BOT_TOKEN: e2e-discord-bot-token
+      # The encryption tests (46-voice-extras) need it on, whatever the local .env holds.
+      VOICE_E2EE: "true"
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      # Test addresses use ornek.test, which has no MX record.
+      EMAIL_DOMAIN_CHECK: "false"
+      # Test-only key pair: pushes to the fake subscriptions of 27-push never reach a device.
+      VAPID_PUBLIC_KEY: BNyPE16fnUaYXNGpEhSto99JWIoV5bi28_KZzHl8m39hZAx7C9BkuK1s0zxrYJa_Uip8_r6dwfRIvZrNbi4qkC8
+      VAPID_PRIVATE_KEY: p-8hdoBoWuwsv_Ijf6Xp3xS658f1nFRrHOURzkxotsg
+      VAPID_SUBJECT: mailto:push@ornek.test
+      # Phone pushes go to e2e/fcm-mock.mjs; the key in e2e/fcm-account.json is a test-only one.
+      FCM_SERVICE_ACCOUNT_FILE: /run/e2e/fcm-account.json
+      FCM_API_URL: http://fcm-mock:8080
+    volumes:
+      - ./e2e/fcm-account.json:/run/e2e/fcm-account.json:ro
+  lastfm-mock:
+    image: node:24-bookworm-slim
+    command: ["node", "/mock/lastfm-mock.mjs"]
+    volumes:
+      - ./e2e/lastfm-mock.mjs:/mock/lastfm-mock.mjs:ro
+
+  discord-mock:
+    image: node:24-bookworm-slim
+    command: ["node", "/mock/discord-mock.mjs"]
+    volumes:
+      - ./e2e/discord-mock.mjs:/mock/discord-mock.mjs:ro
+
+  fcm-mock:
+    image: node:24-bookworm-slim
+    command: ["node", "/mock/fcm-mock.mjs"]
+    volumes:
+      - ./e2e/fcm-mock.mjs:/mock/fcm-mock.mjs:ro

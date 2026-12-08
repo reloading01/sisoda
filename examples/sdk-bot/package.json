@@ -1,0 +1,12 @@
+{
+  "name": "sisoda-sdk-bot",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "@sisoda/sdk": "file:../../packages/sdk"
+  }
+}

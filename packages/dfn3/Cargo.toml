@@ -1,0 +1,28 @@
+[package]
+name = "sisoda_dfn3"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+deep_filter = { git = "https://github.com/Rikorose/DeepFilterNet", rev = "7b14b895fe7fc42cab72b4a4c1e49c982bd6404b", default-features = false, features = ["tract", "default-model"] }
+ndarray = "0.15"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni-sys = "0.3"
+
+# tract's ONNX ops depend on rand; the browser build supplies no randomness instead of wasm-bindgen's.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.2", features = ["custom"] }
+
+# Size over speed: tract's matrix kernels are hand-written assembly either way.
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

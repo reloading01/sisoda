@@ -1,0 +1,26 @@
+{
+  "name": "@sisoda/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./net": {
+      "types": "./dist/net.d.ts",
+      "default": "./dist/net.js"
+    },
+    "./emojiKeywordsTr": {
+      "types": "./dist/emojiKeywordsTr.d.ts",
+      "default": "./dist/emojiKeywordsTr.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

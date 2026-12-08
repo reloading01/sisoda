@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="picker.css" />
+    <script src="../dist/picker.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1 id="title"></h1>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-screen" aria-selected="true"></button>
+        <button type="button" role="tab" id="tab-window" aria-selected="false"></button>
+      </div>
+    </header>
+    <main>
+      <div id="sources" class="grid" role="listbox"></div>
+      <p id="empty" class="note" hidden></p>
+      <div id="denied" class="note" hidden>
+        <p id="denied-text"></p>
+        <button type="button" id="open-settings" class="secondary"></button>
+      </div>
+    </main>
+    <footer>
+      <label id="audio" class="check" hidden><input type="checkbox" id="audio-input" /> <span id="audio-label"></span></label>
+      <span class="spacer"></span>
+      <button type="button" id="cancel" class="secondary"></button>
+      <button type="button" id="share" class="primary" disabled></button>
+    </footer>
+  </body>
+</html>

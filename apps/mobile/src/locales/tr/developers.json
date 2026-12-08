@@ -1,0 +1,163 @@
+{
+  "portal": {
+    "title": "Geliştirici Portalı",
+    "applications": "Uygulamalarım",
+    "docs": "Dokümantasyon",
+    "backToApp": "Sisoda'ya dön"
+  },
+  "apps": {
+    "title": "Uygulamalarım",
+    "description": "Her uygulamanın bir bot hesabı vardır; bot, Sisoda API'sine kendi anahtarıyla bağlanır. En fazla {{count}} uygulama oluşturabilirsin.",
+    "create": "Uygulama oluştur",
+    "name": "Ad",
+    "nameHint": "Bu ad botun kullanıcı adıdır: küçük harf, rakam, nokta ve alt çizgi.",
+    "empty": "Henüz uygulaman yok.",
+    "readDocs": "Nereden başlayacağını dokümantasyonda bul.",
+    "noAbout": "Açıklama yok",
+    "notFound": "Uygulama bulunamadı.",
+    "sections": "Uygulama bölümleri",
+    "menu": "Uygulamalar"
+  },
+  "tabs": {
+    "general": "Genel Bilgiler",
+    "bot": "Bot",
+    "commands": "Komutlar",
+    "install": "Yükleme",
+    "servers": "Sunucular",
+    "oauth2": "OAuth2"
+  },
+  "general": {
+    "description": "Ad, avatar ve açıklama botun profilinde ve yükleme sayfasında görünür.",
+    "uploadAvatar": "Avatar yükle",
+    "removeAvatar": "Avatarı kaldır",
+    "about": "Açıklama",
+    "aboutHint": "Uygulamanın ne yaptığını bir iki cümleyle anlat.",
+    "public": "Herkese açık",
+    "publicHint": "Açıksa yükleme bağlantısını alan her sunucu yöneticisi botu kendi sunucusuna ekleyebilir.",
+    "publicShort": "Herkese açık",
+    "privateShort": "Özel",
+    "appId": "Uygulama kimliği",
+    "copy": "Kopyala",
+    "created": "Oluşturuldu: {{date}}",
+    "deleteTitle": "Uygulamayı sil",
+    "deleteHint": "Bot hesabı, komutları ve tüm sunucu üyelikleri silinir. Bu geri alınamaz.",
+    "delete": "Uygulamayı sil",
+    "deleteMessage": "{{name}} ve tüm sunucu üyelikleri silinecek. Bu geri alınamaz.",
+    "termsUrl": "Kullanım şartları adresi",
+    "privacyUrl": "Gizlilik politikası adresi"
+  },
+  "interactions": {
+    "title": "Etkileşimler",
+    "description": "Etkileşim adresi verirsen komutlar, bileşen tıklamaları ve formlar botun gerçek zamanlı bağlantısı yerine bu adrese imzalı bir POST isteğiyle gider. Boş bırakırsan bağlantıya gönderilir.",
+    "url": "Etkileşim adresi",
+    "urlHint": "https ile başlamalı. Kaydederken adrese imzalı bir ping gider; adres imzayı doğrulayıp {\"type\": \"pong\"} döndürmeli.",
+    "remove": "Adresi kaldır",
+    "publicKey": "Genel anahtar",
+    "publicKeyHint": "Gelen isteğin Sisoda'dan geldiğini anlamak için X-Signature-Ed25519 imzasını bu anahtarla doğrula."
+  },
+  "bot": {
+    "title": "Bot anahtarı",
+    "description": "Bot, REST isteklerinde ve gerçek zamanlı bağlantısında bu anahtarla tanınır. Anahtar yalnızca oluşturulduğunda gösterilir; kaybettiysen yenile.",
+    "headerExample": "Authorization: Bot <anahtar>",
+    "renew": "Anahtarı yenile",
+    "renewTitle": "Anahtar yenilensin mi?",
+    "renewMessage": "{{name}} için yeni bir anahtar oluşturulur. Eski anahtar hemen çalışmaz olur ve açık bağlantıları kapanır.",
+    "docs": "Kimlik doğrulama hakkında",
+    "tokenTitle": "Bot anahtarı",
+    "tokenLabel": "Anahtar",
+    "tokenWarning": "Bu anahtarı şimdi kopyala, bir daha gösterilmeyecek. Anahtarı bilen herkes bot adına işlem yapabilir."
+  },
+  "commandList": {
+    "title": "Slash komutları",
+    "description": "Bot komutlarını kendi anahtarıyla kaydeder; burada yalnızca görüntülenir.",
+    "docs": "Komut nasıl kaydedilir?",
+    "empty": "Bu bot henüz komut kaydetmedi.",
+    "group": "Alt komut grubu",
+    "permissions": "Gerekli izinler: {{list}}",
+    "required": "Zorunlu",
+    "autocomplete": "Otomatik tamamlama",
+    "between": "{{min}} ile {{max}} arası",
+    "atLeast": "En az {{min}}",
+    "atMost": "En çok {{max}}",
+    "lengthBetween": "{{min}}-{{max}} karakter",
+    "minLength": "En az {{count}} karakter",
+    "maxLength": "En çok {{count}} karakter",
+    "choices": "Seçenekler: {{list}}",
+    "type": {
+      "user": "Kişi komutu",
+      "message": "Mesaj komutu"
+    },
+    "serverOnly": "Yalnızca bir sunucuya kayıtlı"
+  },
+  "install": {
+    "title": "Yükleme bağlantısı",
+    "description": "Bu bağlantıyı açan sunucu yöneticisi botu sunucusuna ekler. Seçtiğin izinler, botun adını taşıyan ve yalnızca bota ait bir rolle verilir.",
+    "privateNote": "Uygulama özel: bağlantıyla botu yalnızca sen ekleyebilirsin. Başkalarının da eklemesi için Genel Bilgiler'den herkese açık yap.",
+    "link": "Bağlantı",
+    "open": "Bağlantıyı aç",
+    "permissions": "İstenen izinler"
+  },
+  "servers": {
+    "description": "Yönettiğin sunucular. Buradan eklenen bot ek rol almaz; izin istemek için yükleme bağlantısını kullan.",
+    "empty": "Yönettiğin bir sunucu yok.",
+    "added": "Ekli",
+    "add": "Ekle"
+  },
+  "intents": {
+    "title": "Ayrıcalıklı olaylar",
+    "description": "Bunlar açık olmadan bot bağlanırken bu olayları isteyemez. Yükleme sayfası, açık olanları sunucu yöneticisine gösterir.",
+    "SERVER_MEMBERS": {
+      "label": "Sunucu üyeleri",
+      "hint": "Üye katıldı, değişti, ayrıldı ve kullanıcı güncellendi olayları."
+    },
+    "SERVER_PRESENCES": {
+      "label": "Çevrimiçi durumları",
+      "hint": "Üyelerin çevrimiçi durumu ve özel durum mesajı değişiklikleri."
+    },
+    "MESSAGE_CONTENT": {
+      "label": "Mesaj içeriği",
+      "hint": "Kapalıyken bot, başkalarının mesajlarını (kendisinden bahsedenler hariç) içeriği, ekleri ve embedleri boş olarak alır."
+    }
+  },
+  "oauth": {
+    "title": "OAuth2",
+    "description": "Uygulaman \"Sisoda ile giriş yap\" için kişilerin hesabını, izin verdikleri kadarıyla okuyabilir. İstemci kimliği uygulama kimliğiyle aynıdır.",
+    "clientId": "İstemci kimliği",
+    "secretSet": "Gizli anahtar oluşturuldu. Kaybettiysen sıfırla.",
+    "secretNone": "Henüz gizli anahtar yok. Sunucu tarafında çalışan uygulamalar için oluştur; tarayıcı ve mobil uygulamalar PKCE kullanır.",
+    "createSecret": "Gizli anahtar oluştur",
+    "resetSecret": "Gizli anahtarı sıfırla",
+    "resetTitle": "Gizli anahtar sıfırlansın mı?",
+    "resetMessage": "Eski anahtar hemen çalışmaz olur. Verilmiş erişim anahtarları çalışmaya devam eder.",
+    "secretTitle": "İstemci gizli anahtarı",
+    "secretLabel": "Gizli anahtar",
+    "secretWarning": "Bu anahtarı şimdi kopyala, bir daha gösterilmeyecek. Tarayıcıda veya uygulama içinde saklama.",
+    "redirects": "Yönlendirme adresleri",
+    "redirectsHint": "Kişi izin verdikten sonra yalnızca bu adreslere geri gönderilir. https ile, geliştirirken http://localhost ile başlamalı.",
+    "addRedirect": "Yeni adres",
+    "add": "Ekle",
+    "generator": "Bağlantı oluşturucu",
+    "generatorHint": "Kapsamları seç; bot kapsamıyla birlikte izinleri Yükleme sekmesinden seç.",
+    "scopes": "Kapsamlar",
+    "scope": {
+      "identify": "Kullanıcı adı, avatar ve kimlik",
+      "email": "E-posta adresi",
+      "servers": "Katıldığı sunucuların listesi",
+      "bot": "Botu bir sunucuya ekler",
+      "applications.commands": "Bot ile birlikte gelir; ayrıca bir şey vermez"
+    },
+    "redirect": "Yönlendirme adresi",
+    "pickRedirect": "Adres seç",
+    "url": "Bağlantı",
+    "docs": "OAuth2 akışı nasıl çalışır?"
+  },
+  "mobile": {
+    "copied": "Kopyalandı",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "share": "Paylaş",
+    "remove": "Kaldır",
+    "tooLarge": "Resim en fazla 4 MB olabilir.",
+    "webDocs": "Dokümantasyonu tarayıcıda aç"
+  }
+}

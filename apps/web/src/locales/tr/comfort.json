@@ -1,0 +1,47 @@
+{
+  "focus": {
+    "label": "Odak zamanlayıcısı",
+    "open": "Odak zamanlayıcısı",
+    "work": "Odak",
+    "break": "Mola",
+    "remaining": "Kalan süre",
+    "phaseNow": "Şu an: {{phase}}",
+    "round": "{{count}}. tur",
+    "plan": "{{work}} dk odak, {{break}} dk mola",
+    "startTitle": "Odak zamanlayıcısı başlat",
+    "restartTitle": "Zamanlayıcıyı yeniden başlat",
+    "presets": "Süreler",
+    "preset": "{{work}} / {{break}} dk",
+    "custom": "Özel",
+    "workMinutes": "Odak (dk)",
+    "breakMinutes": "Mola (dk)",
+    "start": "Başlat",
+    "cancel": "Vazgeç",
+    "skipToBreak": "Molaya geç",
+    "skipToWork": "Odağa dön",
+    "stop": "Durdur",
+    "errors": {
+      "VALIDATION": "Odak 5-120, mola 1-60 dakika arasında olmalı.",
+      "NOT_IN_CHANNEL": "Zamanlayıcıyı yalnızca bu ses kanalına bağlı olanlar yönetebilir.",
+      "TIMED_OUT": "Zaman aşımındayken zamanlayıcıyı yönetemezsin.",
+      "RATE_LIMITED": "Çok sık değişiklik yaptın. Biraz bekleyip tekrar dene.",
+      "NOT_FOUND": "Zamanlayıcı artık çalışmıyor.",
+      "INTERNAL": "Bir hata oldu. Tekrar dene.",
+      "timeout": "Sunucudan yanıt gelmedi. Bağlantını kontrol edip tekrar dene."
+    }
+  },
+  "appearance": {
+    "density": "Mesaj yoğunluğu",
+    "densities": {
+      "comfortable": "Rahat",
+      "compact": "Kompakt"
+    },
+    "fontSize": "Yazı boyutu",
+    "preview": "Önizleme: mesajlar ve menüler bu boyutta görünür.",
+    "reducedMotion": "Animasyonları azalt",
+    "reducedMotionSystem": "Varsayılan olarak cihazının hareket ayarını izler.",
+    "deviceOnly": "Bu ayarlar yalnızca bu cihazda saklanır.",
+    "tts": "/tts mesajlarını sesli oku",
+    "ttsHint": "Açık olan kanala /tts ile gönderilen mesajlar bu cihazda sesli okunur."
+  }
+}

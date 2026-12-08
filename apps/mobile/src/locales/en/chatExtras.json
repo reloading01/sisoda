@@ -1,0 +1,226 @@
+{
+  "stickers": {
+    "button": "Send a sticker",
+    "search": "Search stickers",
+    "empty": "This server has no stickers yet.",
+    "noMatch": "No matching stickers.",
+    "send": "Send the {{name}} sticker",
+    "deleted": "Sticker deleted"
+  },
+  "components": {
+    "choose": "Choose",
+    "pickBetween": "Pick between {{min}} and {{max}} options.",
+    "confirm": "Choose",
+    "failed": "Couldn't reach the application"
+  },
+  "modal": {
+    "from": "From {{name}}",
+    "submit": "Submit",
+    "required": "This field is required.",
+    "minLength_one": "Must be at least {{count}} character.",
+    "minLength_other": "Must be at least {{count}} characters.",
+    "maxLength_one": "Can be at most {{count}} character.",
+    "maxLength_other": "Can be at most {{count}} characters."
+  },
+  "interaction": {
+    "thinking": "{{name}} is thinking…",
+    "failed": "The application did not respond."
+  },
+  "ephemeral": {
+    "onlyYou": "Only you can see this",
+    "dismiss": "Dismiss"
+  },
+  "invite": {
+    "title": "Server invite",
+    "label": "Server invite: {{name}}",
+    "loading": "Loading invite…",
+    "invalid": "This invite is invalid or has expired.",
+    "counts_one": "{{online}} online · {{count}} member",
+    "counts_other": "{{online}} online · {{count}} members",
+    "join": "Join",
+    "goToServer": "Go to server",
+    "channel": "Channel: {{name}}"
+  },
+  "code": {
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "publish": {
+    "action": "Publish",
+    "title": "Publish this message?",
+    "message": "The message also goes to the servers following this channel. A message is published once; if you edit or delete it later, the copies change too.",
+    "badge": "Published"
+  },
+  "crosspost": {
+    "label": "Published",
+    "source": "#{{channel}} · {{server}}"
+  },
+  "gallery": {
+    "save": "Save to gallery",
+    "saved": "Image saved to the gallery",
+    "failed": "Couldn't save the image",
+    "denied": "Saving to the gallery needs the photos permission. You can allow it in the phone's settings."
+  },
+  "markUnread": "Mark unread",
+  "jumpToReply": "Go to the message by {{name}}",
+  "replyNotLoaded": "This message isn't loaded yet.",
+  "unknownChannel": "#unavailable-channel",
+  "messageLinkSuffix": "message",
+  "mentionEveryone": "Notifies everyone in the channel",
+  "mentionHere": "Notifies everyone online in the channel",
+  "mentionRole": "Notifies everyone with this role",
+  "deletedRole": "deleted-role",
+  "roleMembers_one": "{{count}} member",
+  "roleMembers_other": "{{count}} members",
+  "roleNoMembers": "Nobody has this role.",
+  "timedOut": "You're timed out. You can write again in {{time}}.",
+  "slowMode": "Slow mode: {{time}} between messages.",
+  "slowModeWait": "Slow mode: you can write again in {{time}}.",
+  "time": {
+    "seconds_one": "{{count}} second",
+    "seconds_other": "{{count}} seconds",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days"
+  },
+  "slash": {
+    "builtin": "Built-in",
+    "needsText": "This command needs some text.",
+    "noSuchMember": "Nobody called {{name}} is in this server.",
+    "badNumber": "Type a number from {{min}} to {{max}}.",
+    "ban": "Bans the person from the server",
+    "clear": "Deletes the latest messages in this channel (up to 100)",
+    "gif": "Search for a GIF and send it",
+    "invite": "Create an invite link to the server",
+    "kick": "Removes the person from the server",
+    "me": "Sends your message with emphasis",
+    "nick": "Changes your nickname in this server; leave it empty to remove it",
+    "poll": "Create a poll",
+    "shrug": "Adds ¯\\_(ツ)_/¯ to your message",
+    "slowmode": "Sets slow mode in this channel; 0 turns it off",
+    "spoiler": "Hides your message as a spoiler",
+    "tableflip": "Adds (╯°□°)╯︵ ┻━┻ to your message",
+    "thread": "Start a new thread in this channel",
+    "timeout": "Times the person out for some minutes",
+    "tts": "Has your message read aloud to people who turned text-to-speech on",
+    "unflip": "Adds ┬─┬ノ( º _ ºノ) to your message",
+    "confirm": {
+      "clear": { "title": "Delete messages", "message": "The latest {{count}} messages in this channel will be deleted for good.", "label": "Delete" },
+      "kick": { "title": "Kick from server", "message": "{{name}} will be removed from the server. They can rejoin with an invite.", "label": "Kick" },
+      "ban": { "title": "Ban", "message": "{{name}} will be banned and can't rejoin.", "label": "Ban" }
+    }
+  },
+  "command": {
+    "optional": "{{name}} (optional)",
+    "yes": "Yes",
+    "no": "No",
+    "required": "This option is required.",
+    "integer": "Enter a whole number.",
+    "number": "Enter a number.",
+    "run": "Send",
+    "between": "Enter a value between {{min}} and {{max}}.",
+    "atLeast": "Must be at least {{min}}.",
+    "atMost": "Must be at most {{max}}.",
+    "minLength_one": "Must be at least {{count}} character.",
+    "minLength_other": "Must be at least {{count}} characters.",
+    "maxLength_one": "Can be at most {{count}} character.",
+    "maxLength_other": "Can be at most {{count}} characters.",
+    "pickFile": "Choose file",
+    "removeFile": "Remove {{name}}",
+    "choose": "Choose",
+    "members": "Members",
+    "roles": "Roles",
+    "channels": "Channels",
+    "noChoices": "Nothing to choose from.",
+    "tooLarge": "{{name}} is too large; the limit is {{size}}.",
+    "pickSubcommand": "Pick a subcommand of /{{name}}."
+  },
+  "relative": {
+    "past": {
+      "second_one": "{{count}} second ago",
+      "second_other": "{{count}} seconds ago",
+      "minute_one": "{{count}} minute ago",
+      "minute_other": "{{count}} minutes ago",
+      "hour_one": "{{count}} hour ago",
+      "hour_other": "{{count}} hours ago",
+      "day_one": "{{count}} day ago",
+      "day_other": "{{count}} days ago",
+      "month_one": "{{count}} month ago",
+      "month_other": "{{count}} months ago",
+      "year_one": "{{count}} year ago",
+      "year_other": "{{count}} years ago"
+    },
+    "future": {
+      "second_one": "in {{count}} second",
+      "second_other": "in {{count}} seconds",
+      "minute_one": "in {{count}} minute",
+      "minute_other": "in {{count}} minutes",
+      "hour_one": "in {{count}} hour",
+      "hour_other": "in {{count}} hours",
+      "day_one": "in {{count}} day",
+      "day_other": "in {{count}} days",
+      "month_one": "in {{count}} month",
+      "month_other": "in {{count}} months",
+      "year_one": "in {{count}} year",
+      "year_other": "in {{count}} years"
+    }
+  },
+  "leaving": {
+    "title": "Leaving Sisoda",
+    "text": "This link takes you to:\n\n{{url}}",
+    "back": "Go back",
+    "trust": "Trust {{domain}}",
+    "visit": "Visit site"
+  },
+  "filePreview": {
+    "download": "Download",
+    "loading": "Loading…",
+    "expand_one": "Show all ({{count}} line)",
+    "expand_other": "Show all ({{count}} lines)",
+    "collapse": "Collapse",
+    "truncated": "Preview shortened."
+  },
+  "alt": {
+    "show": "Show alt text",
+    "edit": "Alt text for {{name}}",
+    "menu": "Edit alt text",
+    "title": "Alt text",
+    "hint": "Screen readers describe the image with this text.",
+    "label": "Description",
+    "save": "Save"
+  },
+  "embed": {
+    "play": "Play {{title}}"
+  },
+  "timestamp": {
+    "menu": "Timestamp",
+    "title": "Timestamp",
+    "hint": "Everyone sees this time in their own time zone.",
+    "day": "Day (YYYY-MM-DD)",
+    "time": "Time",
+    "invalid": "Write the day as 2026-12-31 and the time as 20:30.",
+    "styles": {
+      "t": "short time",
+      "T": "long time",
+      "d": "short date",
+      "D": "long date",
+      "f": "date and time",
+      "F": "day, date and time",
+      "R": "relative"
+    }
+  },
+  "viewer": {
+    "position": "{{index}} of {{count}}"
+  },
+  "attach": {
+    "camera": "Camera",
+    "cameraDenied": "Taking a photo needs camera access. You can allow it in your phone settings.",
+    "gallery": "Gallery",
+    "allowPhotos": "Show your recent photos here? Tap to allow access.",
+    "send_one": "Send ({{count}})",
+    "send_other": "Send ({{count}})"
+  }
+}

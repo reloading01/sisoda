@@ -1,0 +1,72 @@
+appId: app.sisoda.desktop
+productName: Sisoda
+copyright: Copyright © 2026 Sisoda
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - resources/**/*
+  - package.json
+  - '!**/*.map'
+  # The C sources are only for rebuilding the push-to-talk hook; each platform keeps its own prebuild below.
+  - '!**/node_modules/uiohook-napi/{src,libuiohook}${/*}'
+  - '!**/node_modules/uiohook-napi/binding.gyp'
+# The UI only speaks Turkish and English; Chromium's other 53 locales are dead weight.
+electronLanguages:
+  - tr
+  - en-US
+compression: maximum
+# uiohook-napi ships prebuilt binaries for every target; rebuilding would need each OS's compiler.
+npmRebuild: false
+protocols:
+  - name: Sisoda
+    schemes:
+      - sisoda
+publish:
+  - provider: generic
+    url: https://sisoda.app/desktop/
+mac:
+  # Named per target: the ${platform} macro is the build machine's, not the target's.
+  files:
+    - '!**/node_modules/uiohook-napi/prebuilds/!(darwin-${arch})${/*}'
+  category: public.app-category.social-networking
+  target:
+    - dmg
+    - zip
+  # Signed with the Developer ID Application certificate in the keychain and notarized with the
+  # App Store Connect API key from APPLE_API_KEY, APPLE_API_KEY_ID and APPLE_API_ISSUER.
+  sign: build/sign.cjs
+  hardenedRuntime: true
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  notarize: true
+  extendInfo:
+    NSMicrophoneUsageDescription: Sesli kanallarda ve aramalarda konuşabilmen için.
+    NSCameraUsageDescription: Görüntülü sohbette kameranı açabilmen için.
+    NSAudioCaptureUsageDescription: Ekran paylaşırken bilgisayarının sesini de paylaşabilmen için.
+    NSAppleEventsUsageDescription: Spotify'da çalan şarkıyı "Dinliyor" durumunda gösterebilmek için.
+dmg:
+  # lzfse instead of zlib: smaller and faster to open.
+  format: ULFO
+  artifactName: Sisoda-${version}-${arch}.${ext}
+win:
+  files:
+    - '!**/node_modules/uiohook-napi/prebuilds/!(win32-${arch})${/*}'
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  artifactName: Sisoda-Setup-${version}.${ext}
+  oneClick: true
+  perMachine: false
+linux:
+  files:
+    - '!**/node_modules/uiohook-napi/prebuilds/!(linux-${arch})${/*}'
+  target:
+    - AppImage
+  category: Network;Chat;InstantMessaging
+  syncDesktopName: true
+appImage:
+  artifactName: Sisoda-${version}-${arch}.${ext}

@@ -1,0 +1,10 @@
+[Unit]
+Description=Sisoda: deploy new commits from GitHub
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/sisoda
+ExecStart=/opt/sisoda/deploy/auto-deploy.sh
+TimeoutStartSec=30min

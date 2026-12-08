@@ -1,0 +1,43 @@
+import { z } from 'zod';
+
+// Validation messages reach the UI, so zod's built-in ones must be Turkish too.
+z.config(z.locales.tr());
+
+export * from './auth.js';
+export * from './errors.js';
+export * from './servers.js';
+export * from './realtime.js';
+export * from './users.js';
+export * from './appearance.js';
+export * from './messages.js';
+export * from './voice.js';
+export * from './games/tavla.js';
+export * from './games/cards.js';
+export * from './games/pisti.js';
+export * from './games/chess.js';
+export * from './games/dama.js';
+export * from './games/okey.js';
+export * from './games/okey101.js';
+export * from './games/words.js';
+export * from './games/telephone.js';
+export * from './social.js';
+export * from './account.js';
+export * from './permissions.js';
+export * from './moderation.js';
+export * from './community.js';
+export * from './english.js';
+export * from './inbox.js';
+export * from './integrations.js';
+export * from './admin.js';
+export * from './developer.js';
+export * from './automod.js';
+export * from './forums.js';
+export * from './announcements.js';
+export * from './discovery.js';
+export * from './onboarding.js';
+export * from './archive.js';
+export * from './wiki.js';
+export * from './boards.js';
+export * from './rituals.js';
+export * from './emojiKeywordsTr.js';
+export * from './legal.js';

@@ -1,0 +1,46 @@
+{
+  "name": "@sisoda/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "prisma generate",
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "typecheck": "prisma generate && tsc -p tsconfig.json --noEmit",
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/main.js",
+    "test": "node --test --no-warnings test/*.test.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1164.0",
+    "@fastify/cookie": "11.1.5",
+    "@fastify/jwt": "10.2.7",
+    "@fastify/multipart": "10.1.8",
+    "@fastify/rate-limit": "11.2.2",
+    "@msgpack/msgpack": "2.8.0",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@simplewebauthn/server": "14.0.3",
+    "@sisoda/shared": "0.0.0",
+    "@socket.io/redis-streams-adapter": "0.3.1",
+    "argon2": "0.45.2",
+    "fastify": "5.12.8",
+    "ioredis": "6.0.0",
+    "livekit-server-sdk": "2.19.2",
+    "nodemailer": "10.3.1",
+    "prisma": "7.10.1",
+    "qrcode": "1.5.4",
+    "sharp": "0.35.5",
+    "socket.io": "4.8.4",
+    "web-push": "3.6.7",
+    "yazl": "3.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "8.0.2",
+    "@types/qrcode": "1.5.6",
+    "@types/web-push": "3.6.4",
+    "@types/yazl": "3.3.1",
+    "tsx": "4.23.15"
+  }
+}

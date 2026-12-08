@@ -1,0 +1,731 @@
+@import "tailwindcss";
+@import "@fontsource-variable/figtree/wght.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+
+/* Raw palette. Dark ("sis") is the default; data-theme on <html> picks another (appearance.ts), and
+   data-scheme="light" marks the light ones. .sis-night keeps a subtree dark in any theme (the landing page's night scenes). */
+:root,
+.sis-night {
+  color-scheme: dark;
+  /* Layers from back to front: server rail, side columns, chat, cards and popovers. */
+  --sis-sunken: #0e1116;
+  --sis-surface: #14181e;
+  --sis-base: #1a1f26;
+  --sis-raised: #232932;
+  --sis-hover: #272e38;
+  --sis-border: #272d37;
+  --sis-field: #10141a;
+  --sis-field-border: #5b6574;
+  --sis-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a5afbb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --sis-text: #e8ecf1;
+  --sis-muted: #a5afbb;
+  --sis-faint: #8a95a2;
+  --sis-accent: #d9a55b;
+  --sis-accent-hover: #e3a96e;
+  --sis-accent-fg: #1a1208;
+  --sis-accent-soft: color-mix(in srgb, var(--sis-accent) 14%, transparent);
+  --sis-danger: #e0796f;
+  --sis-success: #7fb89a;
+  --sis-warning: #d9c25b;
+  --sis-focus: color-mix(in srgb, var(--sis-accent) 55%, transparent);
+  --sis-shadow: 0 8px 24px rgb(0 0 0 / 0.35), 0 1px 3px rgb(0 0 0 / 0.3);
+  /* Fallback backgrounds for avatars and server icons without an image; white text on each. */
+  --sis-tint-0: #4f6b8a;
+  --sis-tint-1: #3d7570;
+  --sis-tint-2: #5c7a4c;
+  --sis-tint-3: #94643a;
+  --sis-tint-4: #87506a;
+  --sis-tint-5: #675a8a;
+  /* Code block syntax colors (highlight.js classes, see messageView). */
+  --sis-code-keyword: #d9a0c8;
+  --sis-code-string: #a3c99a;
+  --sis-code-number: #e0b872;
+  --sis-code-comment: #7d8896;
+  --sis-code-function: #8fb8de;
+  --sis-code-type: #87c4bf;
+  --sis-code-attr: #d9a56b;
+}
+
+:root[data-scheme="light"],
+.sis-day {
+  color-scheme: light;
+  --sis-sunken: #dde2e8;
+  --sis-surface: #eef1f4;
+  --sis-base: #f9fafb;
+  --sis-raised: #ffffff;
+  --sis-hover: #e3e8ee;
+  --sis-border: #d7dde4;
+  --sis-field: #ffffff;
+  --sis-field-border: #8b95a0;
+  --sis-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234e5a66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --sis-text: #1c232b;
+  --sis-muted: #4e5a66;
+  --sis-faint: #59646f;
+  --sis-accent: #a8662b;
+  --sis-accent-hover: #955a24;
+  --sis-accent-fg: #ffffff;
+  --sis-accent-soft: rgb(168 102 43 / 0.12);
+  --sis-danger: #ab4137;
+  --sis-success: #356d50;
+  --sis-warning: #8a7520;
+  --sis-focus: rgb(168 102 43 / 0.5);
+  --sis-shadow: 0 8px 24px rgb(30 40 55 / 0.14), 0 1px 3px rgb(30 40 55 / 0.12);
+  --sis-code-keyword: #8a3f78;
+  --sis-code-string: #3f6e36;
+  --sis-code-number: #8a5a12;
+  --sis-code-comment: #66717d;
+  --sis-code-function: #2f5f8f;
+  --sis-code-type: #2d6f69;
+  --sis-code-attr: #94531f;
+}
+
+/* Darker and black keep the sis hues with less light; black leaves layers to the borders (AMOLED). */
+:root[data-theme="darker"],
+[data-swatch="darker"] {
+  --sis-sunken: #08090c;
+  --sis-surface: #0d1014;
+  --sis-base: #121519;
+  --sis-raised: #1a1e24;
+  --sis-hover: #1e232a;
+  --sis-border: #20252d;
+  --sis-field: #0a0c0f;
+}
+:root[data-theme="black"],
+[data-swatch="black"] {
+  --sis-sunken: #000000;
+  --sis-surface: #000000;
+  --sis-base: #000000;
+  --sis-raised: #121418;
+  --sis-hover: #171a1f;
+  --sis-border: #22272f;
+  --sis-field: #07080a;
+}
+
+/* Color themes: the dark palette tinted toward one hue, same text weights and copper accent. */
+:root[data-theme="forest"],
+[data-swatch="forest"] {
+  --sis-sunken: #0b110e;
+  --sis-surface: #111914;
+  --sis-base: #16201a;
+  --sis-raised: #1e2a23;
+  --sis-hover: #233029;
+  --sis-border: #26322b;
+  --sis-field: #0d1410;
+  --sis-text: #e6eee9;
+  --sis-muted: #a3b3aa;
+  --sis-faint: #879a8f;
+}
+:root[data-theme="dusk"],
+[data-swatch="dusk"] {
+  --sis-sunken: #110e15;
+  --sis-surface: #17131d;
+  --sis-base: #1d1925;
+  --sis-raised: #272131;
+  --sis-hover: #2c2637;
+  --sis-border: #2f2838;
+  --sis-field: #120f17;
+  --sis-text: #ece8f1;
+  --sis-muted: #b0a7bd;
+  --sis-faint: #958ba3;
+}
+:root[data-theme="sea"],
+[data-swatch="sea"] {
+  --sis-sunken: #0a1114;
+  --sis-surface: #0f171b;
+  --sis-base: #131f23;
+  --sis-raised: #1a292e;
+  --sis-hover: #1f3036;
+  --sis-border: #223137;
+  --sis-field: #0c1417;
+  --sis-text: #e5eef0;
+  --sis-muted: #a0b4b9;
+  --sis-faint: #84999f;
+}
+:root[data-theme="sand"],
+[data-swatch="sand"] {
+  --sis-sunken: #e3dccf;
+  --sis-surface: #eee8de;
+  --sis-base: #f8f5ef;
+  --sis-raised: #fffdf9;
+  --sis-hover: #e8e1d5;
+  --sis-border: #dcd3c4;
+  --sis-field: #fffdf9;
+  --sis-field-border: #948a7b;
+  --sis-text: #2a241c;
+  --sis-muted: #5e5446;
+  --sis-faint: #685e4e;
+}
+
+/* Gradient themes paint one fixed gradient behind the app's large layers (.sis-layer); each layer
+   lays its own tint over it, so the columns stay apart and everything else keeps solid tokens. */
+:root[data-theme="aurora"],
+[data-swatch="aurora"] {
+  --sis-sunken: #0d1619;
+  --sis-surface: #121c22;
+  --sis-base: #17212a;
+  --sis-raised: #1f2b35;
+  --sis-hover: #24313c;
+  --sis-border: #283541;
+  --sis-gradient: linear-gradient(160deg, #0f2a2d 0%, #15203a 55%, #261b38 100%);
+  --sis-tint-sunken: rgb(0 0 0 / 0.42);
+  --sis-tint-surface: rgb(0 0 0 / 0.26);
+  --sis-tint-canvas: rgb(0 0 0 / 0.1);
+}
+:root[data-theme="ember"],
+[data-swatch="ember"] {
+  --sis-sunken: #150f10;
+  --sis-surface: #1b1517;
+  --sis-base: #211b1f;
+  --sis-raised: #2b2328;
+  --sis-hover: #30282d;
+  --sis-border: #352b31;
+  --sis-gradient: linear-gradient(160deg, #331a14 0%, #241823 50%, #121c2b 100%);
+  --sis-tint-sunken: rgb(0 0 0 / 0.42);
+  --sis-tint-surface: rgb(0 0 0 / 0.26);
+  --sis-tint-canvas: rgb(0 0 0 / 0.1);
+}
+:root[data-theme="dawn"],
+[data-swatch="dawn"] {
+  --sis-gradient: linear-gradient(160deg, #f4e1d3 0%, #ebe4f1 55%, #dbe8f1 100%);
+  --sis-tint-sunken: rgb(30 40 55 / 0.06);
+  --sis-tint-surface: rgb(255 255 255 / 0.4);
+  --sis-tint-canvas: rgb(255 255 255 / 0.68);
+}
+html[data-gradient] .sis-layer {
+  background-image: linear-gradient(var(--sis-layer-tint), var(--sis-layer-tint)), var(--sis-gradient);
+  background-attachment: fixed;
+}
+html[data-gradient] .sis-layer.bg-sunken {
+  --sis-layer-tint: var(--sis-tint-sunken);
+}
+html[data-gradient] .sis-layer.bg-surface {
+  --sis-layer-tint: var(--sis-tint-surface);
+}
+html[data-gradient] .sis-layer.bg-canvas {
+  --sis-layer-tint: var(--sis-tint-canvas);
+}
+
+/* High contrast: plain white or black text and borders that read; the contrast slider (--sis-contrast)
+   pulls muted text and borders toward the text color on top of any theme. */
+:root[data-high-contrast] {
+  --sis-text: #ffffff;
+}
+:root[data-high-contrast][data-scheme="light"] {
+  --sis-text: #000000;
+}
+:root[data-high-contrast] :focus-visible {
+  outline-width: 3px;
+}
+
+/* The message-spacing setting sets the gap above a new message group (messages.tsx). */
+html {
+  --sis-message-gap: 0.75rem;
+  --sis-message-gap-compact: 0.25rem;
+}
+html[data-spacing='tight'] {
+  --sis-message-gap: 0.25rem;
+  --sis-message-gap-compact: 0;
+}
+html[data-spacing='wide'] {
+  --sis-message-gap: 1.25rem;
+  --sis-message-gap-compact: 0.5rem;
+}
+
+/* The saturation setting greys the whole page, images included (the root has no containing-block side effects). */
+html[data-saturation] {
+  filter: saturate(var(--sis-saturation));
+}
+
+/* Only these tokens exist as Tailwind colors; the default palette is removed on purpose. */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #fff;
+  --color-sunken: var(--sis-sunken);
+  /* Named canvas, not base: "text-base" would otherwise paint text in the background color. */
+  --color-canvas: var(--sis-base);
+  --color-surface: var(--sis-surface);
+  --color-raised: var(--sis-raised);
+  --color-hover: var(--sis-hover);
+  --color-border: color-mix(in srgb, var(--sis-border), var(--sis-muted) calc(var(--sis-contrast, 0) * 100%));
+  --color-field: var(--sis-field);
+  --color-field-border: color-mix(in srgb, var(--sis-field-border), var(--sis-text) calc(var(--sis-contrast, 0) * 60%));
+  --color-text: var(--sis-text);
+  --color-muted: color-mix(in srgb, var(--sis-muted), var(--sis-text) calc(var(--sis-contrast, 0) * 100%));
+  --color-faint: color-mix(in srgb, var(--sis-faint), var(--sis-text) calc(var(--sis-contrast, 0) * 100%));
+  --color-accent: var(--sis-accent);
+  --color-accent-hover: var(--sis-accent-hover);
+  --color-accent-fg: var(--sis-accent-fg);
+  --color-accent-soft: var(--sis-accent-soft);
+  --color-danger: var(--sis-danger);
+  --color-success: var(--sis-success);
+  --color-warning: var(--sis-warning);
+  --color-focus: var(--sis-focus);
+
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Chat type scale (base 15px). */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.125rem;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.375rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  /* Server rail icons and other square tiles: a rounded square that keeps its shape at any size. */
+  --radius-squircle: 30%;
+
+  --shadow-pop: var(--sis-shadow);
+
+  /* Motion: hovers and presses ease with this; durations are --sis-duration-fast and --sis-duration-enter. */
+  --ease-sis: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  --sis-duration-fast: 140ms;
+  --sis-duration-enter: 170ms;
+}
+
+/* Only when neither the OS nor the app's reduce motion setting asks for less. */
+@custom-variant motion {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(html:not([data-reduced-motion]) *) {
+      @slot;
+    }
+  }
+}
+
+/* Appearance settings (comfort namespace) set these on <html>: data-density="compact",
+   --sis-font-scale, and data-reduced-motion. Everything sized in rem follows the font scale. */
+@custom-variant compact (&:where([data-density="compact"] *));
+@custom-variant light (&:where([data-scheme="light"] *));
+
+/* The desktop app's window has no native title bar (desktop.ts sets data-desktop and data-platform). The app
+   shell's top bar moves the window; pages without it get an empty strip of the same height. Window buttons sit
+   over the bar: the traffic lights on the left on macOS, an overlay on the right elsewhere. */
+@custom-variant desktop (&:where([data-desktop] *));
+
+html[data-desktop] .sis-titlebar {
+  height: 32px;
+  -webkit-app-region: drag;
+}
+html[data-desktop] .sis-titlebar :is(a, button, input, select, textarea) {
+  -webkit-app-region: no-drag;
+}
+html[data-desktop][data-platform="darwin"] .sis-titlebar {
+  padding-left: 80px;
+}
+html[data-desktop][data-platform="darwin"] .sis-titlebar .sis-logo {
+  display: none;
+}
+html[data-desktop]:not([data-platform="darwin"]) .sis-titlebar {
+  padding-right: 140px;
+}
+.sis-drag-strip {
+  display: none;
+}
+html[data-desktop] body:not(:has(.sis-titlebar)) .sis-drag-strip {
+  display: block;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 32px;
+  -webkit-app-region: drag;
+}
+
+html {
+  font-size: calc(100% * var(--sis-font-scale, 1));
+}
+
+html[data-reduced-motion] *,
+html[data-reduced-motion] *::before,
+html[data-reduced-motion] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--sis-base);
+  color: var(--sis-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sis-focus);
+  outline-offset: 1px;
+}
+
+/* Thin scrollbars in the theme's colors instead of the browser's light default; brighter while hovered.
+   Chromium and Firefox use the standard properties, Safari the ::-webkit-scrollbar rules. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--sis-muted) 30%, transparent) transparent;
+}
+*:hover {
+  scrollbar-color: color-mix(in srgb, var(--sis-muted) 55%, transparent) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sis-muted) 30%, transparent) padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--sis-muted) 55%, transparent);
+}
+
+/* logo-mark.png / logo.png are alpha masks so the brand mark follows the theme's text color. */
+/* The native arrow sits flush against the border; draw our own with room around it. */
+select:not([multiple]) {
+  appearance: none;
+  background-image: var(--sis-select-arrow);
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.5rem;
+}
+
+/* One slider look everywhere: a neutral track and the accent thumb. */
+input[type="range"] {
+  appearance: none;
+  height: 1.25rem;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--sis-field-border);
+}
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--sis-field-border);
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: none;
+  border-radius: 999px;
+  background: var(--sis-accent);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--sis-accent);
+}
+
+/* A video's seek bar: thin, filled up to the playhead, and thicker while hovered. */
+input[type="range"].sis-video-seek {
+  height: 0.75rem;
+}
+input[type="range"].sis-video-seek::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(to right, var(--sis-accent) var(--progress), rgb(255 255 255 / 0.3) var(--progress));
+}
+input[type="range"].sis-video-seek::-moz-range-track {
+  height: 3px;
+  background: linear-gradient(to right, var(--sis-accent) var(--progress), rgb(255 255 255 / 0.3) var(--progress));
+}
+input[type="range"].sis-video-seek:hover::-webkit-slider-runnable-track {
+  height: 5px;
+}
+input[type="range"].sis-video-seek::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  opacity: 0;
+}
+input[type="range"].sis-video-seek:hover::-webkit-slider-thumb,
+input[type="range"].sis-video-seek:focus-visible::-webkit-slider-thumb {
+  opacity: 1;
+}
+input[type="range"].sis-video-seek:hover::-webkit-slider-thumb {
+  margin-top: -3.5px;
+}
+
+/* Short entrances for menus, popovers, tooltips, badges and switched pages; reduced motion turns them off.
+   --sis-tip-from is the offset a tooltip slides in from, toward its anchor. */
+@keyframes sis-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+}
+@keyframes sis-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@keyframes sis-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sis-tip-in {
+  from {
+    opacity: 0;
+    translate: var(--sis-tip-from, 0 4px);
+  }
+}
+@keyframes sis-badge-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion]) .sis-pop-in {
+    animation: sis-pop-in var(--sis-duration-enter) var(--ease-sis);
+    transform-origin: var(--sis-pop-origin, top);
+  }
+  html:not([data-reduced-motion]) .sis-fade-in {
+    animation: sis-fade-in 180ms var(--ease-sis);
+  }
+  html:not([data-reduced-motion]) .sis-backdrop-in {
+    animation: sis-backdrop-in 150ms ease-out;
+  }
+  html:not([data-reduced-motion]) .sis-tip-in {
+    animation: sis-tip-in 120ms var(--ease-sis);
+  }
+  html:not([data-reduced-motion]) .sis-badge-in {
+    animation: sis-badge-in 180ms var(--ease-sis);
+  }
+}
+
+/* Dialogs settle in from slightly smaller while the page behind dims. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion]) .sis-dialog[open] {
+    transition: opacity var(--sis-duration-enter) ease-out, scale var(--sis-duration-enter) var(--ease-sis);
+    @starting-style {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+  html:not([data-reduced-motion]) .sis-dialog[open]::backdrop {
+    transition: opacity 200ms ease-out;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+/* Loading placeholders: one slow light band sweeps across all of them together (fixed attachment). */
+@keyframes sis-shimmer {
+  to {
+    background-position-x: -200vw;
+  }
+}
+.sis-shimmer {
+  background-color: var(--sis-hover);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion]) .sis-shimmer {
+    background-image: linear-gradient(
+      100deg,
+      transparent 40%,
+      color-mix(in srgb, var(--sis-text) 7%, transparent) 50%,
+      transparent 60%
+    );
+    background-size: 200vw 100%;
+    background-attachment: fixed;
+    animation: sis-shimmer 2s linear infinite;
+  }
+}
+
+.sis-logo {
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+.sis-logo-mark {
+  mask-image: url("/logo-mark.png");
+}
+.sis-logo-full {
+  mask-image: url("/logo.png");
+}
+
+/* The composer's borderless textarea; its box draws the focus ring instead. */
+.sis-bare-input:focus-visible {
+  outline: none;
+}
+
+/* The settings panel is focused on open only so keyboard and screen reader users start inside it. */
+.sis-settings-panel:focus-visible {
+  outline: none;
+}
+
+/* Messages span the scroll container's full width, so an outside ring would be clipped. */
+article[data-message-id]:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Landing page: distant lights in the night sky, floating chips and sections that rise in on scroll. */
+.sis-specks {
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, color-mix(in srgb, var(--sis-text) 50%, transparent), transparent),
+    radial-gradient(1px 1px at 27% 62%, color-mix(in srgb, var(--sis-text) 35%, transparent), transparent),
+    radial-gradient(1.5px 1.5px at 41% 9%, color-mix(in srgb, var(--sis-text) 40%, transparent), transparent),
+    radial-gradient(1px 1px at 58% 34%, color-mix(in srgb, var(--sis-text) 30%, transparent), transparent),
+    radial-gradient(1.5px 1.5px at 73% 14%, color-mix(in srgb, var(--sis-accent) 55%, transparent), transparent),
+    radial-gradient(1px 1px at 86% 47%, color-mix(in srgb, var(--sis-text) 35%, transparent), transparent),
+    radial-gradient(1px 1px at 94% 8%, color-mix(in srgb, var(--sis-text) 45%, transparent), transparent),
+    radial-gradient(1px 1px at 6% 78%, color-mix(in srgb, var(--sis-text) 30%, transparent), transparent);
+}
+
+/* Super reaction burst: copies of the emoji fly out of the chip once (skipped with reduced motion). */
+@keyframes sis-burst {
+  from {
+    opacity: 1;
+    translate: 0 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 0;
+    translate: var(--sis-burst-x) var(--sis-burst-y);
+    scale: 1.1;
+  }
+}
+.sis-burst-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -0.5em 0 0 -0.5em;
+  font-size: 1rem;
+  line-height: 1;
+  pointer-events: none;
+  animation: sis-burst 700ms ease-out forwards;
+}
+
+@keyframes sis-float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+@keyframes sis-drift {
+  to {
+    translate: 6% 0;
+  }
+}
+@keyframes sis-rise {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+
+/* Dört Taş: the last disc falls from above the board into its hole; --sis-drop-rows is the rows it passes. */
+@keyframes sis-drop {
+  from {
+    translate: 0 calc(var(--sis-drop-rows) * -125%);
+  }
+  80% {
+    translate: 0 0;
+  }
+  90% {
+    translate: 0 -6%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion]) .sis-drop {
+    animation: sis-drop calc(240ms + var(--sis-drop-rows) * 45ms) cubic-bezier(0.5, 0, 1, 1);
+  }
+  html:not([data-reduced-motion]) .sis-float {
+    animation: sis-float 7s ease-in-out infinite;
+  }
+  html:not([data-reduced-motion]) .sis-drift {
+    animation: sis-drift 40s ease-in-out infinite alternate;
+  }
+  @supports (animation-timeline: view()) {
+    html:not([data-reduced-motion]) .sis-reveal {
+      animation: sis-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+
+/* Icon state changes: a switched icon settles in and an "off" slash draws across. They play when the icon is
+   swapped, so only containers marked sis-icon-motion animate, not every list that shows a muted icon. */
+@keyframes sis-icon-pop {
+  from {
+    transform: scale(0.8);
+  }
+}
+@keyframes sis-slash-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes sis-bars {
+  40% {
+    transform: scaleY(0.4);
+  }
+}
+@keyframes sis-wiggle {
+  20% {
+    transform: rotate(-14deg);
+  }
+  45% {
+    transform: rotate(10deg);
+  }
+  70% {
+    transform: rotate(-6deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion]) .sis-icon-motion > svg {
+    animation: sis-icon-pop 180ms ease-out;
+  }
+  html:not([data-reduced-motion]) .sis-icon-motion .sis-slash {
+    stroke-dasharray: 1;
+    animation: sis-slash-draw 220ms ease-out both;
+  }
+  html:not([data-reduced-motion]) .sis-icon-motion .sis-bars {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sis-bars 420ms ease-in-out;
+  }
+  html:not([data-reduced-motion]) .sis-wiggle {
+    transform-origin: 50% 20%;
+    animation: sis-wiggle 520ms ease-in-out;
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "recap": {
+    "title": "Sesli sohbet bitti",
+    "minutes_one": "{{count}} dakika",
+    "minutes_other": "{{count}} dakika",
+    "hoursMinutes": "{{hours}} sa {{minutes}} dk",
+    "peak": "aynı anda en çok {{count}} kişi",
+    "screenShares_one": "{{count}} ekran paylaşımı",
+    "screenShares_other": "{{count}} ekran paylaşımı",
+    "more": "{{names}} ve {{count}} kişi daha",
+    "participants": "Katılanlar",
+    "formerMember": "Ayrılmış üye"
+  },
+  "question": {
+    "title": "Günün sorusu",
+    "suggestedBy": "{{name}} önerdi",
+    "answer": "Yanıtla",
+    "suggest": "Soru öner"
+  },
+  "suggest": {
+    "title": "Soru öner",
+    "hint": "Yöneticiler onaylarsa bir gün günün sorusu olarak sorulur.",
+    "label": "Soru",
+    "send": "Gönder",
+    "sent": "Önerin yöneticilere iletildi.",
+    "added": "Soru sıraya eklendi."
+  },
+  "birthday": {
+    "one": "Bugün <name>{{names}}</name> doğum gününü kutluyor. İyi ki doğdun!",
+    "many": "Bugün <name>{{names}}</name> doğum günlerini kutluyor. İyi ki doğdunuz!",
+    "notice": "Bugün doğum günün, iyi ki doğdun!",
+    "someone": "Bugün bir doğum günü var",
+    "today": "Bugün doğum günü",
+    "label": "Doğum günü",
+    "day": "Gün",
+    "month": "Ay",
+    "none": "Seçilmedi",
+    "visible": "Doğum günümü göster",
+    "visibleHint": "Profil kartında görünür ve doğum günü kanalı olan sunucularda o gün kutlanırsın. Yılı kimse görmez.",
+    "on": "Doğum günü: {{date}}"
+  },
+  "settings": {
+    "off": "Kapalı",
+    "timeZone": "Saatler {{zone}} saat dilimine göre.",
+    "questionTitle": "Günün sorusu",
+    "questionHint": "Her gün seçtiğin saatte kanala bir soru gelir. Önce üyelerin önerip senin onayladığın sorular sorulur, sonra hazır listeden devam edilir.",
+    "channel": "Kanal",
+    "time": "Saat",
+    "language": "Hazır soruların dili",
+    "birthdayTitle": "Doğum günleri",
+    "birthdayHint": "Doğum gününü profilinde gösteren üyeler o gün saat 09:00'da bu kanalda anılır.",
+    "suggestionsTitle": "Sıradaki sorular",
+    "suggestionsHint": "Üyeler soru mesajlarındaki \"Soru öner\" düğmesiyle öneri gönderebilir.",
+    "suggestionsEmpty": "Sırada soru yok; hazır listeden sorulacak.",
+    "pending": "Onay bekliyor",
+    "approved": "Sırada",
+    "approve": "Onayla",
+    "remove": "Sil",
+    "suggestedBy": "{{name}} önerdi",
+    "add": "Soru ekle",
+    "addPlaceholder": "Bu hafta ne izledin?",
+    "invalidTime": "Saati SS:DD biçiminde yaz.",
+    "save": "Kaydet",
+    "saved": "Kaydedildi.",
+    "nav": "Soru ve kutlamalar",
+    "addButton": "Ekle"
+  },
+  "newcomers": {
+    "title": "Yeni gelenler",
+    "hint": "Son 7 günde katılan ve henüz hiç yazmamış üyeler.",
+    "empty": "Şu an selam bekleyen kimse yok.",
+    "greet": "Selam ver",
+    "greetFriend": "Mesaj at",
+    "greeted": "{{name}} selam verdi",
+    "joined": "{{time}} katıldı",
+    "noChannel": "Sistem kanalı olmadığı ya da oraya yazamadığın için yalnızca arkadaşlarına selam verebilirsin.",
+    "sent": "Selamın gönderildi."
+  },
+  "roles": {
+    "greeter": "Karşılama ekibi",
+    "greeterHint": "Bu roldeki üyeler son 7 günde katılıp henüz yazmamış kişileri görür ve onlara tek dokunuşla selam verebilir."
+  }
+}

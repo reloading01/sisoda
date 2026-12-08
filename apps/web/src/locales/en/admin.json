@@ -1,0 +1,130 @@
+{
+  "nav": {
+    "overview": "Overview",
+    "users": "Users",
+    "servers": "Servers",
+    "feedback": "Received feedback"
+  },
+  "overview": {
+    "description": "Current state of Sisoda.",
+    "users": "Users",
+    "content": "Content",
+    "totalUsers": "Users",
+    "active7d": "Active in the last 7 days",
+    "connectedNow": "Connected now",
+    "bots": "Bots",
+    "suspended": "Suspended accounts",
+    "servers": "Servers",
+    "messages": "Messages",
+    "messages24h": "Messages in the last 24 hours",
+    "attachments": "Attachments",
+    "attachmentsValue": "{{size}} · {{count}} files",
+    "activityNote": "Activity is based on open sessions; logging out deletes the session. User counts leave bots out. Attachment size leaves out avatars, icons and emojis.",
+    "queues": "Administration",
+    "openReports": "Open reports",
+    "activeCodes": "Active registration codes",
+    "feedback": "Feedback"
+  },
+  "list": {
+    "search": "Search",
+    "range": "{{from}}-{{to}} of {{total}}",
+    "previous": "Previous",
+    "next": "Next",
+    "actions": "Actions",
+    "filter": "Show",
+    "sort": "Sort by",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results"
+  },
+  "users": {
+    "description": "Every account on Sisoda. Actions taken here are logged.",
+    "searchPlaceholder": "Username or email",
+    "empty": "No matching users.",
+    "you": "you",
+    "suspendedBadge": "Suspended",
+    "joined": "Joined: {{date}}",
+    "lastSeen": "Last active: {{date}}",
+    "noSession": "No open session",
+    "botOwner": "Owner: {{name}}",
+    "suspendedSince": "Suspended since {{date}}",
+    "reason": "Reason: {{reason}}",
+    "ownsServers_one": "Owns {{count}} server",
+    "ownsServers_other": "Owns {{count}} servers",
+    "makeAdmin": "Make admin",
+    "removeAdmin": "Remove admin",
+    "suspend": "Suspend",
+    "unsuspend": "Lift suspension",
+    "endSessions": "Sign out everywhere",
+    "delete": "Delete account",
+    "makeAdminMessage": "{{name}} will become a Sisoda admin, with full control over registration codes, reports, users and servers.",
+    "removeAdminMessage": "{{name}} will lose access to the admin pages.",
+    "removeSelfMessage": "You're removing your own admin role. Only another admin can give it back.",
+    "suspendTitle": "Suspend {{name}}?",
+    "suspendMessage": "All their sessions end right away and they can't log in again. Their bots stop working too. You can lift the suspension at any time.",
+    "suspendReason": "Reason",
+    "suspendReasonHint": "Optional, only admins see it",
+    "unsuspendTitle": "Lift the suspension?",
+    "unsuspendMessage": "{{name}} will be able to log in again and their bots can reconnect.",
+    "endSessionsTitle": "Sign out everywhere?",
+    "endSessionsMessage": "{{name}} will be signed out on every device. They can log in again.",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteMessage": "The account, its uploads and its bots are deleted for good; its messages stay under a deleted user. This can't be undone.",
+    "twoFactorBadge": "2FA",
+    "resetTwoFactor": "Reset 2FA",
+    "resetTwoFactorTitle": "Reset two-factor authentication?",
+    "resetTwoFactorMessage": "{{name}} will log in with just their password again and can turn it back on. Meant for people who lost their authenticator and backup codes. This is recorded.",
+    "filters": {
+      "all": "All",
+      "admins": "Admins",
+      "bots": "Bots",
+      "suspended": "Suspended",
+      "twoFactor": "2FA on"
+    },
+    "sorts": {
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "name": "Name"
+    }
+  },
+  "servers": {
+    "description": "Every server on Sisoda.",
+    "searchPlaceholder": "Server name",
+    "empty": "No matching servers.",
+    "owner": "Owner: {{name}}",
+    "members_one": "{{count}} member",
+    "members_other": "{{count}} members",
+    "created": "Created: {{date}}",
+    "delete": "Delete",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteMessage": "The server is deleted for good, with its channels, messages and files. Members are removed right away. This can't be undone.",
+    "listed": "Listed",
+    "delisted": "Delisted",
+    "filters": {
+      "all": "All",
+      "listed": "Listed",
+      "delisted": "Delisted"
+    },
+    "sorts": {
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "name": "Name",
+      "members": "Members"
+    }
+  },
+  "feedback": {
+    "description": "Feedback people sent from the app, newest first.",
+    "empty": "No feedback yet.",
+    "delete": "Delete",
+    "searchPlaceholder": "Message or username"
+  },
+  "codes": {
+    "filter": {
+      "all": "All",
+      "active": "Active",
+      "ended": "Ended"
+    },
+    "results_one": "{{count}} code",
+    "results_other": "{{count}} codes",
+    "none": "No matching codes."
+  }
+}

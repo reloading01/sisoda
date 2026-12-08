@@ -1,0 +1,285 @@
+{
+  "portal": {
+    "title": "Developer Portal",
+    "applications": "My applications",
+    "docs": "Documentation",
+    "policy": "Developer policy",
+    "allApps": "All applications"
+  },
+  "apps": {
+    "title": "My applications",
+    "description": "Every application has a bot account that connects to the Sisoda API with its own token. You can create up to {{count}} applications.",
+    "create": "Create application",
+    "name": "Name",
+    "nameHint": "This is the bot's username: lowercase letters, numbers, dots and underscores.",
+    "empty": "You have no applications yet.",
+    "noAbout": "No description",
+    "notFound": "Application not found.",
+    "menu": "Apps",
+    "emptyHint": "Creating an application gives you a bot account and a token. With the token you can call the API, listen to events and register slash commands.",
+    "count": "{{count}} / {{max}} applications",
+    "switch": "Switch application",
+    "sections": "Application sections"
+  },
+  "tabs": {
+    "general": "General Information",
+    "bot": "Bot",
+    "commands": "Commands",
+    "install": "Installation",
+    "servers": "Servers",
+    "oauth2": "OAuth2"
+  },
+  "intro": {
+    "general": "The application's name, icon and the details everyone sees.",
+    "bot": "The bot's token and the privileged events it can receive.",
+    "commands": "Slash and context menu commands the bot has registered.",
+    "oauth2": "Client details, redirect addresses and the authorization link for \"Sign in with Sisoda\".",
+    "install": "Pick permissions and add the bot to a server with the generated link.",
+    "servers": "Add the bot straight to servers you manage."
+  },
+  "general": {
+    "description": "The name, avatar and description show on the bot's profile and its install page.",
+    "uploadAvatar": "Upload avatar",
+    "removeAvatar": "Remove avatar",
+    "about": "Description",
+    "aboutHint": "Say in a sentence or two what the application does.",
+    "public": "Public",
+    "publicHint": "When on, any server manager with the install link can add the bot to their server.",
+    "publicShort": "Public",
+    "privateShort": "Private",
+    "appId": "Application ID",
+    "copy": "Copy",
+    "created": "Created {{date}}",
+    "deleteTitle": "Delete application",
+    "deleteHint": "The bot account, its commands and all its server memberships are deleted. This can't be undone.",
+    "delete": "Delete application",
+    "deleteMessage": "{{name}} and all its server memberships will be deleted. This can't be undone.",
+    "termsUrl": "Terms of service URL",
+    "privacyUrl": "Privacy policy URL",
+    "profile": "Profile",
+    "visibility": "Visibility",
+    "legal": "Legal links",
+    "legalHint": "Shown on the install and authorization pages.",
+    "identity": "Identity"
+  },
+  "interactions": {
+    "title": "Interactions",
+    "description": "With an interactions endpoint URL, commands, component clicks and forms go to that address as a signed POST request instead of the bot's real-time connection. Leave it empty to use the connection.",
+    "url": "Interactions endpoint URL",
+    "urlHint": "Must start with https. Saving sends a signed ping there; the endpoint must check the signature and return {\"type\": \"pong\"}.",
+    "remove": "Remove URL",
+    "publicKey": "Public key",
+    "publicKeyHint": "Check the X-Signature-Ed25519 signature with this key to know a request came from Sisoda."
+  },
+  "bot": {
+    "title": "Bot token",
+    "description": "The bot identifies itself with this token on REST requests and on its real-time connection. It's only shown when created; renew it if you lost it.",
+    "headerExample": "Authorization: Bot <token>",
+    "renew": "Renew token",
+    "renewTitle": "Renew the token?",
+    "renewMessage": "A new token is created for {{name}}. The old one stops working right away and its open connections close.",
+    "docs": "About authentication",
+    "tokenTitle": "Bot token",
+    "tokenLabel": "Token",
+    "tokenWarning": "Copy this token now, it won't be shown again. Anyone with the token can act as the bot."
+  },
+  "docsAnchors": {
+    "auth": "authentication",
+    "commands": "slash-commands",
+    "oauth": "oauth2"
+  },
+  "guides": {
+    "title": "Getting started",
+    "auth": {
+      "title": "Authentication",
+      "text": "Use the bot token for REST and the real-time connection."
+    },
+    "commands": {
+      "title": "Slash commands",
+      "text": "Register commands and answer interactions."
+    },
+    "oauth": {
+      "title": "OAuth2",
+      "text": "Let people sign in to your app with Sisoda."
+    }
+  },
+  "commandList": {
+    "title": "Slash commands",
+    "description": "The bot registers its commands with its own token; they're only shown here.",
+    "docs": "How to register commands",
+    "empty": "This bot hasn't registered any commands yet.",
+    "group": "Subcommand group",
+    "permissions": "Required permissions: {{list}}",
+    "required": "Required",
+    "autocomplete": "Autocomplete",
+    "between": "{{min}} to {{max}}",
+    "atLeast": "At least {{min}}",
+    "atMost": "At most {{max}}",
+    "lengthBetween": "{{min}}-{{max}} characters",
+    "minLength_one": "At least {{count}} character",
+    "minLength_other": "At least {{count}} characters",
+    "maxLength_one": "At most {{count}} character",
+    "maxLength_other": "At most {{count}} characters",
+    "choices": "Choices: {{list}}",
+    "type": {
+      "user": "User command",
+      "message": "Message command"
+    },
+    "serverOnly": "Registered for one server only"
+  },
+  "optionTypes": {
+    "string": "Text",
+    "integer": "Integer",
+    "number": "Number",
+    "boolean": "Yes/No",
+    "user": "Member",
+    "channel": "Channel",
+    "role": "Role",
+    "mentionable": "Member or role",
+    "attachment": "File"
+  },
+  "install": {
+    "title": "Install link",
+    "description": "A server manager who opens this link adds the bot to their server. The permissions you pick are given through a role named after the bot that only the bot holds.",
+    "privateNote": "The application is private: only you can add the bot with this link. Make it public under General Information so others can too.",
+    "link": "Link",
+    "open": "Open link",
+    "permissions": "Requested permissions"
+  },
+  "servers": {
+    "description": "Servers you manage. A bot added from here gets no extra role; use the install link to ask for permissions.",
+    "empty": "You don't manage any server.",
+    "added": "Added",
+    "add": "Add"
+  },
+  "authorize": {
+    "invalid": "This install link is invalid or the application wasn't found.",
+    "home": "Go to home",
+    "server": "Server",
+    "pickServer": "Pick a server",
+    "noServers": "There's no server you can add this bot to. Adding bots takes the Manage server permission.",
+    "permissions": "The bot asks for these permissions",
+    "noPermissions": "The bot asks for no extra permissions; it works with what everyone in the server has.",
+    "roleNote": "These permissions are given through the “{{name}}” role. The role is deleted when the bot leaves the server.",
+    "submit": "Authorize",
+    "done": "{{bot}} was added to {{server}}.",
+    "goToServer": "Go to server",
+    "title": "{{bot}} wants to join your server",
+    "signedInAs": "Logged in as {{name}}.",
+    "notYou": "Not you?",
+    "accessTitle": "{{app}} wants to access your account",
+    "access": "{{app}} will be able to see",
+    "scope": {
+      "identify": "Your username, display name and avatar",
+      "email": "Your email address",
+      "servers": "The list of servers you are in"
+    },
+    "already": "You allowed this before; authorizing again renews the access.",
+    "intents": "The bot can also receive",
+    "terms": "Terms of service",
+    "privacy": "Privacy policy"
+  },
+  "docs": {
+    "contents": "Contents",
+    "copy": "Copy code"
+  },
+  "roles": {
+    "botRole": "This role belongs to a bot. It can't be deleted or given to other members; it goes away when the bot leaves the server."
+  },
+  "commands": {
+    "suggestions": "Command suggestions",
+    "formLabel": "/{{name}} command",
+    "optional": "{{name}} (optional)",
+    "yes": "Yes",
+    "no": "No",
+    "required": "This option is required.",
+    "integer": "Enter a whole number.",
+    "number": "Enter a number.",
+    "cancel": "Close command",
+    "run": "Send",
+    "between": "Enter a value between {{min}} and {{max}}.",
+    "atLeast": "Must be at least {{min}}.",
+    "atMost": "Must be at most {{max}}.",
+    "minLength_one": "Must be at least {{count}} character.",
+    "minLength_other": "Must be at least {{count}} characters.",
+    "maxLength_one": "Can be at most {{count}} character.",
+    "maxLength_other": "Can be at most {{count}} characters.",
+    "pickFile": "Choose file",
+    "autocomplete": "Suggestions for {{name}}",
+    "members": "Members",
+    "roles": "Roles"
+  },
+  "interaction": {
+    "used": "{{name}} used /{{command}}",
+    "thinking": "{{name}} is thinking…",
+    "failed": "The application did not respond."
+  },
+  "ephemeral": {
+    "onlyYou": "Only you can see this",
+    "dismiss": "Dismiss"
+  },
+  "components": {
+    "choose": "Choose",
+    "pickBetween": "Pick between {{min}} and {{max}} options.",
+    "confirm": "Choose"
+  },
+  "modal": {
+    "from": "From {{name}}",
+    "submit": "Submit",
+    "required": "This field is required."
+  },
+  "docsTitle": "Developer documentation · Sisoda",
+  "intents": {
+    "title": "Privileged intents",
+    "description": "Unless these are on, the bot can't ask for these events when it connects. The install page shows the ones that are on to the server manager.",
+    "SERVER_MEMBERS": {
+      "label": "Server members",
+      "hint": "Member joined, changed and left, and user updated events."
+    },
+    "SERVER_PRESENCES": {
+      "label": "Presence",
+      "hint": "Members' online status and custom status changes."
+    },
+    "MESSAGE_CONTENT": {
+      "label": "Message content",
+      "hint": "When off, other people's messages reach the bot with empty content, attachments and embeds, except those mentioning it."
+    }
+  },
+  "oauth": {
+    "title": "Client information",
+    "description": "Your application can read the accounts of the people who sign in with Sisoda, as far as they allow. The client ID is the application ID.",
+    "clientId": "Client ID",
+    "secretSet": "A client secret exists. Reset it if you lost it.",
+    "secretNone": "No client secret yet. Create one for apps running on a server; browser and mobile apps use PKCE.",
+    "createSecret": "Create client secret",
+    "resetSecret": "Reset client secret",
+    "resetTitle": "Reset the client secret?",
+    "resetMessage": "The old secret stops working at once. Access tokens already given keep working.",
+    "secretTitle": "Client secret",
+    "secretLabel": "Secret",
+    "secretWarning": "Copy this secret now, it won't be shown again. Don't keep it in a browser or inside an app.",
+    "redirects": "Redirect URIs",
+    "redirectsHint": "After someone allows access they are only sent back to these addresses. They must start with https, or http://localhost while developing.",
+    "addRedirect": "New address",
+    "add": "Add",
+    "generator": "URL generator",
+    "generatorHint": "Pick the scopes; for the bot scope pick the permissions on the Installation tab.",
+    "scopes": "Scopes",
+    "scope": {
+      "identify": "Username, avatar and ID",
+      "email": "Email address",
+      "servers": "List of the servers they are in",
+      "bot": "Adds the bot to a server",
+      "applications.commands": "Comes with bot; grants nothing on its own"
+    },
+    "redirect": "Redirect URI",
+    "pickRedirect": "Pick an address",
+    "url": "Link",
+    "docs": "How the OAuth2 flow works"
+  },
+  "authorized": {
+    "title": "Authorized apps",
+    "hint": "Applications you allowed to read your account. Removing one ends its access at once.",
+    "revoke": "Remove access"
+  }
+}

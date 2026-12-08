@@ -1,0 +1,96 @@
+{
+  "code": {
+    "copy": "Kopyala",
+    "copied": "Kopyalandı"
+  },
+  "invite": {
+    "title": "Sunucu daveti",
+    "label": "Sunucu daveti: {{name}}",
+    "loading": "Davet yükleniyor…",
+    "invalidTitle": "Davet geçersiz",
+    "invalid": "Davet geçersiz veya süresi dolmuş.",
+    "waiting": "Seni bekliyorlar",
+    "counts": "{{online}} çevrimiçi · {{count}} üye",
+    "join": "Katıl",
+    "joined": "Katıldın",
+    "goToServer": "Sunucuya git",
+    "goToChannel": "Kanala git",
+    "textChannelTitle": "#{{name}} kanalına davet",
+    "voiceChannelTitle": "{{name}} ses kanalına davet"
+  },
+  "forward": {
+    "action": "İlet",
+    "title": "Mesajı ilet",
+    "search": "Kanal veya kişi ara",
+    "picked": "Nereye: {{count}}/{{max}} seçili",
+    "empty": "Eşleşen yer yok.",
+    "comment": "Not (isteğe bağlı)",
+    "send": "İlet",
+    "label": "İletildi",
+    "directMessage": "Direkt mesaj"
+  },
+  "save": "Kaydet",
+  "unsave": "Kaydetmeyi kaldır",
+  "leaving": {
+    "title": "Sisoda'dan ayrılıyorsun",
+    "text": "Bu link seni şu adrese götürüyor:",
+    "trust": "{{domain}} alan adına güven, bir daha sorma",
+    "back": "Geri dön",
+    "visit": "Siteyi aç"
+  },
+  "alt": {
+    "show": "Alt metni göster",
+    "edit": "{{name}} için alt metin",
+    "menu": "Alt metni düzenle",
+    "title": "Alt metin",
+    "hint": "Ekran okuyucular resmi bu metinle anlatır. Resimde ne olduğunu kısaca yaz.",
+    "label": "Açıklama",
+    "labelOf": "{{name}} açıklaması",
+    "save": "Kaydet"
+  },
+  "filePreview": {
+    "download": "İndir",
+    "loading": "Yükleniyor…",
+    "expand_one": "Tümünü göster ({{count}} satır)",
+    "expand_other": "Tümünü göster ({{count}} satır)",
+    "collapse": "Daralt",
+    "truncated": "Önizleme kısaltıldı. Tamamı için dosyayı indir."
+  },
+  "embed": {
+    "play": "{{title}} oynat"
+  },
+  "timestamp": {
+    "menu": "Zaman damgası ekle",
+    "title": "Zaman damgası",
+    "when": "Tarih ve saat",
+    "style": "Biçim",
+    "hint": "Herkes bu zamanı kendi saat diliminde görür.",
+    "insert": "Ekle",
+    "styles": {
+      "t": "kısa saat",
+      "T": "uzun saat",
+      "d": "kısa tarih",
+      "D": "uzun tarih",
+      "f": "tarih ve saat",
+      "F": "gün, tarih ve saat",
+      "R": "göreli"
+    }
+  },
+  "video": {
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "seek": "Videoda ilerle",
+    "mute": "Sesi kapat",
+    "unmute": "Sesi aç",
+    "volume": "Ses seviyesi",
+    "speed": "Oynatma hızı",
+    "speedValue": "{{speed}}x",
+    "normal": "Normal",
+    "pip": "Resim içinde resim",
+    "download": "İndir",
+    "fullscreen": "Tam ekran",
+    "exitFullscreen": "Tam ekrandan çık",
+    "playFailed": "Video oynatılamadı.",
+    "pipFailed": "Resim içinde resim açılamadı."
+  }
+}

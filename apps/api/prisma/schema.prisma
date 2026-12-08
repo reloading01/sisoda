@@ -1,0 +1,1839 @@
+generator client {
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  moduleFormat    = "esm"
+  previewFeatures = ["relationJoins"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                    String               @id @default(uuid(7)) @db.Uuid
+  email                 String               @unique
+  username              String               @unique
+  passwordHash          String               @map("password_hash")
+  isAdmin               Boolean              @default(false) @map("is_admin")
+  createdAt             DateTime             @default(now()) @map("created_at")
+  avatarKey             String?              @map("avatar_key")
+  // The status the user picked; presence shown to others is OFFLINE while no socket is connected.
+  status                UserStatus           @default(ONLINE)
+  customStatus          String?              @map("custom_status")
+  customStatusExpiresAt DateTime?            @map("custom_status_expires_at")
+  // Null until the address is confirmed; set at registration when no SMTP server is configured.
+  emailVerifiedAt       DateTime?            @map("email_verified_at")
+  // TERMS_VERSION the user last accepted; null or older means they must accept again.
+  termsVersion          Int?                 @map("terms_version")
+  termsAcceptedAt       DateTime?            @map("terms_accepted_at")
+  about                 String?              @map("about")
+  // Shown instead of the username wherever no server nickname applies; mentions keep the username.
+  displayName           String?              @map("display_name")
+  pronouns              String?
+  // Profile card banner image (object key) and the color (#rrggbb) drawn instead when no image is set.
+  bannerKey             String?              @map("banner_key")
+  bannerColor           String?              @map("banner_color")
+  // Profile theme (#rrggbb): both set or both null.
+  themePrimary          String?              @map("theme_primary")
+  themeAccent           String?              @map("theme_accent")
+  // [{ label, url }]: at most 5 https links, validated by profileLinksSchema on write.
+  profileLinks          Json                 @default("[]") @map("profile_links")
+  // Hosts opened from masked links without the "leaving Sisoda" warning (trustDomainSchema).
+  trustedDomains        String[]             @default([]) @map("trusted_domains")
+  // Bot accounts: created by a user on the developer page, sign in with a token instead of a password.
+  isBot                 Boolean              @default(false) @map("is_bot")
+  botOwnerId            String?              @map("bot_owner_id") @db.Uuid
+  // sha256 of the bot token; the token itself is shown once and never stored.
+  botTokenHash          String?              @unique @map("bot_token_hash")
+  // Public bots can be added to any server by its managers; private ones only by their owner.
+  botPublic             Boolean              @default(false) @map("bot_public")
+  // Interactions go to this URL (signed with botInteractionsKey) instead of the bot's sockets.
+  botInteractionsUrl    String?              @map("bot_interactions_url")
+  // Ed25519 private key, PKCS#8 PEM; the bot checks signatures with its public half.
+  botInteractionsKey    String?              @map("bot_interactions_key")
+  // Privileged gateway intent bits (@sisoda/shared Intent) the owner turned on.
+  botPrivilegedIntents  Int                  @default(0) @map("bot_privileged_intents")
+  // OAuth2: allowed redirect URIs and the sha256 of the client secret (shown once).
+  botRedirectUris       String[]             @default([]) @map("bot_redirect_uris")
+  botClientSecretHash   String?              @map("bot_client_secret_hash")
+  botTermsUrl           String?              @map("bot_terms_url")
+  botPrivacyUrl         String?              @map("bot_privacy_url")
+  // Set by an instance admin: the account and its bots can't sign in or connect until cleared.
+  suspendedAt           DateTime?            @map("suspended_at")
+  suspensionReason      String?              @map("suspension_reason")
+  // Null = until an admin lifts it; an expired suspension is cleared at login and by the hourly sweep.
+  suspendedUntil        DateTime?            @map("suspended_until")
+  // Frozen by the user: sessions ended, no DMs or friend requests; the next login clears it.
+  deactivatedAt         DateTime?            @map("deactivated_at")
+  // Waiting for the CHANGE_EMAIL link; email changes only when it is followed.
+  pendingEmail          String?              @map("pending_email")
+  friendRequestPrivacy  FriendRequestPrivacy @default(EVERYONE) @map("friend_request_privacy")
+  profileVisibility     ProfileVisibility    @default(EVERYONE) @map("profile_visibility")
+  // Others in a voice room may include this user's voice and video in their clips.
+  allowClips            Boolean              @default(true) @map("allow_clips")
+  // Daily DND window: minutes after midnight in dnd_time_zone; all three set or all null.
+  dndStart              Int?                 @map("dnd_start")
+  dndEnd                Int?                 @map("dnd_end")
+  dndTimeZone           String?              @map("dnd_time_zone")
+  dndScheduleState      DndScheduleState?    @map("dnd_schedule_state")
+  // AES-256-GCM ciphertext of the base32 TOTP secret (see twoFactor.ts); set only while 2FA is on.
+  twoFactorSecret       String?              @map("two_factor_secret")
+  twoFactorEnabledAt    DateTime?            @map("two_factor_enabled_at")
+  // Latest 30 s TOTP step accepted; codes for this step or earlier are refused as replays.
+  twoFactorLastStep     Int?                 @map("two_factor_last_step")
+  // HMAC-SHA256 hex of each unused backup code; a used code is removed from the array.
+  twoFactorBackupCodes  String[]             @default([]) @map("two_factor_backup_codes")
+  // ServerRailEntry[] (serverRailSchema): the user's server order and folders.
+  serverLayout          Json                 @default("[]") @map("server_layout")
+  // UserPreferences (@sisoda/shared): skin tone is a SkinTone value.
+  emojiSkinTone         String               @default("none") @map("emoji_skin_tone")
+  notifyFriendOnline    Boolean              @default(false) @map("notify_friend_online")
+  highlightDigest       Boolean              @default(false) @map("highlight_digest")
+  notificationPreview   Boolean              @default(true) @map("notification_preview")
+  // When the last highlights digest push went out; at most one a day.
+  highlightDigestAt     DateTime?            @map("highlight_digest_at")
+  shareActivity         Boolean              @default(true) @map("share_activity")
+  // Privacy: a typing indicator is relayed; friends see the voice channel the user is in; group DMs, DM calls and server invites from friends are accepted.
+  sendTyping            Boolean              @default(true) @map("send_typing")
+  showVoiceStatus       Boolean              @default(true) @map("show_voice_status")
+  allowGroupDms         Boolean              @default(true) @map("allow_group_dms")
+  allowCalls            Boolean              @default(true) @map("allow_calls")
+  allowServerInvites    Boolean              @default(true) @map("allow_server_invites")
+  // Notifications: @everyone/@here and role mentions don't count as mentions in any server; account mails.
+  suppressEveryone      Boolean              @default(false) @map("suppress_everyone")
+  suppressRoles         Boolean              @default(false) @map("suppress_roles")
+  emailNewLogin         Boolean              @default(true) @map("email_new_login")
+  emailEventReminders   Boolean              @default(true) @map("email_event_reminders")
+  // AppearanceSettings (@sisoda/shared), read field by field with readAppearance.
+  appearance            Json                 @default("{}")
+  // The server whose tag is shown next to the name; ignored while that server has no tag.
+  tagServerId           String?              @map("tag_server_id") @db.Uuid
+  // Confirmed being 18 or older, which opens age-restricted channels.
+  ageConfirmedAt        DateTime?            @map("age_confirmed_at")
+  // Null for accounts made before the question existed: unknown, not treated as a minor.
+  birthYear             Int?                 @map("birth_year")
+  // Day and month only; birthYear stays private. Celebrated and shown on the profile only while birthdayVisible.
+  birthdayDay           Int?                 @map("birthday_day") @db.SmallInt
+  birthdayMonth         Int?                 @map("birthday_month") @db.SmallInt
+  birthdayVisible       Boolean              @default(false) @map("birthday_visible")
+  botOwner              User?                @relation("BotOwner", fields: [botOwnerId], references: [id], onDelete: Cascade)
+  tagServer             Server?              @relation("UserTag", fields: [tagServerId], references: [id], onDelete: SetNull)
+  bots                  User[]               @relation("BotOwner")
+
+  registeredWithCodeId String?           @map("registered_with_code_id") @db.Uuid
+  registeredWithCode   RegistrationCode? @relation("CodeUsers", fields: [registeredWithCodeId], references: [id], onDelete: SetNull)
+
+  sessions          Session[]
+  registrationCodes RegistrationCode[]  @relation("CodeCreator")
+  ownedServers      Server[]            @relation("ServerOwner")
+  dailyQuestions    DailyQuestion[]
+  greetedMembers    ServerMember[]      @relation("MemberGreeter")
+  memberships       ServerMember[]
+  createdInvites    Invite[]            @relation("InviteCreator")
+  messages          Message[]           @relation("MessageAuthor")
+  pinnedMessages    Message[]           @relation("MessagePinner")
+  attachments       Attachment[]
+  reactions         Reaction[]
+  mentions          MessageMention[]
+  readStates        ChannelReadState[]
+  dmRecipients      ChannelRecipient[]
+  ownedGroupDms     Channel[]           @relation("GroupDmOwner")
+  sentFriendships   Friendship[]        @relation("FriendshipRequester")
+  friendshipsA      Friendship[]        @relation("FriendshipA")
+  friendshipsB      Friendship[]        @relation("FriendshipB")
+  blocks            Block[]             @relation("Blocker")
+  blockedBy         Block[]             @relation("Blocked")
+  emailTokens       EmailToken[]
+  passkeys          PasskeyCredential[]
+  connections       UserConnection[]
+  knownDevices      KnownDevice[]
+
+  bans               Ban[]                         @relation("BannedUser")
+  bansIssued         Ban[]                         @relation("BanAuthor")
+  auditEntries       AuditLogEntry[]               @relation("AuditActor")
+  reportsFiled       Report[]                      @relation("ReportAuthor")
+  reportsAgainst     Report[]                      @relation("ReportTarget")
+  reportsHandled     Report[]                      @relation("ReportResolver")
+  overwrites         ChannelPermissionOverwrite[]
+  categoryOverwrites CategoryPermissionOverwrite[]
+
+  emojis               ServerEmoji[]         @relation("EmojiCreator")
+  stickers             Sticker[]             @relation("StickerCreator")
+  sounds               SoundboardSound[]     @relation("SoundCreator")
+  notificationSettings NotificationSetting[]
+  pollVotes            PollVote[]
+  eventsCreated        ServerEvent[]         @relation("EventCreator")
+  eventRsvps           EventRsvp[]
+  calendarFeeds        CalendarFeed[]
+  webhooksCreated      Webhook[]             @relation("WebhookCreator")
+  followsCreated       ChannelFollow[]       @relation("ChannelFollowCreator")
+  inboxItems           InboxItem[]
+  savedMessages        SavedMessage[]
+  pushSubscriptions    PushSubscription[]
+  pushDevices          PushDevice[]
+  notesWritten         UserNote[]            @relation("NoteAuthor")
+  notesAbout           UserNote[]            @relation("NoteTarget")
+  botCommands          BotCommand[]
+  oauthTokensGranted   OAuthToken[]          @relation("OAuthTokenUser")
+  oauthTokensIssued    OAuthToken[]          @relation("OAuthTokenApp")
+  managedRoles         Role[]                @relation("BotRole")
+  feedback             Feedback[]
+  favorites            Favorite[]
+  reminders            MessageReminder[]
+  scheduledMessages    ScheduledMessage[]
+  threadMemberships    ThreadMember[]
+  banAppeals           BanAppeal[]           @relation("AppealAuthor")
+  appealsResolved      BanAppeal[]           @relation("AppealResolver")
+  serverExports        ServerExport[]
+  discordImports       DiscordImport[]
+  discordLinks         DiscordGuildLink[]
+  wikiPages            WikiPage[]            @relation("WikiPageAuthor")
+  wikiRevisions        WikiRevision[]        @relation("WikiRevisionAuthor")
+  boardCards           BoardCard[]           @relation("BoardCardCreator")
+  boardAssignments     BoardCardAssignee[]
+
+  @@map("users")
+}
+
+// One row per logged-in device. tokenHash is the SHA-256 of the current refresh token's jti;
+// a refresh with an older jti means the token was stolen and replayed, so the session is dropped.
+model Session {
+  id                String    @id @default(uuid(7)) @db.Uuid
+  userId            String    @map("user_id") @db.Uuid
+  tokenHash         String    @map("token_hash")
+  // The token rotated away last; still accepted for a few seconds so a refresh whose response was
+  // lost (tab reload, two tabs at once) doesn't look like theft.
+  previousTokenHash String?   @map("previous_token_hash")
+  rotatedAt         DateTime? @map("rotated_at")
+  userAgent         String?   @map("user_agent")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  lastUsedAt        DateTime  @default(now()) @map("last_used_at")
+  expiresAt         DateTime  @map("expires_at")
+
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pushSubscriptions PushSubscription[]
+  pushDevices       PushDevice[]
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+// Instance-wide settings; always exactly one row (id 1).
+model InstanceSettings {
+  id               Int      @id @default(1)
+  // Open: anyone may register without a registration code (codes still work and are counted).
+  registrationOpen Boolean  @default(false) @map("registration_open")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  @@map("instance_settings")
+}
+
+model RegistrationCode {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  code        String    @unique
+  createdById String    @map("created_by_id") @db.Uuid
+  maxUses     Int?      @map("max_uses")
+  uses        Int       @default(0)
+  expiresAt   DateTime? @map("expires_at")
+  revokedAt   DateTime? @map("revoked_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  createdBy User   @relation("CodeCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  users     User[] @relation("CodeUsers")
+
+  @@map("registration_codes")
+}
+
+model Server {
+  id                       String            @id @default(uuid(7)) @db.Uuid
+  name                     String
+  // Object key in the files bucket; served at /files/<iconKey>.
+  iconKey                  String?           @map("icon_key")
+  ownerId                  String            @map("owner_id") @db.Uuid
+  createdAt                DateTime          @default(now()) @map("created_at")
+  // Short "about" text shown on invites and in the server settings.
+  description              String?           @map("description")
+  bannerKey                String?           @map("banner_key")
+  // Welcome screen: when set, new members must accept these rules before they can take part.
+  rulesText                String?           @map("rules_text")
+  // Discord's levels, each including the ones below: 1 verified e-mail, 2 account older than
+  // 5 minutes, 3 member for longer than 10 minutes. Members with a role are exempt.
+  verificationLevel        Int               @default(0) @map("verification_level")
+  invitesPausedUntil       DateTime?         @map("invites_paused_until")
+  dmsPausedUntil           DateTime?         @map("dms_paused_until")
+  // Set when a burst of joins raised the raid alert; cleared when a moderator dismisses it.
+  raidDetectedAt           DateTime?         @map("raid_detected_at")
+  systemChannelId          String?           @map("system_channel_id") @db.Uuid
+  joinMessages             Boolean           @default(true) @map("join_messages")
+  // Used for every member without a server-level setting of their own.
+  defaultNotificationLevel NotificationLevel @default(MENTIONS) @map("default_notification_level")
+  mediaFilter              MediaFilter       @default(OFF) @map("media_filter")
+  banAppeals               Boolean           @default(false) @map("ban_appeals")
+  // Up to 4 letters or digits members may show next to their name; null = tags are off.
+  tag                      String?
+  // OnboardingConfig from @sisoda/shared (validated on write); null until set up.
+  onboarding               Json?
+  onboardingEnabled        Boolean           @default(false) @map("onboarding_enabled")
+  // Archived channels @everyone can see are readable without an account at /archive/<id>.
+  publicArchive            Boolean           @default(false) @map("public_archive")
+  // Question of the day: posted in questionChannelId at questionMinute (minutes after midnight in
+  // ritualTimeZone). Birthdays go to birthdayChannelId at 09:00 in the same zone.
+  questionChannelId        String?           @map("question_channel_id") @db.Uuid
+  questionMinute           Int               @default(720) @map("question_minute")
+  questionLanguage         String            @default("tr") @map("question_language")
+  // Next built-in question to ask; starts at a random index so servers don't all ask the same one.
+  questionBuiltinIndex     Int               @default(0) @map("question_builtin_index")
+  // Local date (YYYY-MM-DD in ritualTimeZone) of the last post, so a day is never posted twice.
+  questionLastDate         String?           @map("question_last_date")
+  birthdayChannelId        String?           @map("birthday_channel_id") @db.Uuid
+  birthdayLastDate         String?           @map("birthday_last_date")
+  ritualTimeZone           String            @default("Europe/Istanbul") @map("ritual_time_zone")
+
+  owner      User           @relation("ServerOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  members    ServerMember[]
+  categories Category[]
+  channels   Channel[]
+  invites    Invite[]
+
+  roles    Role[]
+  bans     Ban[]
+  auditLog AuditLogEntry[]
+  reports  Report[]
+
+  emojis        ServerEmoji[]
+  stickers      Sticker[]
+  sounds        SoundboardSound[]
+  events        ServerEvent[]
+  calendarFeeds CalendarFeed[]
+  webhooks      Webhook[]
+  botCommands   BotCommand[]
+
+  automodRules AutoModRule[]
+
+  template  ServerTemplate?
+  discovery ServerDiscovery?
+
+  systemChannel  Channel?          @relation("SystemChannel", fields: [systemChannelId], references: [id], onDelete: SetNull)
+  taggedUsers    User[]            @relation("UserTag")
+  banAppealRows  BanAppeal[]
+  dailyStats     ServerDailyStat[]
+  exports        ServerExport[]
+  wikiPages      WikiPage[]
+  discordImports DiscordImport[]
+  questionChannel Channel?        @relation("QuestionChannel", fields: [questionChannelId], references: [id], onDelete: SetNull)
+  birthdayChannel Channel?        @relation("BirthdayChannel", fields: [birthdayChannelId], references: [id], onDelete: SetNull)
+  dailyQuestions  DailyQuestion[]
+  discordLink    DiscordGuildLink?
+
+  @@index([ownerId])
+  @@map("servers")
+}
+
+model ServerMember {
+  serverId            String    @map("server_id") @db.Uuid
+  userId              String    @map("user_id") @db.Uuid
+  joinedAt            DateTime  @default(now()) @map("joined_at")
+  // Timed out members can read but not write, react or speak until this time.
+  timeoutUntil        DateTime? @map("timeout_until")
+  // The invite used to join; null for the owner, or when the invite was deleted.
+  inviteId            String?   @map("invite_id") @db.Uuid
+  rulesAcceptedAt     DateTime? @map("rules_accepted_at")
+  // Shown instead of the username inside this server.
+  nickname            String?
+  // Joined with the "Katıl" button in server discovery (inviteId is then null).
+  viaDiscovery        Boolean   @default(false) @map("via_discovery")
+  // Null while the member still has to go through onboarding; set for members from before it was enabled.
+  onboardedAt         DateTime? @map("onboarded_at")
+  // Onboarding answers picked (option ids); they decide granted roles and shown channels.
+  onboardingOptionIds String[]  @default([]) @map("onboarding_option_ids")
+  guideStepsDone      String[]  @default([]) @map("guide_steps_done")
+  // Server profile shown instead of the user's own inside this server.
+  avatarKey           String?   @map("avatar_key")
+  about               String?
+  // A greeter said hello to this newcomer ("Selam ver"); shown to the other greeters.
+  greetedAt           DateTime? @map("greeted_at")
+  greetedById         String?   @map("greeted_by_id") @db.Uuid
+
+  server    Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  greetedBy User?  @relation("MemberGreeter", fields: [greetedById], references: [id], onDelete: SetNull)
+
+  invite Invite?      @relation(fields: [inviteId], references: [id], onDelete: SetNull)
+  roles  MemberRole[]
+
+  @@id([serverId, userId])
+  @@index([userId])
+  @@map("server_members")
+}
+
+model Category {
+  id       String @id @default(uuid(7)) @db.Uuid
+  serverId String @map("server_id") @db.Uuid
+  name     String
+  position Int
+
+  server     Server                        @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  channels   Channel[]
+  overwrites CategoryPermissionOverwrite[]
+
+  @@index([serverId])
+  @@map("categories")
+}
+
+enum ChannelType {
+  TEXT
+  VOICE
+  DM
+  GROUP_DM
+  THREAD
+  FORUM
+  ANNOUNCEMENT
+  STAGE
+  // A forum whose posts must carry an image or video.
+  MEDIA
+  // Task cards in columns; each card's comments are a thread of the board.
+  BOARD
+}
+
+model Channel {
+  id               String      @id @default(uuid(7)) @db.Uuid
+  // Null for DM and GROUP_DM channels, whose members are their ChannelRecipient rows.
+  serverId         String?     @map("server_id") @db.Uuid
+  // Null means the channel sits above all categories.
+  categoryId       String?     @map("category_id") @db.Uuid
+  // Empty for DMs; optional custom name for group DMs.
+  name             String      @default("")
+  type             ChannelType
+  topic            String?
+  position         Int         @default(0)
+  // Voice channels: people in it; stage channels: speakers. 0 means no limit.
+  userLimit        Int         @default(0) @map("user_limit")
+  // Minimum seconds between two messages of one member; 0 = off. MANAGE_MESSAGES bypasses it.
+  slowModeSeconds  Int         @default(0) @map("slow_mode_seconds")
+  // Threads only: the text channel they live in (permissions come from it) and the message they started from.
+  parentId         String?     @map("parent_id") @db.Uuid
+  starterMessageId String?     @unique @map("starter_message_id") @db.Uuid
+  // Threads: hidden from the sidebar until someone posts again. Other channels: read-only for
+  // everyone (their threads too) until a manager unarchives them.
+  archivedAt       DateTime?   @map("archived_at")
+  // Threads: locked ones take messages only from members who manage threads; forum posts can be pinned on top.
+  lockedAt         DateTime?   @map("locked_at")
+  pinnedAt         DateTime?   @map("pinned_at")
+  createdAt        DateTime    @default(now()) @map("created_at")
+  // Group DMs and threads: the creator (in group DMs they may add and remove people).
+  ownerId          String?     @map("owner_id") @db.Uuid
+  // Group DMs only: uploaded icon (object key).
+  iconKey          String?     @map("icon_key")
+  // DMs only: newest message id, so the DM list sorts without scanning messages.
+  lastMessageId    String?     @map("last_message_id") @db.Uuid
+  // Age-restricted: members confirm they are 18 or older before reading it.
+  nsfw             Boolean     @default(false)
+
+  server   Server?   @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  category Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  owner      User?              @relation("GroupDmOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  recipients ChannelRecipient[]
+
+  messages    Message[]
+  attachments Attachment[]
+  readStates  ChannelReadState[]
+
+  overwrites ChannelPermissionOverwrite[]
+  webhooks   Webhook[]
+  invites    Invite[]
+  followers  ChannelFollow[]              @relation("FollowSource")
+  follows    ChannelFollow[]              @relation("FollowTarget")
+
+  parent         Channel?      @relation("ThreadParent", fields: [parentId], references: [id], onDelete: Cascade)
+  threads        Channel[]     @relation("ThreadParent")
+  starterMessage Message?      @relation("ThreadStarter", fields: [starterMessageId], references: [id], onDelete: SetNull)
+  events         ServerEvent[] @relation("EventChannel")
+
+  forumSettings ForumSettings?
+  systemFor     Server[]       @relation("SystemChannel")
+  questionFor   Server[]       @relation("QuestionChannel")
+  birthdayFor   Server[]       @relation("BirthdayChannel")
+  forumTags     ForumTag[]
+  postTags      ForumPostTag[]
+
+  favorites         Favorite[]
+  scheduledMessages ScheduledMessage[]
+  threadMembers     ThreadMember[]
+
+  boardColumns   BoardColumn[]
+  boardCards     BoardCard[]     @relation("BoardCards")
+  // Set on a board card's thread.
+  boardCard      BoardCard?      @relation("BoardCardThread")
+  discordImports DiscordImport[]
+
+  @@index([serverId])
+  @@index([parentId])
+  @@map("channels")
+}
+
+model Invite {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  code        String    @unique
+  serverId    String    @map("server_id") @db.Uuid
+  createdById String    @map("created_by_id") @db.Uuid
+  maxUses     Int?      @map("max_uses")
+  uses        Int       @default(0)
+  expiresAt   DateTime? @map("expires_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  // Where the link lands after joining; null (or a deleted channel) opens the server as usual.
+  channelId   String?   @map("channel_id") @db.Uuid
+  // The server's custom address (sisoda.app/invite/<code>): unlimited, never expires.
+  vanity      Boolean   @default(false)
+  // A replaced vanity code: no longer accepted, but held for its server until the cool-down ends.
+  retiredAt   DateTime? @map("retired_at")
+
+  server    Server   @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  createdBy User     @relation("InviteCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  channel   Channel? @relation(fields: [channelId], references: [id], onDelete: SetNull)
+
+  members ServerMember[]
+
+  @@index([serverId])
+  @@map("invites")
+}
+
+enum UserStatus {
+  ONLINE
+  IDLE
+  DND
+  INVISIBLE
+}
+
+// Ids are UUIDv7, so ordering by id is ordering by creation time; pagination uses id cursors.
+model Message {
+  id                 String                   @id @default(uuid(7)) @db.Uuid
+  channelId          String                   @map("channel_id") @db.Uuid
+  // Null once the author's account is deleted.
+  authorId           String?                  @map("author_id") @db.Uuid
+  // Mentions are stored as <@userId> so they survive username changes.
+  content            String
+  // "everyone" or "here" when the author was allowed to ping the whole channel.
+  everyoneMention    String?                  @map("everyone_mention")
+  // Roles the message pings (<@&id> in content the author was allowed to use); members are resolved when read.
+  mentionRoleIds     String[]                 @default([]) @map("mention_role_ids") @db.Uuid
+  // Full-text index input (Turkish stemming, forwarded text included); generated by Postgres, never written by the app.
+  search             Unsupported("tsvector")? @default(dbgenerated("to_tsvector('turkish'::regconfig, ((content || ' '::text) || COALESCE((forward ->> 'content'::text), ''::text)))"))
+  replyToId          String?                  @map("reply_to_id") @db.Uuid
+  createdAt          DateTime                 @default(now()) @map("created_at")
+  editedAt           DateTime?                @map("edited_at")
+  pinnedAt           DateTime?                @map("pinned_at")
+  pinnedById         String?                  @map("pinned_by_id") @db.Uuid
+  // Messages posted through a webhook have no author; the name is copied so it survives the webhook.
+  webhookId          String?                  @map("webhook_id") @db.Uuid
+  webhookName        String?                  @map("webhook_name")
+  // The webhook's avatar for this message (its own, or the avatarUrl override copied into storage).
+  webhookAvatarKey   String?                  @map("webhook_avatar_key")
+  // Sent without push or sound; link previews off.
+  silent             Boolean                  @default(false)
+  suppressEmbeds     Boolean                  @default(false) @map("suppress_embeds")
+  // Sent with /tts (needs SEND_TTS): read aloud by clients that turned text-to-speech on.
+  tts                Boolean                  @default(false)
+  // Bot and webhook messages only: MessageEmbed[] and MessageComponentRow[] from @sisoda/shared.
+  richEmbeds         Json?                    @map("rich_embeds")
+  components         Json?
+  // Set when a bot posted this as the answer to a slash command: who ran which command.
+  commandName        String?                  @map("command_name")
+  commandUserId      String?                  @map("command_user_id") @db.Uuid
+  // Snapshot of the forwarded message (StoredForward in routes/forward.ts); its attachments are this message's rows.
+  forward            Json?
+  // Announcement channels: when the message went out to the channels following this one (once only).
+  publishedAt        DateTime?                @map("published_at")
+  // A published copy in a follower channel: the announcement it mirrors; null once that is deleted.
+  crosspostOfId      String?                  @map("crosspost_of_id") @db.Uuid
+  // The name is copied so a message still shows that it carried a sticker after the sticker is deleted.
+  stickerId          String?                  @map("sticker_id") @db.Uuid
+  stickerName        String?                  @map("sticker_name")
+  // System messages ("X joined"): the author is the member it is about and content stays empty.
+  systemType         String?                  @map("system_type")
+  systemVariant      Int?                     @map("system_variant")
+  // CALL system messages (DM calls): everyone who joined, and when the room emptied.
+  callParticipantIds String[]                 @default([]) @map("call_participant_ids") @db.Uuid
+  callEndedAt        DateTime?                @map("call_ended_at")
+  // Imported from a Discord export: the Discord message id (one copy per channel), shown under
+  // webhookName with the original avatar URL; reactions are { emoji, count }[] with nobody behind them.
+  importedId         String?                  @map("imported_id")
+  importedAvatarUrl  String?                  @map("imported_avatar_url")
+  importedReactions  Json?                    @map("imported_reactions")
+  // VOICE_RECAP system messages: StoredVoiceRecap in calls.ts; participants and end time use the call columns.
+  voiceRecap         Json?                    @map("voice_recap")
+
+  channel     Channel          @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  author      User?            @relation("MessageAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+  pinnedBy    User?            @relation("MessagePinner", fields: [pinnedById], references: [id], onDelete: SetNull)
+  replyTo     Message?         @relation("MessageReplies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies     Message[]        @relation("MessageReplies")
+  attachments Attachment[]
+  reactions   Reaction[]
+  mentions    MessageMention[]
+
+  poll          Poll?
+  startedThread Channel?          @relation("ThreadStarter")
+  webhook       Webhook?          @relation(fields: [webhookId], references: [id], onDelete: SetNull)
+  sticker       Sticker?          @relation(fields: [stickerId], references: [id], onDelete: SetNull)
+  inboxItems    InboxItem[]
+  savedBy       SavedMessage[]
+  reminders     MessageReminder[]
+  crosspostOf   Message?          @relation("Crossposts", fields: [crosspostOfId], references: [id], onDelete: SetNull)
+  crossposts    Message[]         @relation("Crossposts")
+
+  @@unique([channelId, importedId])
+  // The migration adds a partial index on (channel_id, id) WHERE imported_id IS NULL for unread lookups.
+  @@index([channelId, id])
+  @@index([replyToId])
+  @@index([crosspostOfId])
+  @@index([channelId, pinnedAt])
+  @@index([search], type: Gin)
+  @@index([stickerId])
+  @@map("messages")
+}
+
+// Uploaded before the message is sent; messageId stays null until a message claims it.
+// Unclaimed rows older than a day are deleted together with their objects.
+model Attachment {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  messageId      String?  @map("message_id") @db.Uuid
+  channelId      String   @map("channel_id") @db.Uuid
+  uploaderId     String   @map("uploader_id") @db.Uuid
+  key            String
+  filename       String
+  contentType    String   @map("content_type")
+  size           Int
+  width          Int?
+  height         Int?
+  // Voice messages recorded in the composer; durationMs is set for them.
+  isVoiceMessage Boolean  @default(false) @map("is_voice_message")
+  durationMs     Int?     @map("duration_ms")
+  // Alt text for screen readers, written by the uploader.
+  description    String?
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  message  Message? @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  channel  Channel  @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  uploader User     @relation(fields: [uploaderId], references: [id], onDelete: Cascade)
+
+  @@index([messageId, createdAt])
+  @@index([channelId])
+  @@map("attachments")
+}
+
+model Reaction {
+  messageId String   @map("message_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  emoji     String
+  // Super reaction: drawn with a burst and counted apart from the normal ones.
+  burst     Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  message Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([messageId, userId, emoji])
+  @@map("reactions")
+}
+
+model MessageMention {
+  messageId String @map("message_id") @db.Uuid
+  userId    String @map("user_id") @db.Uuid
+
+  message Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([messageId, userId])
+  @@index([userId])
+  @@map("message_mentions")
+}
+
+model ChannelReadState {
+  userId            String   @map("user_id") @db.Uuid
+  channelId         String   @map("channel_id") @db.Uuid
+  lastReadMessageId String?  @map("last_read_message_id") @db.Uuid
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@id([userId, channelId])
+  @@index([channelId])
+  @@map("channel_read_states")
+}
+
+model ChannelRecipient {
+  channelId String    @map("channel_id") @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  joinedAt  DateTime  @default(now()) @map("joined_at")
+  // This recipient pinned the DM to the top of their DM list.
+  pinnedAt  DateTime? @map("pinned_at")
+
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([channelId, userId])
+  @@index([userId])
+  @@map("channel_recipients")
+}
+
+enum FriendshipStatus {
+  PENDING
+  ACCEPTED
+}
+
+// One row per pair; userAId < userBId so a pair can't have two rows.
+model Friendship {
+  userAId     String           @map("user_a_id") @db.Uuid
+  userBId     String           @map("user_b_id") @db.Uuid
+  requesterId String           @map("requester_id") @db.Uuid
+  status      FriendshipStatus
+  createdAt   DateTime         @default(now()) @map("created_at")
+  acceptedAt  DateTime?        @map("accepted_at")
+  // Sent with the request; cleared once it is accepted.
+  note        String?
+
+  userA     User @relation("FriendshipA", fields: [userAId], references: [id], onDelete: Cascade)
+  userB     User @relation("FriendshipB", fields: [userBId], references: [id], onDelete: Cascade)
+  requester User @relation("FriendshipRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+
+  @@id([userAId, userBId])
+  @@index([userBId])
+  @@map("friendships")
+}
+
+model Block {
+  blockerId String   @map("blocker_id") @db.Uuid
+  blockedId String   @map("blocked_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  blocker User @relation("Blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked User @relation("Blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId])
+  @@map("blocks")
+}
+
+enum EmailTokenType {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+  CHANGE_EMAIL
+}
+
+enum FriendRequestPrivacy {
+  EVERYONE
+  FRIENDS_OF_FRIENDS
+  SERVER_MEMBERS
+  NOBODY
+}
+
+enum ProfileVisibility {
+  EVERYONE
+  FRIENDS
+  SERVER_MEMBERS
+}
+
+// ACTIVE: the schedule switched the status to DND and switches it back at the end of the window.
+// SKIPPED: the user picked a status during this window, so it is left alone until the window ends.
+enum DndScheduleState {
+  ACTIVE
+  SKIPPED
+}
+
+enum ConnectionProvider {
+  SPOTIFY
+  STEAM
+  GITHUB
+  LASTFM
+}
+
+// A linked outside account shown on the profile.
+model UserConnection {
+  id             String             @id @default(uuid(7)) @db.Uuid
+  userId         String             @map("user_id") @db.Uuid
+  provider       ConnectionProvider
+  providerUserId String             @map("provider_user_id")
+  name           String
+  url            String?
+  visible        Boolean            @default(true)
+  showActivity   Boolean            @default(true) @map("show_activity")
+  // Spotify only: AES-256-GCM ciphertext of the refresh token (connections.ts); other providers keep no token.
+  refreshToken   String?            @map("refresh_token")
+  createdAt      DateTime           @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, provider])
+  @@map("user_connections")
+}
+
+// A WebAuthn credential (passkey or security key).
+model PasskeyCredential {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  // base64url credential id from the authenticator.
+  credentialId String    @unique @map("credential_id")
+  publicKey    Bytes     @map("public_key")
+  counter      BigInt    @default(0)
+  transports   String[]  @default([])
+  name         String
+  backedUp     Boolean   @default(false) @map("backed_up")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  lastUsedAt   DateTime? @map("last_used_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("passkey_credentials")
+}
+
+// Browsers and apps the user signed in from (sha256 of the sisoda_did cookie); a sign-in from any
+// other one sends the new-login email.
+model KnownDevice {
+  userId     String   @map("user_id") @db.Uuid
+  deviceHash String   @map("device_hash")
+  createdAt  DateTime @default(now()) @map("created_at")
+  lastSeenAt DateTime @default(now()) @map("last_seen_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, deviceHash])
+  @@map("known_devices")
+}
+
+// Only the SHA-256 of the token is stored; the token itself exists only in the email link.
+model EmailToken {
+  id        String         @id @default(uuid(7)) @db.Uuid
+  userId    String         @map("user_id") @db.Uuid
+  type      EmailTokenType
+  tokenHash String         @unique @map("token_hash")
+  expiresAt DateTime       @map("expires_at")
+  usedAt    DateTime?      @map("used_at")
+  createdAt DateTime       @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+  @@map("email_tokens")
+}
+
+// Permissions are a bitfield (see packages/shared/src/permissions.ts). Every server has exactly one
+// default role (isDefault) that applies to all members, like Discord's @everyone.
+model Role {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  serverId    String   @map("server_id") @db.Uuid
+  name        String
+  // #rrggbb, or null for no color.
+  color       String?
+  // Higher position = higher in the hierarchy; the default role is always 0.
+  position    Int
+  permissions BigInt   @default(0)
+  // Shown as its own group in the member list.
+  hoist       Boolean  @default(false)
+  // Anyone may ping it; otherwise only members with MENTION_EVERYONE.
+  mentionable Boolean  @default(false)
+  isDefault   Boolean  @default(false) @map("is_default")
+  createdAt   DateTime @default(now()) @map("created_at")
+  // Set for the role created when a bot is added with requested permissions; it goes away with the bot.
+  botId       String?  @map("bot_id") @db.Uuid
+  // Second color of a gradient name (needs color); the icon is an uploaded image or a unicode emoji.
+  color2      String?
+  iconKey     String?  @map("icon_key")
+  iconEmoji   String?  @map("icon_emoji")
+  // Its members see the newcomers who haven't written yet and can greet them.
+  greeter     Boolean  @default(false)
+
+  server             Server                        @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  bot                User?                         @relation("BotRole", fields: [botId], references: [id], onDelete: Cascade)
+  members            MemberRole[]
+  overwrites         ChannelPermissionOverwrite[]
+  categoryOverwrites CategoryPermissionOverwrite[]
+
+  @@unique([serverId, botId])
+  @@index([serverId])
+  @@map("roles")
+}
+
+model MemberRole {
+  serverId String @map("server_id") @db.Uuid
+  userId   String @map("user_id") @db.Uuid
+  roleId   String @map("role_id") @db.Uuid
+
+  member ServerMember @relation(fields: [serverId, userId], references: [serverId, userId], onDelete: Cascade)
+  role   Role         @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([serverId, userId, roleId])
+  @@index([roleId])
+  @@map("member_roles")
+}
+
+// Exactly one of roleId / userId is set (CHECK in the migration).
+model ChannelPermissionOverwrite {
+  id        String  @id @default(uuid(7)) @db.Uuid
+  channelId String  @map("channel_id") @db.Uuid
+  roleId    String? @map("role_id") @db.Uuid
+  userId    String? @map("user_id") @db.Uuid
+  allow     BigInt  @default(0)
+  deny      BigInt  @default(0)
+
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  role    Role?   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  user    User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([channelId, roleId])
+  @@unique([channelId, userId])
+  @@map("channel_permission_overwrites")
+}
+
+// Applies to every channel in the category; the channel's own overwrites are applied on top.
+model CategoryPermissionOverwrite {
+  id         String  @id @default(uuid(7)) @db.Uuid
+  categoryId String  @map("category_id") @db.Uuid
+  roleId     String? @map("role_id") @db.Uuid
+  userId     String? @map("user_id") @db.Uuid
+  allow      BigInt  @default(0)
+  deny       BigInt  @default(0)
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  role     Role?    @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  user     User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, roleId])
+  @@unique([categoryId, userId])
+  @@map("category_permission_overwrites")
+}
+
+model Ban {
+  serverId   String   @map("server_id") @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  bannedById String?  @map("banned_by_id") @db.Uuid
+  reason     String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  server   Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  user     User   @relation("BannedUser", fields: [userId], references: [id], onDelete: Cascade)
+  bannedBy User?  @relation("BanAuthor", fields: [bannedById], references: [id], onDelete: SetNull)
+
+  @@id([serverId, userId])
+  @@map("bans")
+}
+
+model AuditLogEntry {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  serverId  String   @map("server_id") @db.Uuid
+  // Null once the acting account is deleted.
+  actorId   String?  @map("actor_id") @db.Uuid
+  action    String
+  // What was acted on: user, channel, role, message or invite id.
+  targetId  String?  @map("target_id") @db.Uuid
+  // Small action-specific details (names before/after, reason, duration).
+  details   Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  server Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  actor  User?  @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([serverId, id])
+  @@map("audit_log")
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+enum ReportCategory {
+  GENERAL
+  CHILD_SAFETY
+}
+
+// Server message/member reports go to that server's moderators; DM and user-level reports go to instance admins.
+model Report {
+  id             String         @id @default(uuid(7)) @db.Uuid
+  reporterId     String?        @map("reporter_id") @db.Uuid
+  serverId       String?        @map("server_id") @db.Uuid
+  messageId      String?        @map("message_id") @db.Uuid
+  targetUserId   String?        @map("target_user_id") @db.Uuid
+  reason         String
+  // Snapshot so the report stays meaningful if the message is edited or deleted.
+  messageContent String?        @map("message_content")
+  status         ReportStatus   @default(OPEN)
+  // CHILD_SAFETY reports are stored without a server so they reach the admin queue and outlive server deletion.
+  category       ReportCategory @default(GENERAL)
+  resolvedById   String?        @map("resolved_by_id") @db.Uuid
+  resolvedAt     DateTime?      @map("resolved_at")
+  createdAt      DateTime       @default(now()) @map("created_at")
+
+  server     Server? @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  reporter   User?   @relation("ReportAuthor", fields: [reporterId], references: [id], onDelete: SetNull)
+  targetUser User?   @relation("ReportTarget", fields: [targetUserId], references: [id], onDelete: SetNull)
+  resolvedBy User?   @relation("ReportResolver", fields: [resolvedById], references: [id], onDelete: SetNull)
+
+  @@index([serverId, status])
+  @@index([status])
+  @@map("reports")
+}
+
+model ServerEmoji {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  // Null: Sisoda's own set, usable in every server and DM.
+  serverId    String?  @map("server_id") @db.Uuid
+  // Used as :name: in the composer; stored in messages as <:name:id>.
+  name        String
+  key         String
+  animated    Boolean  @default(false)
+  createdById String?  @map("created_by_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  server    Server? @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  createdBy User?   @relation("EmojiCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@unique([serverId, name])
+  @@map("server_emojis")
+}
+
+model Sticker {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  // Null: Sisoda's own set, usable in every server and DM.
+  serverId    String?  @map("server_id") @db.Uuid
+  name        String
+  emoji       String
+  description String?
+  key         String
+  animated    Boolean  @default(false)
+  createdById String?  @map("created_by_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  server    Server?   @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  createdBy User?     @relation("StickerCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  messages  Message[]
+
+  @@unique([serverId, name])
+  @@map("stickers")
+}
+
+model SoundboardSound {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  serverId    String   @map("server_id") @db.Uuid
+  name        String
+  emoji       String?
+  // 0..1, applied on top of each listener's own volume settings.
+  volume      Float    @default(1)
+  key         String
+  durationMs  Int      @map("duration_ms")
+  createdById String?  @map("created_by_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  server    Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  createdBy User?  @relation("SoundCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@unique([serverId, name])
+  @@map("soundboard_sounds")
+}
+
+enum NotificationLevel {
+  ALL
+  MENTIONS
+  NONE
+}
+
+// scopeId is a server id or a channel id (servers and channels never share ids).
+// level null on a channel means "same as the server".
+model NotificationSetting {
+  userId           String             @map("user_id") @db.Uuid
+  scopeId          String             @map("scope_id") @db.Uuid
+  level            NotificationLevel?
+  mutedUntil       DateTime?          @map("muted_until")
+  // Muted with no end time.
+  muted            Boolean            @default(false)
+  // Server scopes only: @everyone/@here don't count as mentions for this user.
+  suppressEveryone Boolean            @default(false) @map("suppress_everyone")
+  // Server scopes only: role mentions don't count as mentions for this user.
+  suppressRoles    Boolean            @default(false) @map("suppress_roles")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, scopeId])
+  @@map("notification_settings")
+}
+
+// One browser's Web Push subscription. Tied to the session that made it, so logging out stops the pushes.
+// A phone app install that receives pushes through FCM; tied to the session it registered in.
+model PushDevice {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  sessionId  String    @map("session_id") @db.Uuid
+  platform   String
+  token      String    @unique
+  language   String    @default("tr")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  lastUsedAt DateTime? @map("last_used_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("push_devices")
+}
+
+model PushSubscription {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  sessionId  String    @map("session_id") @db.Uuid
+  endpoint   String    @unique
+  p256dh     String
+  auth       String
+  // The UI language when subscribing; pushes are written in it.
+  language   String    @default("tr")
+  userAgent  String?   @map("user_agent")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  lastUsedAt DateTime? @map("last_used_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("push_subscriptions")
+}
+
+// Fetched server-side (SSRF-guarded) and cached; the image is copied into our own storage.
+model LinkPreview {
+  urlHash     String   @id @map("url_hash")
+  url         String
+  title       String?
+  description String?
+  siteName    String?  @map("site_name")
+  imageKey    String?  @map("image_key")
+  imageWidth  Int?     @map("image_width")
+  imageHeight Int?     @map("image_height")
+  // True when the page couldn't be fetched or had nothing to show; retried after the cache period.
+  failed      Boolean  @default(false)
+  fetchedAt   DateTime @default(now()) @map("fetched_at")
+
+  @@map("link_previews")
+}
+
+model Poll {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  messageId String    @unique @map("message_id") @db.Uuid
+  question  String
+  multiple  Boolean   @default(false)
+  expiresAt DateTime? @map("expires_at")
+  // A scheduling poll turned into this event.
+  eventId   String?   @map("event_id") @db.Uuid
+
+  message Message      @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  event   ServerEvent? @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  options PollOption[]
+  votes   PollVote[]
+
+  @@map("polls")
+}
+
+model PollOption {
+  id       String    @id @default(uuid(7)) @db.Uuid
+  pollId   String    @map("poll_id") @db.Uuid
+  text     String
+  position Int
+  // Scheduling polls: the time this option proposes; its text is then empty.
+  startsAt DateTime? @map("starts_at")
+
+  poll  Poll       @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  votes PollVote[]
+
+  @@index([pollId])
+  @@map("poll_options")
+}
+
+model PollVote {
+  pollId   String @map("poll_id") @db.Uuid
+  optionId String @map("option_id") @db.Uuid
+  userId   String @map("user_id") @db.Uuid
+
+  poll   Poll       @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  option PollOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+  user   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([optionId, userId])
+  @@index([pollId, userId])
+  @@map("poll_votes")
+}
+
+model ServerEvent {
+  id             String          @id @default(uuid(7)) @db.Uuid
+  serverId       String          @map("server_id") @db.Uuid
+  // Voice channel the event happens in, or null with a free-text location.
+  channelId      String?         @map("channel_id") @db.Uuid
+  location       String?
+  title          String
+  description    String?
+  startsAt       DateTime        @map("starts_at")
+  endsAt         DateTime?       @map("ends_at")
+  createdById    String?         @map("created_by_id") @db.Uuid
+  // Set once the "starting soon" reminder went out, so restarts don't send it twice.
+  reminderSentAt DateTime?       @map("reminder_sent_at")
+  cancelledAt    DateTime?       @map("cancelled_at")
+  createdAt      DateTime        @default(now()) @map("created_at")
+  // A recurring event moves on to its next occurrence once the current one is over.
+  recurrence     EventRecurrence @default(NONE)
+  coverKey       String?         @map("cover_key")
+  // Null: no limit on GOING; past it, new GOING answers wait on the waitlist.
+  capacity       Int?
+
+  server    Server      @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  channel   Channel?    @relation("EventChannel", fields: [channelId], references: [id], onDelete: SetNull)
+  createdBy User?       @relation("EventCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  rsvps     EventRsvp[]
+  slots     EventSlot[]
+  polls     Poll[]
+
+  @@index([serverId, startsAt])
+  @@map("server_events")
+}
+
+model EventRsvp {
+  eventId      String          @map("event_id") @db.Uuid
+  userId       String          @map("user_id") @db.Uuid
+  createdAt    DateTime        @default(now()) @map("created_at")
+  status       EventRsvpStatus @default(GOING)
+  // Set while a GOING answer waits for a spot; the earliest is promoted first.
+  waitlistedAt DateTime?       @map("waitlisted_at")
+  slotId       String?         @map("slot_id") @db.Uuid
+
+  event ServerEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slot  EventSlot?  @relation(fields: [slotId], references: [id], onDelete: SetNull)
+
+  @@id([eventId, userId])
+  @@index([userId])
+  @@index([slotId])
+  @@map("event_rsvps")
+}
+
+model EventSlot {
+  id       String @id @default(uuid(7)) @db.Uuid
+  eventId  String @map("event_id") @db.Uuid
+  name     String
+  capacity Int
+  position Int
+
+  event ServerEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  rsvps EventRsvp[]
+
+  @@index([eventId])
+  @@map("event_slots")
+}
+
+// A private iCalendar feed of one server's events for one member; tokenHash is the SHA-256 of the URL's secret.
+model CalendarFeed {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  serverId  String   @map("server_id") @db.Uuid
+  tokenHash String   @unique @map("token_hash")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  server Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, serverId])
+  @@index([serverId])
+  @@map("calendar_feeds")
+}
+
+// An announcement channel followed into a text channel: published messages are copied there.
+model ChannelFollow {
+  id              String   @id @default(uuid(7)) @db.Uuid
+  sourceChannelId String   @map("source_channel_id") @db.Uuid
+  targetChannelId String   @map("target_channel_id") @db.Uuid
+  createdById     String?  @map("created_by_id") @db.Uuid
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  sourceChannel Channel @relation("FollowSource", fields: [sourceChannelId], references: [id], onDelete: Cascade)
+  targetChannel Channel @relation("FollowTarget", fields: [targetChannelId], references: [id], onDelete: Cascade)
+  createdBy     User?   @relation("ChannelFollowCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@unique([sourceChannelId, targetChannelId])
+  @@index([targetChannelId])
+  @@map("channel_follows")
+}
+
+model Webhook {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  serverId    String   @map("server_id") @db.Uuid
+  channelId   String   @map("channel_id") @db.Uuid
+  name        String
+  avatarKey   String?  @map("avatar_key")
+  // sha256 of the secret part of the URL; the URL is shown once on creation and on renewal.
+  tokenHash   String   @map("token_hash")
+  createdById String?  @map("created_by_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  server    Server    @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  channel   Channel   @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  createdBy User?     @relation("WebhookCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  messages  Message[]
+
+  @@index([serverId])
+  @@index([channelId])
+  @@map("webhooks")
+}
+
+// One row per message that mentions or replies to a user, for the mentions inbox.
+model InboxItem {
+  userId    String    @map("user_id") @db.Uuid
+  messageId String    @map("message_id") @db.Uuid
+  // The message's channel, copied so the inbox filters by channel without joining messages.
+  channelId String    @map("channel_id") @db.Uuid
+  // MENTION, REPLY, ROLE, EVERYONE
+  reason    String
+  createdAt DateTime  @default(now()) @map("created_at")
+  readAt    DateTime? @map("read_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  message Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@id([userId, messageId])
+  @@index([userId, createdAt])
+  @@index([userId, channelId])
+  @@index([messageId])
+  @@map("inbox_items")
+}
+
+model SavedMessage {
+  userId    String   @map("user_id") @db.Uuid
+  messageId String   @map("message_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  message Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@id([userId, messageId])
+  @@index([userId, createdAt])
+  @@index([messageId])
+  @@map("saved_messages")
+}
+
+// A private note one user keeps about another, shown only to its author on the profile.
+// The private note and friend nickname one user keeps about another; a row with neither is deleted.
+model UserNote {
+  authorId  String   @map("author_id") @db.Uuid
+  targetId  String   @map("target_id") @db.Uuid
+  note      String   @default("")
+  nickname  String?
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  author User @relation("NoteAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  target User @relation("NoteTarget", fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@id([authorId, targetId])
+  @@map("user_notes")
+}
+
+// A slash command a bot registers; offered in every server the bot is a member of.
+model BotCommand {
+  id                       String   @id @default(uuid(7)) @db.Uuid
+  botId                    String   @map("bot_id") @db.Uuid
+  // chatInput, user or message (@sisoda/shared CommandType).
+  type                     String   @default("chatInput")
+  // Null: global, in every server the bot is in.
+  serverId                 String?  @map("server_id") @db.Uuid
+  name                     String
+  nameLocalizations        Json?    @map("name_localizations")
+  description              String
+  descriptionLocalizations Json?    @map("description_localizations")
+  // BotCommandOption[] from @sisoda/shared.
+  options                  Json     @default("[]")
+  // Members need all these permission bits to see and run the command; null: everyone.
+  defaultMemberPermissions BigInt?  @map("default_member_permissions")
+  createdAt                DateTime @default(now()) @map("created_at")
+  updatedAt                DateTime @updatedAt @map("updated_at")
+
+  bot    User    @relation(fields: [botId], references: [id], onDelete: Cascade)
+  server Server? @relation(fields: [serverId], references: [id], onDelete: Cascade)
+
+  // NULLS NOT DISTINCT in the migration, so global commands are unique too.
+  @@unique([botId, serverId, type, name])
+  @@index([serverId])
+  @@map("bot_commands")
+}
+
+// OAuth2 access and refresh tokens a person granted an application; only their sha256 is stored.
+model OAuthToken {
+  id               String   @id @default(uuid(7)) @db.Uuid
+  botId            String   @map("bot_id") @db.Uuid
+  userId           String   @map("user_id") @db.Uuid
+  scopes           String[]
+  accessTokenHash  String   @unique @map("access_token_hash")
+  refreshTokenHash String   @unique @map("refresh_token_hash")
+  accessExpiresAt  DateTime @map("access_expires_at")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  bot  User @relation("OAuthTokenApp", fields: [botId], references: [id], onDelete: Cascade)
+  user User @relation("OAuthTokenUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, botId])
+  @@map("oauth_tokens")
+}
+
+// What people tell the team through the app; read by instance admins.
+model Feedback {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  message   String
+  // App path the person was on when they wrote it.
+  page      String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("feedback")
+}
+
+// config and actions follow the shared zod schemas for the rule's type.
+model AutoModRule {
+  id               String   @id @default(uuid(7)) @db.Uuid
+  serverId         String   @map("server_id") @db.Uuid
+  name             String
+  // KEYWORD, LINK, MENTION_SPAM or SPAM.
+  type             String
+  enabled          Boolean  @default(true)
+  config           Json
+  actions          Json
+  // May still list roles and channels deleted since; those simply never match.
+  exemptRoleIds    String[] @default([]) @map("exempt_role_ids") @db.Uuid
+  exemptChannelIds String[] @default([]) @map("exempt_channel_ids") @db.Uuid
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  server Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+
+  @@index([serverId])
+  @@map("automod_rules")
+}
+
+enum ForumSortOrder {
+  LATEST_ACTIVITY
+  CREATION_DATE
+}
+
+enum ForumLayout {
+  LIST
+  GALLERY
+}
+
+// A forum without a row uses the defaults.
+model ForumSettings {
+  channelId     String         @id @map("channel_id") @db.Uuid
+  guidelines    String?
+  defaultSort   ForumSortOrder @default(LATEST_ACTIVITY) @map("default_sort")
+  defaultLayout ForumLayout    @default(LIST) @map("default_layout")
+  requireTag    Boolean        @default(false) @map("require_tag")
+
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@map("forum_settings")
+}
+
+model ForumTag {
+  id        String  @id @default(uuid(7)) @db.Uuid
+  channelId String  @map("channel_id") @db.Uuid
+  name      String
+  emoji     String?
+  moderated Boolean @default(false)
+  position  Int     @default(0)
+
+  channel Channel        @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  posts   ForumPostTag[]
+
+  @@index([channelId])
+  @@map("forum_tags")
+}
+
+model ForumPostTag {
+  threadId String @map("thread_id") @db.Uuid
+  tagId    String @map("tag_id") @db.Uuid
+
+  thread Channel  @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  tag    ForumTag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([threadId, tagId])
+  @@index([tagId])
+  @@map("forum_post_tags")
+}
+
+// One per server: its structure (TemplateSnapshot in @sisoda/shared) shared by an unguessable code.
+model ServerTemplate {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  code        String   @unique
+  serverId    String   @unique @map("server_id") @db.Uuid
+  name        String
+  description String?
+  snapshot    Json
+  usageCount  Int      @default(0) @map("usage_count")
+  createdAt   DateTime @default(now()) @map("created_at")
+  syncedAt    DateTime @default(now()) @map("synced_at")
+
+  server Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+
+  @@map("server_templates")
+}
+
+model ServerDiscovery {
+  serverId     String    @id @map("server_id") @db.Uuid
+  enabled      Boolean   @default(false)
+  // DiscoveryTag values from @sisoda/shared.
+  tags         String[]  @default([])
+  language     String    @default("tr")
+  // Set by an instance admin; the owner can't list the server again until an admin relists it.
+  delistedAt   DateTime? @map("delisted_at")
+  delistReason String?   @map("delist_reason")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  server Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+
+  @@index([enabled])
+  @@map("server_discovery")
+}
+
+// A channel or DM the user listed under "Favoriler".
+model Favorite {
+  userId    String   @map("user_id") @db.Uuid
+  channelId String   @map("channel_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@id([userId, channelId])
+  @@index([channelId])
+  @@map("favorites")
+}
+
+model MessageReminder {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  messageId String    @map("message_id") @db.Uuid
+  remindAt  DateTime  @map("remind_at")
+  // Claimed by the scheduler when it goes off, so a restart never fires it twice.
+  firedAt   DateTime? @map("fired_at")
+  doneAt    DateTime? @map("done_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  message Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@index([userId, remindAt])
+  @@index([remindAt])
+  @@index([messageId])
+  @@map("message_reminders")
+}
+
+// Sent by the scheduler at sendAt through the normal send path; a refused send stays with failedAt.
+model ScheduledMessage {
+  id            String    @id @default(uuid(7)) @db.Uuid
+  authorId      String    @map("author_id") @db.Uuid
+  channelId     String    @map("channel_id") @db.Uuid
+  content       String
+  replyToId     String?   @map("reply_to_id") @db.Uuid
+  sendAt        DateTime  @map("send_at")
+  failedAt      DateTime? @map("failed_at")
+  failureReason String?   @map("failure_reason")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  author  User    @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@index([authorId, sendAt])
+  @@index([sendAt])
+  @@map("scheduled_messages")
+}
+
+// Threads the user follows: listed under their channel in the sidebar, notified per the thread setting.
+model ThreadMember {
+  threadId String   @map("thread_id") @db.Uuid
+  userId   String   @map("user_id") @db.Uuid
+  joinedAt DateTime @default(now()) @map("joined_at")
+
+  thread Channel @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([threadId, userId])
+  @@index([userId])
+  @@map("thread_members")
+}
+
+enum MediaFilter {
+  OFF
+  // Images from members without a role are blurred until clicked.
+  NO_ROLES
+  ALL
+}
+
+enum EventRsvpStatus {
+  GOING
+  MAYBE
+  NOT_GOING
+}
+
+enum EventRecurrence {
+  NONE
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+
+enum AppealStatus {
+  OPEN
+  ACCEPTED
+  REJECTED
+}
+
+// One per ban: a banned user may appeal once while the server accepts appeals.
+model BanAppeal {
+  id           String       @id @default(uuid(7)) @db.Uuid
+  serverId     String       @map("server_id") @db.Uuid
+  userId       String       @map("user_id") @db.Uuid
+  text         String
+  status       AppealStatus @default(OPEN)
+  // The moderator's answer, shown to the appellant.
+  response     String?
+  resolvedById String?      @map("resolved_by_id") @db.Uuid
+  resolvedAt   DateTime?    @map("resolved_at")
+  createdAt    DateTime     @default(now()) @map("created_at")
+
+  server     Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  user       User   @relation("AppealAuthor", fields: [userId], references: [id], onDelete: Cascade)
+  resolvedBy User?  @relation("AppealResolver", fields: [resolvedById], references: [id], onDelete: SetNull)
+
+  @@unique([serverId, userId])
+  @@index([serverId, status])
+  @@map("ban_appeals")
+}
+
+// Insights counters per UTC day; joins from before this table were backfilled from join dates.
+model ServerDailyStat {
+  serverId     String   @map("server_id") @db.Uuid
+  day          DateTime @db.Date
+  joins        Int      @default(0)
+  leaves       Int      @default(0)
+  voiceSeconds Int      @default(0) @map("voice_seconds")
+
+  server Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+
+  @@id([serverId, day])
+  @@map("server_daily_stats")
+}
+
+enum ServerExportStatus {
+  PENDING
+  RUNNING
+  READY
+  FAILED
+}
+
+// A zip of a server built in the background for its owner. The migration adds a partial unique
+// index so a server has at most one PENDING or RUNNING export.
+model ServerExport {
+  id            String             @id @default(uuid(7)) @db.Uuid
+  serverId      String             @map("server_id") @db.Uuid
+  // Null once the requester deleted their account; the zip then just waits for expiry.
+  requestedById String?            @map("requested_by_id") @db.Uuid
+  status        ServerExportStatus @default(PENDING)
+  // Object key of the zip once READY; random, and only ever streamed through the API.
+  key           String?
+  size          BigInt?
+  includedFiles Int                @default(0) @map("included_files")
+  skippedFiles  Int                @default(0) @map("skipped_files")
+  createdAt     DateTime           @default(now()) @map("created_at")
+  finishedAt    DateTime?          @map("finished_at")
+  expiresAt     DateTime?          @map("expires_at")
+
+  server      Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  requestedBy User?  @relation(fields: [requestedById], references: [id], onDelete: SetNull)
+
+  @@index([serverId, createdAt])
+  @@index([status])
+  @@map("server_exports")
+}
+
+// A page of the server's wiki ("Rehber"). Every edit also writes a WikiRevision.
+model WikiPage {
+  id                String   @id @default(uuid(7)) @db.Uuid
+  serverId          String   @map("server_id") @db.Uuid
+  title             String
+  // Stays put when the title changes, so links keep working.
+  slug              String
+  body              String
+  // One level only: a page with a parent never has children.
+  parentId          String?  @map("parent_id") @db.Uuid
+  // Order among pages with the same parent.
+  position          Int      @default(0)
+  // Members who may send messages in the server may edit the title and body too.
+  communityEditable Boolean  @default(false) @map("community_editable")
+  // The creator; null once their account is deleted.
+  authorId          String?  @map("author_id") @db.Uuid
+  // The message the page was made from; no foreign keys, so the page outlives it as a dead link.
+  sourceChannelId   String?  @map("source_channel_id") @db.Uuid
+  sourceMessageId   String?  @map("source_message_id") @db.Uuid
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @default(now()) @map("updated_at")
+
+  server    Server         @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  parent    WikiPage?      @relation("WikiSubpages", fields: [parentId], references: [id], onDelete: SetNull)
+  children  WikiPage[]     @relation("WikiSubpages")
+  author    User?          @relation("WikiPageAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+  revisions WikiRevision[]
+
+  @@unique([serverId, slug])
+  @@index([serverId, position])
+  @@map("wiki_pages")
+}
+
+model WikiRevision {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  pageId    String   @map("page_id") @db.Uuid
+  authorId  String?  @map("author_id") @db.Uuid
+  title     String
+  body      String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  page   WikiPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  author User?    @relation("WikiRevisionAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([pageId, createdAt])
+  @@map("wiki_revisions")
+}
+
+model BoardColumn {
+  id        String @id @default(uuid(7)) @db.Uuid
+  channelId String @map("channel_id") @db.Uuid
+  name      String
+  position  Int    @default(0)
+
+  channel Channel     @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  cards   BoardCard[]
+
+  @@index([channelId, position])
+  @@map("board_columns")
+}
+
+model BoardCard {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  channelId   String    @map("channel_id") @db.Uuid
+  columnId    String    @map("column_id") @db.Uuid
+  // Order in the column (ties by id); moves rewrite the touched columns as 0..n-1 under the board row's lock.
+  position    Int       @default(0)
+  title       String
+  description String    @default("")
+  dueAt       DateTime? @map("due_at")
+  // BoardLabel[] from @sisoda/shared.
+  labels      Json      @default("[]")
+  creatorId   String?   @map("creator_id") @db.Uuid
+  threadId    String?   @unique @map("thread_id") @db.Uuid
+  archivedAt  DateTime? @map("archived_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  channel   Channel             @relation("BoardCards", fields: [channelId], references: [id], onDelete: Cascade)
+  column    BoardColumn         @relation(fields: [columnId], references: [id], onDelete: Cascade)
+  creator   User?               @relation("BoardCardCreator", fields: [creatorId], references: [id], onDelete: SetNull)
+  thread    Channel?            @relation("BoardCardThread", fields: [threadId], references: [id], onDelete: SetNull)
+  assignees BoardCardAssignee[]
+
+  @@index([channelId, columnId, position])
+  @@map("board_cards")
+}
+
+model BoardCardAssignee {
+  cardId String @map("card_id") @db.Uuid
+  userId String @map("user_id") @db.Uuid
+
+  card BoardCard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([cardId, userId])
+  @@index([userId])
+  @@map("board_card_assignees")
+}
+
+enum DiscordImportStatus {
+  PENDING
+  RUNNING
+  DONE
+  FAILED
+}
+
+// A DiscordChatExporter JSON file being copied into one text channel; the file is deleted when done.
+model DiscordImport {
+  id               String              @id @default(uuid(7)) @db.Uuid
+  serverId         String              @map("server_id") @db.Uuid
+  // Null once the channel is deleted; a pending or running import then fails.
+  channelId        String?             @map("channel_id") @db.Uuid
+  requestedById    String?             @map("requested_by_id") @db.Uuid
+  status           DiscordImportStatus @default(PENDING)
+  fileKey          String?             @map("file_key")
+  fileName         String              @map("file_name")
+  fileSize         Int                 @map("file_size")
+  // The Discord channel name from the file, once read.
+  sourceChannel    String?             @map("source_channel")
+  // Imports through the Sisoda bot: the Discord channel read, and the newest message id copied so far.
+  discordChannelId String?             @map("discord_channel_id")
+  cursor           String?
+  bytesRead        Int                 @default(0) @map("bytes_read")
+  imported         Int                 @default(0)
+  // Already imported into this channel by an earlier upload.
+  duplicates       Int                 @default(0)
+  // Entries that weren't messages we could read, or empty ones.
+  skipped          Int                 @default(0)
+  limitReached     Boolean             @default(false) @map("limit_reached")
+  // DiscordImportError from @sisoda/shared.
+  error            String?
+  createdAt        DateTime            @default(now()) @map("created_at")
+  finishedAt       DateTime?           @map("finished_at")
+
+  server      Server   @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  channel     Channel? @relation(fields: [channelId], references: [id], onDelete: SetNull)
+  requestedBy User?    @relation(fields: [requestedById], references: [id], onDelete: SetNull)
+
+  @@index([serverId, createdAt])
+  @@index([status])
+  @@map("discord_imports")
+}
+
+// Question of the day suggestions from members; only APPROVED ones are asked, each once.
+model DailyQuestion {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  serverId  String    @map("server_id") @db.Uuid
+  authorId  String?   @map("author_id") @db.Uuid
+  text      String
+  // PENDING until a manager approves it.
+  status    String    @default("PENDING")
+  createdAt DateTime  @default(now()) @map("created_at")
+  askedAt   DateTime? @map("asked_at")
+
+  server Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  author User?  @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([serverId, status])
+  @@map("daily_questions")
+}
+
+// A Discord server the Sisoda bot was added to from this Sisoda server's settings (OAuth2 bot flow).
+model DiscordGuildLink {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  serverId   String   @unique @map("server_id") @db.Uuid
+  guildId    String   @map("guild_id")
+  guildName  String   @map("guild_name")
+  guildIcon  String?  @map("guild_icon")
+  linkedById String?  @map("linked_by_id") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  server   Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  linkedBy User?  @relation(fields: [linkedById], references: [id], onDelete: SetNull)
+
+  @@index([guildId])
+  @@map("discord_guild_links")
+}

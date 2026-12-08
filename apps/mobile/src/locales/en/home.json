@@ -1,0 +1,51 @@
+{
+  "messages": "Messages",
+  "search": "Search",
+  "addFriend": "Add Friend",
+  "newMessage": "New message",
+  "ago": {
+    "second": "now",
+    "minute": "{{count}}m",
+    "hour": "{{count}}h",
+    "day": "{{count}}d",
+    "month": "{{count}}mo",
+    "year": "{{count}}y"
+  },
+  "preview": {
+    "byYou": "You: {{text}}",
+    "byOther": "{{name}}: {{text}}",
+    "attachment": "Sent an attachment",
+    "voice": "Voice message",
+    "sticker": "Sticker",
+    "poll": "Poll: {{question}}",
+    "call": "Call",
+    "noMessages": "No messages yet"
+  },
+  "inVoice": "In voice",
+  "unreadDms": "Unread direct messages",
+  "notifications": "Notifications",
+  "profileOf": "Your profile, {{name}}",
+  "memberCount_one": "{{count}} member",
+  "memberCount_other": "{{count}} members",
+  "onlineCount_one": "{{count}} online",
+  "onlineCount_other": "{{count}} online",
+  "invite": "Invite",
+  "serverMenu": "{{name}} menu",
+  "call": {
+    "missed": "Missed call",
+    "ended": "Call ended",
+    "ongoing": "Call in progress",
+    "fewSeconds": "a few seconds",
+    "join": "Join"
+  },
+  "me": {
+    "title": "You",
+    "setStatus": "Add a status message",
+    "memberSince": "Member since",
+    "friends": "Friends",
+    "about": "About me",
+    "noAbout": "Tell people a little about yourself under Edit profile.",
+    "status": "Online status"
+  },
+  "notificationsCount": "Notifications, {{count}} unread mentions"
+}

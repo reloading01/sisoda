@@ -1,0 +1,37 @@
+# For a server where another Caddy already owns ports 80/443 (KURULUM.md, "Başka bir Caddy'nin arkasında").
+# That Caddy terminates HTTPS and proxies to sisoda-web on its Docker network; LiveKit's TURN/TLS
+# reads the certificate it obtained. Enable with COMPOSE_FILE in .env.
+services:
+  web:
+    ports: !reset []
+    environment:
+      SISODA_DOMAIN: ":80"
+      # Only the front Caddy reaches this container, over the edge network.
+      SISODA_TRUSTED_PROXIES: private_ranges
+    networks:
+      default: {}
+      edge:
+        aliases: [sisoda-web]
+
+  # The front Caddy proxies /livekit/* straight here, so web restarts never cut a call's signalling.
+  # gw_priority keeps the default route on Sisoda's own network: otherwise media leaves through the
+  # edge bridge, which has no RTC port mapping, and every call's ICE fails.
+  livekit:
+    volumes: !override
+      - edge_caddy_data:/caddy:ro
+    networks:
+      default:
+        gw_priority: 1
+      edge:
+        aliases: [sisoda-livekit]
+        gw_priority: -1
+
+networks:
+  edge:
+    external: true
+    name: ${EDGE_NETWORK:?EDGE_NETWORK .env içinde tanımlı olmalı}
+
+volumes:
+  edge_caddy_data:
+    external: true
+    name: ${EDGE_CADDY_DATA_VOLUME:?EDGE_CADDY_DATA_VOLUME .env içinde tanımlı olmalı}

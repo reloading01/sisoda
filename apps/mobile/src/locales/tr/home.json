@@ -1,0 +1,51 @@
+{
+  "messages": "Mesajlar",
+  "search": "Ara",
+  "addFriend": "Arkadaş Ekle",
+  "newMessage": "Yeni mesaj",
+  "ago": {
+    "second": "şimdi",
+    "minute": "{{count}}dk",
+    "hour": "{{count}} sa",
+    "day": "{{count}} g",
+    "month": "{{count}} ay",
+    "year": "{{count}} y"
+  },
+  "preview": {
+    "byYou": "Sen: {{text}}",
+    "byOther": "{{name}}: {{text}}",
+    "attachment": "Ek gönderildi",
+    "voice": "Sesli mesaj",
+    "sticker": "Çıkartma",
+    "poll": "Anket: {{question}}",
+    "call": "Arama",
+    "noMessages": "Henüz mesaj yok"
+  },
+  "inVoice": "Seste",
+  "unreadDms": "Okunmamış direkt mesajlar",
+  "notifications": "Bildirimler",
+  "profileOf": "Profilin, {{name}}",
+  "memberCount_one": "{{count}} üye",
+  "memberCount_other": "{{count}} üye",
+  "onlineCount_one": "{{count}} çevrimiçi",
+  "onlineCount_other": "{{count}} çevrimiçi",
+  "invite": "Davet et",
+  "serverMenu": "{{name}} menüsü",
+  "call": {
+    "missed": "Cevapsız arama",
+    "ended": "Arama sona erdi",
+    "ongoing": "Arama sürüyor",
+    "fewSeconds": "birkaç saniye",
+    "join": "Katıl"
+  },
+  "me": {
+    "title": "Sen",
+    "setStatus": "Bir durum mesajı ekle",
+    "memberSince": "Şu tarihten beri üye",
+    "friends": "Arkadaşlar",
+    "about": "Hakkımda",
+    "noAbout": "Profili düzenle'den kendini kısaca anlatabilirsin.",
+    "status": "Çevrimiçi durumu"
+  },
+  "notificationsCount": "Bildirimler, {{count}} okunmamış bahsetme"
+}

@@ -1,0 +1,90 @@
+{
+  "filters": {
+    "label": "Card filters",
+    "mine": "Assigned to me",
+    "byLabel": "By label",
+    "anyLabel": "All labels",
+    "byAssignee": "By assignee",
+    "anyAssignee": "Everyone",
+    "clear": "Clear filters"
+  },
+  "archived": {
+    "open": "Archive",
+    "title": "Archived cards",
+    "empty": "No archived cards."
+  },
+  "columns": {
+    "edit": "Columns",
+    "tabs": "Columns",
+    "empty": "No cards",
+    "title": "Edit columns",
+    "hint": "A board can have up to {{count}} columns. The last column holds finished cards.",
+    "name": "Name of column {{position}}",
+    "up": "Move the {{name}} column up",
+    "down": "Move the {{name}} column down",
+    "remove": "Remove the {{name}} column",
+    "add": "Add column",
+    "removeNote": "Cards in removed columns move to the end of the first column."
+  },
+  "dnd": {
+    "instructions": "Press Enter to open the card. To move it, pick it up with Space, use the arrow keys to move between columns and places, and drop it with Space. Press Escape to cancel.",
+    "start": "Picked up the card {{card}}.",
+    "over": "The card {{card}} is at position {{position}} in {{column}}.",
+    "dropped": "Dropped the card {{card}}.",
+    "cancelled": "The card {{card}} stayed where it was."
+  },
+  "card": {
+    "open": "Card {{title}}",
+    "overdue": "Overdue",
+    "comments_one": "{{count}} comment",
+    "comments_other": "{{count}} comments",
+    "assignees": "Assigned: {{names}}",
+    "add": "Add a card",
+    "titleLabel": "Card title",
+    "titlePlaceholder": "What needs doing?",
+    "create": "Add"
+  },
+  "panel": {
+    "label": "Card: {{title}}",
+    "options": "Card options",
+    "close": "Close card",
+    "archivedNote": "Archived",
+    "column": "Column",
+    "assignees": "Assignees",
+    "assign": "Add someone",
+    "assignMe": "Assign yourself",
+    "unassign": "Remove {{name}} from the card",
+    "nobody": "Nobody assigned",
+    "formerMember": "Former member",
+    "due": "Due date",
+    "labels": "Labels",
+    "addLabel": "Add label",
+    "removeLabel": "Remove the {{name}} label",
+    "noLabels": "No labels",
+    "labelName": "Label name",
+    "labelColor": "Label color",
+    "labelTaken": "This card already has a label with that name.",
+    "description": "Description",
+    "editDescription": "Edit",
+    "descriptionPlaceholder": "Details, links, a checklist… Markdown works here.",
+    "noDescription": "No description.",
+    "created": "Created by {{name}} · {{date}}",
+    "updated": "last changed {{date}}",
+    "comments": "Comments",
+    "threadStart": "Talk about this card here.",
+    "firstComment": "Write a comment",
+    "send": "Send",
+    "noComments": "No comments yet.",
+    "archive": "Archive",
+    "unarchive": "Restore",
+    "delete": "Delete card",
+    "deleteMessage": "The card \"{{title}}\" and its comments will be deleted. This can't be undone.",
+    "deleteConfirm": "Delete"
+  },
+  "system": {
+    "assigned": "<name>{{author}}</name> assigned this card to {{names}}.",
+    "done": "<name>{{author}}</name> finished the card.",
+    "assignedNotice": "assigned you to a card",
+    "doneNotice": "finished the card"
+  }
+}

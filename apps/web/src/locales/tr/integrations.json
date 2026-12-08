@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "integrations": "Entegrasyonlar",
+    "webhooks": "Webhook'lar",
+    "developer": "Geliştirici"
+  },
+  "page": {
+    "description": "Bu sunucuya mesaj gönderen webhook'lar ve botlar."
+  },
+  "secret": {
+    "copy": "Kopyala",
+    "done": "Kopyaladım"
+  },
+  "webhooks": {
+    "title": "Webhook'lar",
+    "description": "Dış servisler bu adreslere istek atarak kanala mesaj gönderebilir.",
+    "channelDescription": "Bu kanala mesaj gönderen webhook'lar.",
+    "create": "Webhook oluştur",
+    "name": "Ad",
+    "channel": "Kanal",
+    "empty": "Henüz webhook yok.",
+    "createdBy": "{{name}} oluşturdu, {{date}}",
+    "edit": "Webhook'u düzenle",
+    "renew": "Adresi yenile",
+    "renewTitle": "Adres yenilensin mi?",
+    "renewMessage": "{{name}} için yeni bir adres oluşturulur. Eski adres hemen çalışmaz olur.",
+    "deleteTitle": "Webhook silinsin mi?",
+    "deleteMessage": "{{name}} silinecek ve adresi çalışmaz olacak. Gönderdiği mesajlar kanalda kalır.",
+    "urlTitle": "Webhook adresi",
+    "urlLabel": "Adres",
+    "urlWarning": "Bu adresi şimdi kopyala, bir daha gösterilmeyecek. Adresi bilen herkes bu kanala mesaj gönderebilir.",
+    "docsAnchor": "webhooklar",
+    "howTo": "Nasıl kullanılır?"
+  },
+  "bots": {
+    "title": "Botlar",
+    "description": "Bu sunucudaki bot hesapları. Bot eklemek için botun kimliğini gir; bot herkese açık olmalı ya da senin olmalı.",
+    "empty": "Sunucuda bot yok.",
+    "yours": "Senin uygulamaların",
+    "botIdHint": "Botun sahibi bu kimliği Geliştirici Portalı’nda, uygulamanın Genel Bilgiler sekmesinden kopyalar. İzin isteyen botlar için yükleme bağlantısını kullan.",
+    "botId": "Bot kimliği",
+    "add": "Bot ekle",
+    "added": "Bot eklendi.",
+    "remove": "Sunucudan çıkar",
+    "removeTitle": "Bot çıkarılsın mı?",
+    "removeMessage": "{{name}} sunucudan çıkarılacak."
+  }
+}
